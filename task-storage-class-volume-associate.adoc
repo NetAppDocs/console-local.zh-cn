@@ -1,0 +1,82 @@
+---
+sidebar: sidebar 
+permalink: task-storage-class-volume-associate.html 
+keywords: associate storage class, update storage class, disassociate storage class, volume, storage class, netapp console local 
+summary: 在 NetApp Console 本地部署中将存储类与现有卷关联，或者更改或删除该关联。 
+---
+= 将存储类与 NetApp Console 本地部署中的卷关联
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+将存储类与现有卷关联，以便根据该类监视卷。
+
+
+
+[[associate-a-storage-class]]
+== 关联存储类
+
+将存储类添加到没有存储类的卷，以便该类管理该卷。
+
+.步骤
+. 选择 *Storage > Fleets*。
+. 选择 *Inventory*。
+. 选择 *Volumes* 选项卡。
+. 选择该卷的操作菜单 image:icon-action.png["带三个点的图标"]，然后选择*关联存储类*。
+. 展开一个存储类可查看其应用的设置。
++
+自定义存储类显示备注*尚不支持自定义策略监视器。*
+
+. 选择存储类。
+. 选择*关联*。
+. 在*关联存储类*对话框中，查看每个设置的*当前*和*新*值。
+. 选择*应用*。
+
+
+
+
+[[change-the-storage-class-for-a-volume]]
+== 更改卷的存储类
+
+当某个卷的需求发生变化时，将该卷移动到其他存储类，以便该卷遵循新类。
+
+.步骤
+. 选择 *Storage > Fleets*。
+. 选择 *Inventory*。
+. 选择 *Volumes* 选项卡。
+. 选择该卷的操作菜单 image:icon-action.png["带三个点的图标"]，然后选择*更新存储类*。
+. 展开一个存储类可查看其应用的设置。
++
+自定义存储类显示备注*尚不支持自定义策略监视器。*
+
+. 选择其他存储类。
++
+该卷的当前类别已被选择，在您选择其他类别之前，*关联*将保持不可用。
+
+. 选择*关联*。
+. 在*关联存储类*对话框中，查看每个设置的*当前*和*新*值。
+. 选择*应用*。
+
+
+
+
+[[remove-a-storage-class-from-a-volume]]
+== 从卷中删除存储类
+
+当您不再希望存储类管理某个卷时，从该卷中删除该类。
+
+.步骤
+. 选择 *Storage > Fleets*。
+. 选择 *Inventory*。
+. 选择 *Volumes* 选项卡。
+. 选择该卷的操作菜单 image:icon-action.png["带三个点的图标"]，然后选择 *Disassociate storage class*。
+. 在 *Disassociate storage class?* 对话框中，选择 *Disassociate storage class*。
++
+卷保留其当前设置，但不再从其存储类继承性能、容量、数据保护或安全策略。
+
+

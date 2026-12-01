@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: 在 NetApp Console 本地部署中查看实时事件源，以查看整个环境中的离散操作事件。 
+---
+= 查看 NetApp Console 本地部署中的事件
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+使用 NetApp Console 本地部署中的“事件”选项卡可查看整个环境中离散操作事件的实时动态，独立于“警报”选项卡上显示的有状态警报。
+
+.必需的访问角色
+所有角色。事件仅针对您有权查看的资源显示。link:reference-iam-predefined-roles.html["了解访问角色"]。
+
+事件记录在某个时间点发生的事情，例如卷被自动调整大小或卷上的 Autonomous Engine 操作。与警报不同，事件没有打开或已解决的状态——在“事件”选项卡上没有任何内容需要确认或关闭。当警报得到解决时，它不会显示为事件；它会记录在警报自己的历史记录中。
+
+
+NOTE: “事件”选项卡保留滚动 3 天窗口的记录。此窗口不可配置。超过 3 天的事件将自动删除。
+
+
+
+[[view-the-events-feed]]
+== 查看事件摘要
+
+请检查最近发生的事件，例如自动调整卷大小，以了解过去 3 天内资源发生了哪些变化。
+
+.步骤
+. 选择 *Health > Alerts > Overview*。
+. 选择*事件*选项卡。
+. 查看信息流。每行显示事件名称、服务、源（受影响的资源，链接到其详细信息）、类别和严重程度（信息、警告或严重）。
+. （可选）使用针对*服务*、*类别*或*严重程度*的列筛选器缩小列表范围，或使用搜索图标查找特定事件。
+. 选择一行中的源链接以查看受影响资源的详细信息。
+
+
+
+
+[[related-information]]
+== 相关信息
+
+* link:concept-console-alerts.html["了解警报和事件"]
+* link:concept-alert-event-rules.html["了解警报和事件监视器"]
+* link:task-alerts-monitor.html["监控和调查警报"]
+* link:task-alert-rules-manage.html["创建和管理通知规则"]
+

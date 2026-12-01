@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-configure-notifications-delivery.html 
-keywords: console local, SMTP, email server, webhook,  notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
-summary: 配置 NetApp Console 本地部署的通知传递通道。 
+keywords: console local, SMTP, email server, webhook, webhook destination, audit logs, export audit logs, edit webhook, refresh webhook destination, remove webhook destination, notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
+summary: 为警报通知和审核日志导出配置电子邮件和 Webhook，并在 NetApp Console 本地部署中编辑、刷新或删除 Webhook 目标。 
 ---
-= 在 NetApp Console 本地部署中设置通知传递渠道
+= 在 NetApp Console 本地部署中设置通知和审核日志的电子邮件和 Webhook 传送
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,10 +14,10 @@ summary: 配置 NetApp Console 本地部署的通知传递通道。
 
 
 [role="lead"]
-在 NetApp Console 本地部署中，您可以为警报通知设置多个通道，包括电子邮件和 Webhook。
+在 NetApp Console 本地部署中设置电子邮件和 Webhook 通道，以便警报通知和审核日志到达对其执行操作的人员和工具。
 
 .必需的访问角色
-超级管理员或组织管理员。link:reference-iam-predefined-roles.html["了解访问角色"]。
+超级管理员、组织管理员或控制台操作管理员。link:reference-iam-console-operations-roles.html["了解控制台操作角色"]。
 
 默认情况下，Console 本地部署通过其内置通知系统显示通知。配置其他交付渠道可让您以最适合工作流程的方式接收通知。
 
@@ -83,10 +83,14 @@ SMTPS（端口 465）立即建立加密连接，建议用于安全敏感的环�
 
 设置 Webhook，以便从 Console 本地部署向其他工具或服务发送通知。您可以配置多个 Webhook，每个 Webhook 指向不同的端点。例如，一个用于 SIEM，另一个用于值班寻呼服务。
 
+Webhook 还可以接收审核日志。link:task-audit-console-activity.html#export-audit-logs-to-external-applications["了解如何将审核日志导出到 Webhook"]。
+
 创建 webhook 后，具有 Storage admin 角色的用户可以将其分配给特定的警报规则。例如，他们可以将关键警报发送到电子邮件，同时通过 webhook 将所有警报发送到第三方监控工具。
 
 
-NOTE: Console 本地部署不会在 Webhook 端点上实施访问控制。任何可以访问端点 URL 的用户或系统都会收到警报数据。确保通过应用程序自己的访问控制，将对接收应用程序的访问权限限制为授权用户。
+NOTE: 控制台本地部署不会在 Webhook 端点上实施访问控制。任何可以访问端点 URL 的用户或系统都会收到警报或审计数据。确保通过应用程序自己的访问控制，将对接收应用程序的访问权限限制为授权用户。
+
+Webhook 凭据（例如身份验证标头和令牌）存储在 Console 本地部署的密钥保管库中。只有具有超级管理员或组织管理员角色的用户才能查看凭据值；其他角色只能查看 Webhook 名称、端点和交付状态。轮换 Webhook 凭据是管理员启动的手动操作——Console 本地部署不会自动轮换凭据。
 
 .开始之前
 确认 Console 本地部署可以通过网络到达接收应用程序，并收集端点 URL、HTTP 方法以及该应用程序所需的任何身份验证或证书详细信息。
@@ -98,6 +102,7 @@ NOTE: Console 本地部署不会在 Webhook 端点上实施访问控制。任何
 . 输入 Webhook 所需的详细信息：
 +
 ** Webhook 的描述性名称。
+** *描述*：Webhook 的用途，例如通知路由或审核日志路由。
 ** 接收应用程序提供的端点 URL。
 ** HTTP 方法
 ** 可选：PEM 格式的自签名证书。
@@ -114,3 +119,61 @@ NOTE: Console 本地部署不会在 Webhook 端点上实施访问控制。任何
 保存 Webhook 后，用户可以在支持 Webhook 的位置选择它，例如警报传递选项。 link:task-alert-rules-manage.html["了解如何创建警报规则并分配用于警报传递的 Webhook。"]
 
 
+
+每个已配置的 Webhook 都会显示其最后一次成功交付时间、最后一次失败及错误摘要，以及过去 24 小时内的交付成功率，因此您可以在不离开配置页面的情况下确认 Webhook 是否正常工作。
+
+
+
+[[edit-a-webhook-destination]]
+[[edit-a-webhook]]
+=== 编辑 Webhook 目标
+
+更新 Webhook 的端点、证书、标头或格式，以便接收应用程序继续获取审核日志。
+
+.步骤
+. 选择 *管理 > 审计 > Webhooks*。
+. 在 Webhook 的行末尾，选择 *……* 菜单，然后选择 *编辑目标*。
+. 更改端点 URL、证书、标头或格式。
++
+无法更改名称或 HTTP 方法。
+
+. 要检查接收应用程序是否可访问，请选择*测试 webhook*。
+. 选择 * 保存 *。
+
+
+.结果
+您返回 *Webhooks* 页面，Console 本地部署显示消息 *更新了 Webhook 配置。*
+
+
+
+[[refresh-a-webhook-destination]]
+=== 刷新 Webhook 目标
+
+通过刷新其状态，检查 Webhook 目标是否正在接收审核日志。*Webhooks* 页面显示每个目标的 *Connection status*、*Last queued successfully* 和 *Last queue failure*。
+
+.步骤
+. 选择 *管理 > 审计 > Webhooks*。
+. 在 webhook 的行末尾，选择 *……* 菜单，然后选择 *刷新目标*。
+
+
+.结果
+控制台本地部署显示消息 *刷新了 Webhook 目标。* 并更新目标的状态。
+
+
+
+[[remove-a-webhook-destination-from-audit-log-export]]
+=== 从审核日志导出中删除 Webhook 目标
+
+停止将审核日志发送到不再使用的 Webhook 目标，而无需删除该 Webhook。
+
+
+CAUTION: 审核日志将立即停止发送到目标。删除目标时发生的事件不会传递，即使您稍后将其添加回来也是如此。
+
+.步骤
+. 选择 *管理 > 审计 > Webhooks*。
+. 在 Webhook 的行末尾，选择 *……* 菜单，然后选择 *删除目标*。
+. 在 *Remove destination* 对话框中，选择 *Remove*。
+
+
+.结果
+目标不再接收审核日志。Webhook 不会被删除，您可以 link:task-audit-console-activity.html#select-existing-webhook-destinations["再次选择它作为目标"]。

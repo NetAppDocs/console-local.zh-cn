@@ -1,0 +1,157 @@
+---
+sidebar: sidebar 
+permalink: reference-aiqum-metrics-mapping.html 
+keywords: Active IQ Unified Manager, AIQUM, NCL, metrics, metrics mapping, historical data, import history, performance metrics, capacity metrics, labels, migration, aggregate, node, volume, LUN, LIF, QoS, NFS, CIFS 
+summary: 请查看哪些图表显示导入的 Active IQ Unified Manager 历史记录，以及哪些历史记录不会在 NetApp Console 本地部署中保留。 
+---
+= NetApp Console 本地部署从 Active IQ Unified Manager 导入的历史数据
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+从 Active IQ Unified Manager （Unified Manager）迁移后，您可以将 90 天的性能和容量历史记录导入 NetApp Console 本地部署。请查看哪些图表和控制面板卡片显示了该历史记录，以及哪些历史记录不会结转。
+
+* link:concept-aiqum-migration.html#historical-data-you-can-import["了解可导入的历史数据"]
+* link:task-aiqum-migrate-console.html#import-historical-data["了解如何导入 Unified Manager 历史记录"]
+
+
+
+
+[[what-history-carries-over]]
+== 哪些历史记录会延续下去
+
+Console 本地部署为迁移的群集导入 90 天的历史记录，以便图表显示迁移之前的趋势。导入包括卷、LUN、聚合、节点、群集、LIF、NIC、CIFS、NFS 和 QoS 工作负载的性能历史记录，以及卷、聚合、LUN 和存储 VM 的容量历史记录。它不会导入每个 Unified Manager 指标。
+
+请记住以下几点：
+
+* 对于 Unified Manager 没有数据的任何时间段，图表都会显示空白。Console 本地部署不会使用零值填补空白。
+* 某些 Unified Manager 数据在 Console 本地部署中没有对应项。因此，一些图表会显示迁移前时期的部分历史记录或没有历史记录。
+* 聚合、集群和 LUN 性能历史记录需要 ONTAP 9.15.0 或更高版本。FC、NVMe/FC 和 Flash Cache 历史记录仅适用于具有该硬件的集群。
+* 容量预测需要历史容量数据。导入的容量历史记录提供迁移之前的预测数据。
+
+
+
+
+[[where-imported-history-appears-in-console-local-deployment]]
+== 在控制台本地部署中显示导入历史记录的位置
+
+Console 本地部署中的这些视图显示导入的历史记录。
+
+[cols="2,2,3,3"]
+|===
+| 在控制台本地部署中查看 | Unified Manager 图表 | 延续的历史记录 | 未结转的历史记录 
+
+
+| link:concept-workload-analyzer.html["Workload Analyzer"]，*延迟分析* | 延迟（总计、细分、集群组件） | 卷的总计、读取和写入延迟。 | 按延迟中心划分的明细，与 Unified Manager 集群组件明细相匹配。 
+
+
+| Workload Analyzer，*吞吐量分析* | IOPS 和 MB/s | 卷的总计、读取和写入 IOPS 和吞吐量。 | FabricPool 卷的云吞吐量。 
+
+
+| Workload Analyzer，*资源利用率* | 利用率（节点和聚合） | 节点 CPU 和处理器繁忙值，以及节点和聚合性能余量。 | 未识别出任何内容。 
+
+
+| Workload Analyzer，*容量分析* | 卷容量 | 已使用、可用和总大小。已使用和已保留的 Snapshot 空间。重复数据删除和压缩节省的空间。已使用的逻辑空间。 | 卷的压实节省。 
+
+
+| link:reference-dashboard-card-templates.html#performance-templates["*性能容量*卡"] | 已用性能容量，可用 IOPS | 节点和聚合余量（利用率、延迟和操作）。 | 未识别出任何内容。 
+
+
+| link:reference-dashboard-card-templates.html["卷、LUN 和聚合仪表板"] | 卷、LUN 和聚合的性能和容量图表 | 这些对象的性能和容量指标。 | 未识别出任何内容。 
+
+
+| 节点仪表板 | 节点性能图表 | 节点性能指标，包括 CPU、网络、协议操作、延迟和吞吐量。 | 节点容量。 
+
+
+| SVM 控制面板 | SVM 的性能图表，包括 IOPS - 协议 | CIFS 和 NFS 性能。Storage VM 已用容量和总容量。 | 通用 SVM 操作、延迟和吞吐量。 
+
+
+| 距离满载时间控制面板 | 容量趋势 | 卷和聚合容量。 | 集群容量。 
+
+
+| Workload Analyzer 和仪表板中的 QoS 数据 | IOPS/TB、缓存未命中率、QoS 策略视图 | QoS 工作负载延迟、操作和吞吐量。 | QoS 策略上限和下限设置、IOPS/TB 和缓存未命中率。 
+|===
+
+
+[[metrics-and-data-that-console-local-deployment-does-not-import]]
+== Console 本地部署不导入的指标和数据
+
+Console 本地部署没有以下 Unified Manager 指标和数据的等效项，因此不会导入它们。
+
+[cols="1,1,3,2"]
+|===
+| 类型 | 对象 | 未导入 | 您可能会注意到差距的地方 
+
+
+| 性能 | Storage VM （SVM） | 通用操作、延迟和吞吐量指标。 | SVM 控制面板 
+
+
+| 性能 | 磁盘 | 所有磁盘指标。 | 未识别 
+
+
+| 性能 | 处理器 | 所有处理器指标。 | 未识别 
+
+
+| 性能 | QoS | 服务中心、工作负载详细信息和队列指标。 | Workload Analyzer 中按延迟中心列出的延迟细分 
+
+
+| 性能 | QoS 工作负载 | QoS 策略上限和下限设置（最大和最小 IOPS），以及 IOPS/TB、缓存未命中率、逻辑大小和存储效率等比率。Unified Manager 未映射到卷、LUN 或文件的工作负载。 | Workload Analyzer 中的 QoS 限制线 
+
+
+| 性能 | VMware 和数据存储 | 所有 VMware 和数据存储指标。 | 未识别 
+
+
+| 性能 | FabricPool 卷 | 对象存储 I/O 性能指标。 | Workload Analyzer 中的云吞吐量 
+
+
+| 性能 | 聚合 | HDD 和 SSD 层拆分以及一致性点的指标。 | 未识别 
+
+
+| 性能 | 节点 | HA 预测余量和本地用户的指标。 | 未识别 
+
+
+| 性能 | LUN | 部分块的指标。 | 未识别 
+
+
+| 性能 | NIC | 利用率和错误率指标。 | 未识别 
+
+
+| 性能 | CIFS | 读取和写入吞吐量指标。数据块计数和基础延迟指标。 | 未识别 
+
+
+| 性能 | NFS | 独立于协议的 NFS 指标。块计数和基本延迟指标。 | 未识别 
+
+
+| 性能 | 外部缓存 | 缓存读取吞吐量指标。 | 未识别 
+
+
+| 容量 | 集群 | 原始物理磁盘容量。Unified Manager 跟踪集群的原始物理磁盘容量，该容量与 Console 本地部署中的集群容量不同。 | 集群的 Time Till Full 和容量视图 
+
+
+| 容量 | 节点 | 所有节点容量指标。 | 节点的容量视图 
+
+
+| 容量 | 无限卷 | 所有 Infinite Volume 容量指标。 | 未识别 
+
+
+| 容量 | 外部缓存 | 所有外部缓存容量指标。 | 未识别 
+
+
+| 容量 | 所有对象 | 克隆节省的空间和承诺的总空间。Unified Manager 内部值，例如样本数和快照数。 | 未识别 
+|===
+
+
+[[related-information]]
+== 相关信息
+
+* link:concept-aiqum-migration.html["规划从 Active IQ Unified Manager 到 NetApp Console 本地部署的迁移"]
+* link:task-aiqum-migrate-console.html["将 Active IQ Unified Manager 迁移到 NetApp Console 本地部署"]
+* link:task-aiqum-migrate-console.html#import-historical-data["导入 90 天 Unified Manager 历史记录"]
+* link:concept-workload-analyzer.html["了解 NetApp Console 本地部署 Workload Analyzer"]
+* link:reference-dashboard-card-templates.html["NetApp Console 本地部署中的预定义仪表板和自定义仪表板卡参考"]
+

@@ -1,0 +1,54 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-metrocluster-fleet-support.html 
+keywords: metrocluster, mcc, protection relationships, snapmirror, disaster recovery, ontap, netapp console local 
+summary: 了解 NetApp Console 本地部署如何发现 ONTAP MetroCluster 系统，并与您的其余设备群一起显示保护关系运行状况。 
+---
+= 了解 ONTAP MetroCluster 在 NetApp Console 本地部署中的支持
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本地部署可发现 ONTAP MetroCluster 系统，并与其余设备一起显示其保护关系健康状况，因此您无需使用单独的工具来跟踪 MetroCluster 状态。
+
+使用控制台本地部署中的 MetroCluster 支持来：
+
+* 在 MetroCluster 配置中发现并添加主系统和二级系统。
+* 查看机群中的 MetroCluster 关系健康状况以及其他保护关系。
+* 将 MetroCluster 关系与其他 ONTAP 保护关系类型（例如 SnapMirror 异步复制和 SnapMirror Active Sync）区分开来。
+
+
+
+NOTE: Console 本地部署不支持创建或重新配置 MetroCluster 关系以及切换或接管操作。
+
+
+
+[[detect-metrocluster-relationships]]
+== 检测 MetroCluster 关系
+
+当您将 MetroCluster 配置中的两个配对集群添加到同一群组时，Console 本地部署会检测并显示该关系。您无需自行创建该关系。
+
+在 Canvas 中，一条线连接两个系统。选择这条线可查看 MetroCluster 关系及其连接状态。在表视图中，打开集群的关系视图可查看源系统和目标系统。
+
+如果伙伴集群位于不同的机群中，*Connection* 部分将报告对等站点在当前机群中不可用。
+
+
+
+[[protection-relationship-types]]
+== 保护关系类型
+
+ONTAP 支持系统之间的多种类型的保护关系。控制台本地部署对它们进行了区分，以便您确定哪种保护类型适用于给定的关系：
+
+* *MetroCluster*：两个 ONTAP 群集之间的同步、双向保护关系，通常用于连续可用性。
+* *SnapMirror 异步复制*：源和目标卷之间的按计划单向复制关系。
+* *SnapMirror Active Sync*：支持业务关键型工作负载自动故障转移的同步复制关系。
+
+
+.相关信息
+* link:task-add-systems.html["将存储系统添加到 NetApp Console 本地部署"]
+

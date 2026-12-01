@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-fleet-mgmt-get-started.html 
 keywords: iam, quick start, get started, get started with iam, identity and access management 
-summary: 通过创建文件夹和舰队层次结构、添加成员、添加资源并将这些资源放入正确的舰队，在 NetApp Console 本地部署中设置身份和访问权限。 
+summary: 通过创建文件夹和机队、添加资源以及添加具有所需角色的成员，在 NetApp Console 本地部署中设置身份和访问权限。 
 ---
 = 开始使用 NetApp Console 本地部署中的身份和访问权限
 :hardbreaks:
@@ -14,45 +14,58 @@ summary: 通过创建文件夹和舰队层次结构、添加成员、添加资�
 
 
 [role="lead"]
-在 NetApp Console 本地部署中，设置文件夹和队列层次结构，添加成员和起始权限，并将资源添加到正确的队列中并进行放置，以便合适的团队可以访问和管理它们。
+创建文件夹和机队，向其中添加资源，并为成员授予其在 NetApp Console 本地部署中所需的角色。
 
 .必需的访问角色
-超级管理员、组织管理员或文件夹或车队管理员。link:reference-iam-predefined-roles.html["了解访问角色"]。
+组织管理员或超级管理员。link:reference-iam-predefined-roles.html["了解访问角色"]。
 
-您需要*组织管理员*或*超级管理员*角色才能完成初始设置。设置完成后，您可以根据组织的变化管理资源、成员访问权限和舰队访问权限。
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["一个"] 添加或发现资源
+
+[[sign-in-for-the-first-time]]
+== 首次登录
+
+第一个登录到 NetApp Console 本地部署的用户将自动仅获得 *组织管理员* 和 *控制台操作管理员* 角色。拥有这些角色后，该用户可以添加其他成员并在 Console > 系统配置页面上配置所有内容，例如添加成员所需的电子邮件服务器。该用户还可以从 Active IQ Unified Manager 进行迁移，而无需添加角色。link:task-aiqum-migrate-console.html["了解如何从 Active IQ Unified Manager 迁移"]。
+
+添加其他管理员后，请决定是由第一个用户保留这些角色，还是将其转移给一个或多个其他用户link:concept-iam-choose-roles.html#plan-first-user-roles["了解如何选择访问角色"]。
+
+
+
+[[set-up-your-organization]]
+== 设置您的组织
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["一个"] 创建您的文件夹和车队层次结构
 [role="quick-margin-para"]
-将系统添加到 Console 本地部署。在初始设置过程中，通常在选择默认机群的同时添加系统。
-
-[role="quick-margin-para"]
-了解如何创建或发现资源：
-
-[role="quick-margin-list"]
-* https://docs.netapp.com/us-en/storage-management-ontap-onprem/index.html["本地 ONTAP 集群"^]
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["两个"] 创建您的文件夹和车队层次结构
-[role="quick-margin-para"]
-创建与业务层次结构匹配的其他队列和文件夹。
+创建与业务结构相匹配的文件夹和群组。控制台本地部署会创建一个默认群组，因此小型组织可以跳过此步骤。
 
 [role="quick-margin-para"]
 link:task-iam-manage-folders-fleets.html["了解如何使用文件夹和队列组织资源"]。
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["三"] 将资源与正确的队列关联
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["两个"] 向正确的机群添加资源
 [role="quick-margin-para"]
-在 Console 本地部署中添加或发现系统会自动将资源与当前选定的机群相关联。要使系统可供正确的团队使用，请将其与层次结构中的相应机群相关联。
+选择机群，然后添加您的系统。Console 本地部署会自动将每个系统置于所选机群中。在初始设置期间，通常会选择默认机群。要使系统可供其他机群使用，请将其与这些机群关联。
 
 [role="quick-margin-list"]
-* link:task-iam-manage-resources.html["了解如何管理文件夹和队列中的资源"]。
+* link:task-add-systems.html["将存储系统添加到 NetApp Console 本地部署"]
+* link:task-iam-manage-resources.html["了解如何管理文件夹和队列中的资源"]
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["四个"] 添加成员并分配起始权限
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["三"] 添加成员并分配角色
 [role="quick-margin-para"]
-根据管理内容，在组织、文件夹或队列级别添加成员并为其分配角色。
+根据每个成员的管理内容，在组织、文件夹或机队级别添加成员并为其分配角色。
+
+
+NOTE: 在添加成员之前，请配置电子邮件服务器，因为 Console 本地部署会通过它发送邀请。要添加目录用户或组，还应集成您的目录服务。link:task-console-configure-notifications-delivery.html#configure-an-email-server["了解如何配置电子邮件服务器"]。link:task-iam-active-directory-integrate.html["了解如何与您的目录服务集成"]。
 
 [role="quick-margin-para"]
-link:task-iam-manage-members-permissions.html["了解如何管理成员及其权限"]。
+先规划角色，然后再添加成员：
+
+[role="quick-margin-list"]
+* link:concept-iam-choose-roles.html["为 NetApp Console 本地部署用户选择访问角色"]
+* link:task-iam-manage-members-permissions.html["了解如何管理成员及其权限"]
+
+
+[role="quick-margin-para"]
+要让其他用户完成特定舰队的设置，请为其分配*文件夹或舰队管理员*角色。
 
 
 

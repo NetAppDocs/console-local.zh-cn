@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-switch-fleets.html 
 keywords: switch fleets, fleets, navigate between fleets, fleet navigation, iam, identity and access management, netapp console local 
-summary: 如果您的组织包含多个队列，并且您具有这些队列的访问权限，则可以随时在它们之间进行切换。 
+summary: 在您有权访问的 NetApp Console 本地部署中的机队之间进行切换，以便使用每个机队中的资源。 
 ---
 = 在 NetApp Console 本地部署中切换车队
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 如果您的组织包含多个队列，并且您具有这些队列的�
 
 
 [role="lead"]
-在 NetApp Console 本地部署中，如果您有权访问多个集群，则可以随时在它们之间进行切换。
+在 NetApp Console 本地部署中切换到另一个群组，以处理属于它的资源。
 
 
 NOTE: 查看任何*身份和访问权限*页面时，您无法切换到其他机群。

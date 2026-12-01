@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-backup-rec-roles.html 
-keywords: backup and recovery roles, NetApp Backup and Recovery, backup admin, restore admin, clone admin, backup and recovery viewer, backup and recovery super admin, roles, permissions, rbac, access control, identity and access management, netapp console local 
-summary: 您可以将以下角色分配给用户，以便为他们提供对 Console 内 NetApp Backup and Recovery 的访问权限。Backup and Recovery 角色使您能够灵活地为用户分配特定于其在组织内需要完成的任务的角色。如何分配角色取决于您自己的业务和存储管理实践。 
+keywords: data protection, workload recovery, recovery readiness, business continuity, backup governance, separation of duties, Backup and recovery super admin, Backup and recovery backup admin, Backup and recovery restore admin, Backup and recovery clone admin, Backup and recovery backup viewer, NetApp Backup and Recovery, data service roles 
+summary: 备份和恢复角色将 NetApp Console 本地部署中的保护、恢复、克隆和查看职责分开。 
 ---
-= NetApp Backup and Recovery 在 NetApp Console 本地部署中的角色
+= NetApp Console 本地部署的备份和恢复角色
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,29 +14,33 @@ summary: 您可以将以下角色分配给用户，以便为他们提供对 Cons
 
 
 [role="lead"]
-在 NetApp Console 本地部署中，您可以将以下角色分配给用户，以便为他们提供对 Console 内 NetApp Backup and Recovery 的访问权限。Backup and Recovery 角色使您能够灵活地为用户分配特定于其在组织内需要完成的任务的角色。如何分配角色取决于您自己的业务和存储管理实践。
+NetApp Console 本地部署中的备份和恢复角色将保护、恢复、克隆和查看职责分开，以便每个成员仅拥有其工作所需的访问权限。
+
+link:concept-iam-choose-roles.html#data-service-role-examples["了解如何为数据服务选择角色"]。
 
 该服务使用以下特定于 NetApp Backup and Recovery 的角色。
 
-* *备份和恢复超级管理员*：在 NetApp Backup and Recovery 中执行任何操作。
-* *Backup and recovery backup admin*：在 NetApp Backup and Recovery 中执行备份到本地快照、复制到辅助存储以及备份到对象存储操作。
-* *备份和恢复还原管理*：使用 NetApp Backup and Recovery 还原工作负载。
-* *备份和恢复克隆管理*：使用 NetApp Backup and Recovery 克隆应用程序和数据。
-* *备份和恢复查看器*：查看 NetApp Backup and Recovery 中的信息，但不执行任何操作。
+* [[backup-and-recovery-super-admin]]*备份和恢复超级管理员*：在 NetApp Backup and Recovery 中执行任何操作。
+* [[backup-and-recovery-backup-admin]]*备份和恢复备份管理员*：在 NetApp Backup and Recovery 中执行备份到本地快照、复制到二级存储以及备份到对象存储的操作。
+* [[backup-and-recovery-restore-admin]]*备份和恢复还原管理员*：使用 NetApp Backup and Recovery 还原工作负载。
+* [[backup-and-recovery-clone-admin]]*备份和恢复克隆管理员*：使用 NetApp Backup and Recovery 克隆应用程序和数据。
+* [[backup-and-recovery-backup-viewer]]*备份和恢复备份查看器*：查看 NetApp Backup and Recovery 中的信息，但不执行任何操作。
 
 
-有关所有 NetApp Console 访问角色的详细信息，请参见 https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["Console 设置和管理文档"^]。
+所有 Backup and Recovery 权限仅适用于分配该角色的组织、文件夹或 fleet 范围内的资源。
+
+link:reference-iam-predefined-roles.html["比较所有记录的访问角色"]。
 
 
 
-[[roles-used-for-common-actions]]
-== 用于常见操作的角色
+[[backup-and-recovery-permissions-for-common-actions]]
+== 常见操作的备份和恢复权限
 
-下表显示了每个 NetApp Backup and Recovery 角色可以为所有工作负载执行的操作。
+比较 Backup and Recovery 角色权限，以确定谁保护您的工作负载、谁还原和克隆工作负载以及谁只能查看工作负载。
 
 [cols="20,20,15,15a,15a,15a"]
 |===
-| 功能和操作 | 备份和恢复超级管理员 | 备份和恢复备份管理员 | 备份和恢复还原管理员 | 备份和恢复克隆管理 | 备份和恢复查看器 
+| 功能和操作 | 备份和恢复超级管理员 | 备份和恢复备份管理员 | 备份和恢复还原管理员 | 备份和恢复克隆管理 | 备份和恢复备份查看器 
 
 
 | 添加、编辑或删除主机 | 是 | 否  a| 
@@ -84,7 +88,7 @@ summary: 您可以将以下角色分配给用户，以便为他们提供对 Cons
 
 
 
-| 启动工作负载发现 | 否 | 是  a| 
+| 启动工作负载发现 | 是 | 是  a| 
 是
  a| 
 是
@@ -292,8 +296,8 @@ summary: 您可以将以下角色分配给用户，以便为他们提供对 Cons
 |===
 
 
-[[roles-used-for-workload-specific-actions]]
-== 用于特定于工作负载的操作的角色
+[[workload-specific-backup-and-recovery-permissions]]
+== 特定于工作负载的备份和恢复权限
 
 下表显示了每个 NetApp Backup and Recovery 角色可以对特定工作负载执行的操作。
 
@@ -306,7 +310,7 @@ summary: 您可以将以下角色分配给用户，以便为他们提供对 Cons
 
 [cols="20,20,15,15a,15a"]
 |===
-| 功能和操作 | 备份和恢复超级管理员 | 备份和恢复备份管理员 | 备份和恢复还原管理员 | 备份和恢复查看器 
+| 功能和操作 | 备份和恢复超级管理员 | 备份和恢复备份管理员 | 备份和恢复还原管理员 | 备份和恢复备份查看器 
 
 
 | 查看群集、命名空间、存储类和 API 资源 | 是 | 是  a| 

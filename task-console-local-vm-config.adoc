@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-local-vm-config.html 
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host 
-summary: 您可以在部署 Console 本地部署后对现有 VCenter 或 ESXi 主机进行更改。 
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password 
+summary: 从维护控制台维护 NetApp Console 本地部署虚拟机，包括 maint 密码、路由、搜索域、CIDR 和诊断工具。 
 ---
-= 维护您的 vCenter 或 ESXi 主机以进行 NetApp Console 本地部署
+= 维护 NetApp Console 本地部署虚拟机
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,27 +14,22 @@ summary: 您可以在部署 Console 本地部署后对现有 VCenter 或 ESXi �
 
 
 [role="lead"]
-在 NetApp Console 本地部署中，您可以在部署 Console 本地部署后对现有 VCenter 或 ESXi 主机进行更改。
+通过更改维护密码、更新网络设置和打开诊断工具，确保运行 NetApp Console 本地部署的虚拟机的安全性和可访问性。
 
-使用 VM Web 控制台执行以下维护任务：
-
-* 重新启动控制台本地部署
-* 更新静态路由
-* 更新搜索域
-
+要添加 CPU 或内存，link:task-console-local-increase-vm-size.html["增加虚拟机大小"]。
 
 .限制
-您只能通过维护控制台查看（不更新）有关 IP 地址、DNS 和网关的信息。
+维护控制台显示 IP 地址、DNS 和网关。您无法从维护控制台更改它们。
 
 
 
-[[access-the-vm-maintenance-console]]
-== 访问VM维护控制台
+[[access-the-maintenance-console-of-the-console-local-deployment-vm]]
+== 访问 Console 本地部署 VM 的维护控制台
 
-您可以从 vSphere 客户端访问维护控制台。
+访问维护菜单，以便在托管 Console 本地部署的虚拟机上更改设置并运行诊断。
 
 .步骤
-. 打开 VSphere 客户端并登录到 VCenter。
+. 打开 vSphere 客户端并登录到 vCenter。
 . 选择托管 Console 本地部署的 VM 实例。
 . 选择 *Launch Web Console*。
 . 使用创建 VM 实例时指定的用户名和密码登录到 VM 实例。用户名是 `maint`，密码是您在创建 VM 实例时指定的密码。
@@ -42,29 +37,38 @@ summary: 您可以在部署 Console 本地部署后对现有 VCenter 或 ESXi �
 
 
 
-[[change-the-maint-user-password]]
-=== 更改维护用户密码
+[[change-the-maint-user-password-for-the-console-local-deployment-vm]]
+== 更改 Console 本地部署 VM 的 maint 用户密码
 
-您可以更改 `maint`用户的密码。
+更改 maint 密码，使其符合贵公司的安全标准，这可能需要密码轮换。
 
 .步骤
-. 打开 VSphere 客户端并登录到 VCenter。
+. 打开 vSphere 客户端并登录到 vCenter。
 . 选择托管 Console 本地部署的 VM 实例。
 . 选择 *Launch Web Console*。
 . 使用创建 VM 实例时指定的用户名和密码登录到 VM 实例。用户名是 `maint`，密码是您在创建 VM 实例时指定的密码。
 . 输入 `1`以查看 `System Configuration`菜单。
-. 输入 `1`以更改维护用户密码，然后按照屏幕上的提示操作。
+. 输入 `1`以选择*更新维护密码*，然后按照屏幕提示操作。
 
+
+
+
+[[restart-console-local-deployment]]
+== 重新启动控制台本地部署
+
+当 Console 本地部署没有响应时，请重新启动它，以便您可以再次使用。
+
+必要时使用虚拟机工具重新启动 Console 本地部署。
 
 
 
 [[view-network-settings-for-the-console-local-deployment-vm]]
-=== 查看 Console 本地部署虚拟机的网络设置
+== 查看 Console 本地部署虚拟机的网络设置
 
-查看 vSphere 客户端中 Console 本地部署虚拟机的网络设置，以确认或排除网络问题。您只能查看（不能更新）以下网络设置：IP 地址和 DNS 详细信息。
+查看 IP 地址、DNS 和网关，以便对 VM 上的网络问题进行故障排除。
 
 .步骤
-. 打开 VSphere 客户端并登录到 VCenter。
+. 打开 vSphere 客户端并登录到 vCenter。
 . 选择托管 Console 本地部署的 VM 实例。
 . 选择 *Launch Web Console*。
 . 使用创建 VM 实例时指定的用户名和密码登录到 VM 实例。用户名是 `maint`，密码是您在创建 VM 实例时指定的密码。
@@ -74,14 +78,15 @@ summary: 您可以在部署 Console 本地部署后对现有 VCenter 或 ESXi �
 
 
 
-[[update-the-static-routes-for-the-console-local-deployment-vm]]
-=== 更新 Console 本地部署虚拟机的静态路由
+[[update-static-routes-for-the-console-local-deployment-vm]]
+== 更新 Console 本地部署虚拟机的静态路由
 
-根据需要添加、更新或删除控制台本地部署虚拟机的静态路由。
+添加、更新或删除静态路由，以便虚拟机使用您指定的路径。
 
 .步骤
-. 打开 VSphere 客户端并登录到 VCenter。
+. 打开 vSphere 客户端并登录到 vCenter。
 . 选择托管 Console 本地部署的 VM 实例。
+. 拍摄虚拟机的快照，以便在更改导致问题时有一个恢复点。如果 VMware Tools 和您的环境支持，请启用来宾文件系统静默。
 . 选择 *Launch Web Console*。
 . 使用创建 VM 实例时指定的用户名和密码登录到 VM 实例。用户名是 `maint`，密码是您在创建 VM 实例时指定的密码。
 . 输入 `2`以查看 `Network Configuration`菜单。
@@ -93,17 +98,18 @@ summary: 您可以在部署 Console 本地部署后对现有 VCenter 或 ESXi �
 
 
 
-[[update-domain-search-settings-for-the-console-local-deployment-vm]]
-=== 更新 Console 本地部署虚拟机的域搜索设置
+[[update-search-domains-for-the-console-local-deployment-vm]]
+== 更新 Console 本地部署虚拟机的搜索域
 
-您可以更新 Console 本地部署虚拟机的搜索域设置。
+更新搜索域，以便虚拟机解析指定域中的名称。
 
 .步骤
-. 打开 VSphere 客户端并登录到 VCenter。
+. 打开 vSphere 客户端并登录到 vCenter。
 . 选择托管 Console 本地部署的 VM 实例。
+. 拍摄虚拟机的快照，以便在更改导致问题时有一个恢复点。如果 VMware Tools 和您的环境支持，请启用来宾文件系统静默。
 . 选择 *Launch Web Console*。
 . 使用创建 VM 实例时指定的用户名和密码登录到 VM 实例。用户名是 `maint`，密码是您在创建 VM 实例时指定的密码。
-. 输入 `2``以查看 `Network Configuration`菜单。
+. 输入 `2`以查看 `Network Configuration`菜单。
 . 输入 `8`以更新域搜索设置，然后按照屏幕上的提示操作。
 . 按 Enter。
 . （可选）进行其他更改。
@@ -112,14 +118,39 @@ summary: 您可以在部署 Console 本地部署后对现有 VCenter 或 ESXi �
 
 
 
-[[access-the-console-local-deployment-diagnostic-tools]]
-[[connect-vcenter-host]]
-=== 访问 Console 本地部署诊断工具
+[[change-the-pod-and-service-network-cidrs-for-console-local-deployment]]
+[[change-pod-service-network-cidrs]]
+== 更改 Console 本地部署的 Pod 和服务网络 CIDR
 
-访问诊断工具以对 Console 本地部署的问题进行故障排除。NetApp 支持人员在排查问题时可能会要求您执行此操作。
+当 pod 和服务网络与您网络上的地址发生冲突时，请将它们移出默认的 10.42.0.0/16 和 10.43.0.0/16 范围。
+
+
+CAUTION: 更改范围会重新安装内部平台并重新启动 VM。在重新启动完成之前，控制台本地部署不可用。
 
 .步骤
-. 打开 VSphere 客户端并登录到 VCenter。
+. 打开 vSphere 客户端并登录到 vCenter。
+. 选择托管 Console 本地部署的 VM 实例。
+. 拍摄虚拟机的快照，以便在更改导致问题时有一个恢复点。如果 VMware Tools 和您的环境支持，请启用来宾文件系统静默。
+. 选择 *Launch Web Console*。
+. 使用创建 VM 实例时指定的用户名和密码登录到 VM 实例。用户名是 `maint`，密码是您在创建 VM 实例时指定的密码。
+. 输入 `1`以查看 `System Configuration`菜单。
+. 输入 `5`以选择*更新 Pod/服务网络 CIDR*。
+. 在提示符处，输入新的 Pod 网络 CIDR 和新的服务网络 CIDR。
+. 确认预检查报告 `No reachability detected to configured ranges.`
+. 输入 `yes`以确认更改。
+. 等待虚拟机重新启动。
+
+
+
+
+[[access-the-console-local-deployment-diagnostic-tools]]
+[[connect-vcenter-host]]
+== 访问 Console 本地部署诊断工具
+
+打开诊断工具，以便根据 NetApp 支持人员的要求对问题进行故障排除。
+
+.步骤
+. 打开 vSphere 客户端并登录到 vCenter。
 . 选择托管 Console 本地部署的 VM 实例。
 . 选择 *Launch Web Console*。
 . 使用创建 VM 实例时指定的用户名和密码登录到 VM 实例。用户名是 `maint`，密码是您在创建 VM 实例时指定的密码。
@@ -130,18 +161,16 @@ summary: 您可以在部署 Console 本地部署后对现有 VCenter 或 ESXi �
 
 
 [[access-the-console-local-deployment-diagnostic-tools-remotely]]
-=== 远程访问 Console 本地部署诊断工具
+== 远程访问 Console 本地部署诊断工具
 
-您可以使用 Putty 等工具远程访问诊断工具。通过分配一次性密码，启用对 Console 本地部署虚拟机的 SSH 访问。
-
-SSH 访问启用了复制和粘贴等高级终端功能。
+设置一次性密码，以便您可以从自己的计算机运行诊断工具。
 
 .步骤
-. 打开 VSphere 客户端并登录到 VCenter。
+. 打开 vSphere 客户端并登录到 vCenter。
 . 选择托管 Console 本地部署的 VM 实例。
 . 选择 *Launch Web Console*。
 . 使用创建 VM 实例时指定的用户名和密码登录到 VM 实例。用户名是 `maint`，密码是您在创建 VM 实例时指定的密码。
 . 输入 `3`以查看 `Support and Diagnostics`菜单。
-. 进入 `2`以访问诊断工具，并按照屏幕提示配置一个 24 小时后到期的一次性密码。
+. 输入 `2`以设置一次性密码，然后按照屏幕上的提示操作。密码将在 24 小时后过期。
 . 请使用 SSH 工具（如 Putty），使用您配置的用户名 `diag`和一次性密码连接到 Console 本地部署虚拟机。
 

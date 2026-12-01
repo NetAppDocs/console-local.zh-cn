@@ -1,0 +1,224 @@
+---
+sidebar: sidebar 
+permalink: task-aiqum-migrate-console.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, users, directory server, email server, performance service levels, validate, fleet, historical data, import history, exporter 
+summary: 将集群、用户、服务器设置和服务级别从 Active IQ Unified Manager 迁移到 NetApp Console 本地部署，然后导入 90 天的历史记录。 
+---
+= 将 Active IQ Unified Manager 迁移到 NetApp Console 本地部署
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+将集群、用户、目录服务器和电子邮件服务器设置以及性能服务级别从 Active IQ Unified Manager (Unified Manager) 移动到 NetApp Console 本地部署，以便您可以在一个位置管理它们。迁移成功后，请导入 90 天的容量和性能历史记录以保留趋势数据。
+
+.必需角色
+超级管理员或 Console 操作管理员。link:reference-iam-console-operations-roles.html["了解控制台操作角色"]。
+
+
+
+[[before-you-begin]]
+== 开始之前
+
+确保您具有所需的角色。获取方式取决于如何部署 Console 本地部署：
+
+* *新安装 5.1.0 版*：第一个登录的用户具有组织管理员和控制台操作管理员角色，以便该用户可以进行迁移。如果您将任一角色移交给了其他用户，请link:task-iam-manage-roles.html["查看每个成员所担任的角色"]查找谁具有控制台操作管理员角色。
+* *升级到版本 5.1.0*：link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["添加控制台操作管理员角色"] 给已具有组织管理员角色的用户，然后使用该用户进行迁移。link:task-upgrade-console-local.html#assign-console-operations-admin-before-migration["了解升级后的操作"]。
+
+
+收集以下详细信息，以便您可以将 Console 本地部署连接到 Unified Manager 和您的群集，而不会出现验证错误：
+
+* Unified Manager 实例的地址，以及维护用户的用户名和密码。
+* 要迁移的每个群集的 ONTAP 管理员密码。
+* Unified Manager 电子邮件服务器的密码，如果您要迁移它并且服务器需要密码。
+* Unified Manager 目录服务器的密码（如果要迁移）。
+
+
+确保控制台本地部署可以访问 Unified Manager 实例和集群。
+
+控制台本地部署支持从 Unified Manager 9.13 或更高版本迁移，以及迁移运行 ONTAP 9.12 或更高版本的集群。
+
+
+
+[[time-limits-and-repeat-runs-for-unified-manager-migrations]]
+== Unified Manager 迁移的时间限制和重复运行
+
+请计划何时运行和重新运行迁移，以便在已保存进度的窗口内完成，并避免重复已完成的工作。
+
+* 控制台本地部署可保存您在每个步骤中的进度。在开始后 72 小时内从待定操作恢复运行。72 小时后，开始新的运行。
+* 运行使用 Console 本地部署发现的资源和设置。它不包括发现后在 Unified Manager 或 Console 本地部署中进行的更改。要包含这些更改，请开始新的运行。
+* 如果在发现后将目录服务器添加到 Console 本地部署，则迁移不会替换它。Console 本地部署将 Unified Manager 目录服务器标记为失败并显示原因。
+* 您可以多次迁移相同的 Unified Manager 实例。控制台本地部署会将您已导入的对象标记为失败，并显示原因。
+
+
+
+
+[[migrate-clusters-users-and-settings-from-active-iq-unified-manager]]
+== 从 Active IQ Unified Manager 迁移集群、用户和设置
+
+选择要带入 Console 本地部署的 Unified Manager 资源，并在迁移前进行检查，以便仅导入您想要的内容。
+
+.步骤
+. 选择 *管理 > 迁移 Active IQ Unified Manager*。
+. 选择*开始迁移*。
+. 在*发现*页面上，输入 *Unified Manager 地址*、*用户名*和*密码*，然后选择*下一步*。
++
+控制台本地部署连接到 Unified Manager 并发现可导入的资源。Unified Manager 中没有任何更改。
+
++
+如果发现失败并退出向导，请在*迁移*表中为该运行选择*重新发现*，以再次发现资源。
+
+. 在*查看和验证资源*页面上，查看每个部分并根据需要更新选择。默认情况下，Console 本地部署将选择所有符合条件的资源。
++
+.. 在*群集*中，输入要迁移的每个群集的 ONTAP 管理员密码。用户名默认为 `admin`。如果用户名为空，请输入。清除不想迁移的任何群集的复选框。
++
+要一次更新多个集群的密码，请使用*更新密码*批量操作。此操作仅更改密码，而不更改用户名。
+
++
+控制台本地部署将所选集群添加到名为 *Unified Manager Fleet* 的 fleet 中。
+
+.. 在*电子邮件服务器*中，选择要用于邀请本地用户和发送通知的电子邮件服务器：
++
+*** *控制台*：使用控制台本地部署已有的电子邮件服务器。
+*** *Unified Manager*：迁移 Unified Manager 电子邮件服务器。如果电子邮件服务器需要密码，请输入密码。否则，不会显示密码字段。
++
+如果 Console 本地部署和 Unified Manager 都没有电子邮件服务器，则 Console 本地部署无法导入本地用户。
+
+
+
+.. 在*目录服务器*中，选择要用于远程用户登录的目录服务器：
++
+*** *Unified Manager*：迁移 Unified Manager 目录服务器。选择主服务器，可选择*添加其他服务器*，然后输入密码。
+*** *无*：不迁移目录服务器。
++
+控制台本地部署仅迁移已启用的 Active Directory 服务器。如果控制台本地部署已经有一个目录服务器，或者如果 Unified Manager 没有，则无法迁移目录服务器。
+
+
+
+.. 在*本地用户*中，选择要导入的用户。
++
+*Role in Console* 列显示了每个用户接收的 Console 本地部署角色link:concept-aiqum-migration.html#user-roles-in-console["了解每个用户接收的 Console 本地部署角色"]。
+
++
+如果某个用户的*准备导入*为*否*，则 Console 本地部署无法导入该用户。选择信息图标以查看原因。
+
++
+控制台本地部署不要求提供本地用户密码。迁移后，它会向每个导入的用户发送设置密码的电子邮件邀请。
+
+.. 在*远程用户*中，选择要导入的用户。
++
+仅当迁移后目录服务器可用时，Console 本地部署才会导入远程用户。如果 Console 本地部署已有一个，其设置必须与 Unified Manager 目录服务器匹配。link:concept-aiqum-migration.html#resource-dependencies["了解目录服务器规则"]。
+
+.. 在*性能服务级别*中，选择要导入的自定义性能服务级别。
++
+Console 本地部署将每个选定的性能服务级别导入为性能策略，并为每个策略创建存储类，以便工作负载保留其性能设置。它不会导入系统定义的级别、与现有性能策略匹配的级别或按分配空间设置峰值 IOPS 的级别。link:concept-aiqum-migration.html#resources-not-imported["了解迁移未导入的内容"]。
+
+
+
+. 选择*验证*。
++
+验证可能需要几分钟时间。要在验证运行时关闭进度窗口，请选择*离开*。在*迁移 Active IQ Unified Manager* 页面上跟踪进度。
+
++
+如果选择迁移 Unified Manager 电子邮件服务器，验证会将主题为“Test SMTP Config for Unified Manager to Console Migration”的测试电子邮件发送到 Console 本地部署用户的电子邮件地址。
+
+. 如果验证失败，请修复错误并再次验证。link:#fix-validation-errors["修复验证错误"]。
+. 验证成功后，选择*下一步*。
+. 在*迁移*页面上，查看*发现和选择的资源*表。该表将要迁移的资源与控制台本地部署在 Unified Manager 中发现的资源进行了比较。
+. 选择*迁移*。
++
+此时向导将关闭，迁移将在后台运行。
+
+. 在 *迁移 Active IQ Unified Manager* 页面上，跟踪运行的 *迁移状态*。状态从 *正在迁移* 更改为 *已迁移*。如果迁移失败，状态为 *失败*，挂起的操作为 *迁移*。选择 *迁移* 仅重试失败的资源。
+
+
+
+
+[[fix-validation-errors-in-a-unified-manager-migration]]
+[[fix-validation-errors]]
+== 修复 Unified Manager 迁移中的验证错误
+
+更正阻止验证的凭据或资源选择，以便无需重新开始即可继续迁移。
+
+如果验证失败，Console 本地部署将突出显示有错误的部分。修复向导中的错误，或离开向导，稍后返回运行。
+
+.步骤
+. 如果您离开了向导，请转到*管理 > 迁移 Active IQ Unified Manager*。在 *Migration* 表中，找到具有 *Validation Failed* 状态的运行，然后选择 *Fix errors*。
+. 展开显示*验证失败*的每个部分。
+. 要查看集群验证失败的原因，请选择集群旁边的错误图标。
++
+例如，群集可能会拒绝凭据或无法访问。
+
+. 修复错误：
++
+** 请输入集群、电子邮件服务器或目录服务器的正确密码。
+** 取消选中不想迁移的任何集群的复选框，例如无法访问的集群。
+
+
+. 选择*验证*。
+
+
+
+
+[[confirm-migrated-clusters-and-users-in-console-local-deployment]]
+== 确认在 Console 本地部署中迁移的集群和用户
+
+验证您选择的集群和用户是否已到达 Console 本地部署，以便您可以识别任何未导入的集群和用户。
+
+在迁移状态为*已迁移*后完成这些检查。
+
+.步骤
+. 要确认集群，请选择 *存储 > 机群* ，然后选择 *Unified Manager 机群* 。该机群列出了您迁移的集群。
+. 要确认用户，请选择*管理 > 身份和访问 > 成员*。该列表显示您导入的本地用户和远程用户。
+
+
+确认迁移后，具有组织管理员角色的用户可以添加成员并创建 fleet，而不必继续使用 *Unified Manager Fleet*。link:task-iam-manage-members-permissions.html["了解如何添加成员和分配角色"]。link:task-iam-manage-folders-fleets.html["了解如何管理文件夹和机群"]。
+
+
+
+[[import-90-days-of-unified-manager-history]]
+[[import-historical-data]]
+== 导入 90 天 Unified Manager 历史记录
+
+导入您迁移的集群的 90 天容量和性能历史记录，以便 Console 本地部署中的图表包含迁移之前的趋势。link:reference-aiqum-metrics-mapping.html["了解哪些图表显示导入的历史记录，以及哪些内容未结转"]。
+
+.在导入之前
+* 确保 Unified Manager 主机具有 Java 11 或更高版本。
+* 请确保您拥有对 `netapp_performance`、 `netapp_model`、 `ocum`和 `opm`数据库具有读取（SELECT）访问权限的 MySQL 帐户。导出器捆绑包中的 README 说明了如何创建该帐户。
+* 确保运行导出程序的主机可以访问 Unified Manager MySQL 实例。这通常是 Unified Manager 主机。
+* 一次运行一个历史记录导入，并为每次迁移运行上传一个存档。
+
+
+.步骤
+. 选择 *管理 > 迁移 Active IQ Unified Manager*。
+. 在 *Migration* 表中，找到具有 *Migrated* 状态的运行，然后选择 *Import history*。
+. 选择*下载*以获取导出器捆绑包（一个  `.tar` 文件）。
++
+捆绑包包含 JAR 文件、README 和清单文件。每个捆绑包仅适用于一次迁移。对于另一次迁移，请下载新的捆绑包，并使用同一次下载中的 JAR 和清单。您在不同日期添加的集群可以具有不同的导出窗口。
+
+. 将捆绑包复制到 Unified Manager 主机并解压缩。使用页面上的命令，并按照主机类型（VMware vSphere OVA、Linux 或 Windows）的 README 进行操作。
+. 使用 MySQL 用户名运行导出器，并在出现提示时输入 MySQL 密码。
++
+导出程序会创建历史数据的 `.zst`存档，默认命名为 `data.ndjson.zst`。
+
++
+如果导出程序警告它跳过了某些组，则该文件仍然存在，但它缺少警告列出的集群上这些指标组的数据。保存输出，以防您联系支持人员。
+
++
+如果导出程序在失去 MySQL 连接后报告“导出中止”，则文件不完整。请勿上传。修复 MySQL 问题并再次运行导出程序。它将重新开始。
+
+. 将存档复制到可以访问 Console 本地部署的计算机。在步骤 4 中，*上传存档*，选择存档，然后选择*导入*。
++
+Console 本地部署将验证文件并在后台导入数据。您可以在导入开始后离开页面。
+
+. 在 *Migration* 表的 *History status* 列中跟踪导入。
++
+在您上传文件之前，状态为 *n/a*。上传后，状态将变为*正在导入*，然后变为*已完成*、*部分完成*或*失败*。
+
+
+
+如果导入失败，则运行在*迁移状态*列中显示*部分迁移*，在*历史记录状态*列中显示*失败*。再次选择该运行的*导入历史记录*以进行重试。Console 本地部署会保留已导入的数据并将其跳过。您最多可以重试三次或三天，以先到者为准。之后，Console 本地部署将删除上传的归档，挂起操作显示 *n/a*。

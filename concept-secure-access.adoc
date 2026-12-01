@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-secure-access.html 
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local 
-summary: 了解 NetApp Console 本地部署中提供的安全选项，包括 Active Directory 集成和多因素身份验证。 
+summary: 了解 HTTPS 证书、Active Directory 集成和多因素身份验证如何保护对 NetApp Console 本地部署的访问。 
 ---
 = 了解如何安全访问 NetApp Console 本地部署
 :hardbreaks:
@@ -14,7 +14,16 @@ summary: 了解 NetApp Console 本地部署中提供的安全选项，包括 Act
 
 
 [role="lead"]
-NetApp Console 本地部署提供多层安全性，以保护您的存储管理环境并控制谁可以访问它。
+使用 NetApp Console 本地部署中的安全层来保护您的存储管理环境并控制谁可以访问它。
+
+
+
+[[use-a-ca-signed-https-certificate-for-console-access]]
+== 使用 CA 签名的 HTTPS 证书进行控制台访问
+
+默认情况下，NetApp Console 本地部署使用自签名证书进行 HTTPS 访问。如果您的组织需要 CA 签名的证书，您可以安装一个证书或续订现有证书。
+
+link:task-install-ca-cert.html["安装或续订 CA 签名的 HTTPS 证书"]。
 
 
 
@@ -56,4 +65,10 @@ link:task-user-settings.html["为 NetApp Console 本地部署启用 MFA"]。
 
 跟踪 NetApp Console 本地部署中的所有用户活动（包括 API 和服务帐户用户），以进行合规性和安全性调查。
 
+使用 Webhook 将审计记录传送到配置为通知团队或启动后续工作流程的外部应用程序。
+
 link:task-audit-console-activity.html["查看 NetApp Console 本地部署的审核日志"]。
+
+如果您的角色允许您查看“审核”页面，请找到 Console assistant 工作流并查看其系统建议。link:task-audit-console-activity.html#review-console-assistant-workflows["查看控制台助理工作流程"]。
+
+link:reference-audit-actions-services.html["了解审核页面中的服务、操作和列"]。

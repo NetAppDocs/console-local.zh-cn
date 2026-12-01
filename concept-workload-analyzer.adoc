@@ -72,5 +72,8 @@ NOTE: LUN 的工作负载图表不能提供与卷的图表相同级别的详细�
 
 使用每个分析部分中的预测切换可将图表时间线扩展到当前时间之外，并根据观察到的趋势预测未来值。虚线将预测值与实际数据区分开来。当预测表明可能发生阈值违规时，分析器还会显示洞察消息，以及预计的违规时间。
 
+
+NOTE: 如果您从 Active IQ Unified Manager 迁移，某些图表会显示您导入的历史记录。 link:reference-aiqum-metrics-mapping.html["了解哪些图表显示导入的历史记录，哪些历史记录不会结转。"]
+
 .相关信息
 link:task-analyzer-volume-latency-investigate.html["调查卷上的高延迟"]。link:task-analyzer-volume-throughput-investigate.html["调查卷上的高吞吐量需求"]。link:task-analyzer-volume-capacity-investigate.html["调查卷的容量增长情况"]。link:reference-workload-analyzer-metrics.html["了解 NetApp Console 本地部署中的 Workload Analyzer 指标"]。

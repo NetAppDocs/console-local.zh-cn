@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-audit-console-activity.html 
-keywords: administer, monitor, timeline, notifications, alerts, events, notification center, email, audit page, audit action 
-summary: '您可以从"审核"页面审核用户活动（从 UI 和 API 启动），还可以监视 Console 正在执行的操作的状态，以查看是否存在任何需要解决的问题。您可以从"审核"页面查看状态，或将审核日志配置为发送到您自己的 syslog 服务器。' 
+keywords: administer, monitor, audit log, audit logs, activity log, audit trail, who changed, compliance, request ID, CSV export, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, select destinations, deactivate destination 
+summary: 在 NetApp Console 本地部署中搜索审核日志，查看 API 请求和控制台助手工作流，将操作追溯到 ONTAP，并导出日志。 
 ---
-= 审核 NetApp Console 本地部署活动
+= 在 NetApp Console 本地部署中搜索、跟踪和导出审核日志
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,61 +14,193 @@ summary: '您可以从"审核"页面审核用户活动（从 UI 和 API 启动�
 
 
 [role="lead"]
-在合规性审查期间记录管理活动，以验证访问权限更改并保留整个 NetApp Console 本地部署的操作记录。
+通过搜索、跟踪、下载和导出审计日志来查找谁在 NetApp Console 本地部署中更改了资源，以支持事件调查和合规性审查。
 
 .必需角色
-超级管理员、组织管理员、文件夹和车队管理员、运营支持分析师、超级查看者、组织查看者或文件夹和车队查看者。link:reference-iam-predefined-roles.html["了解访问角色"]。
-
-您可以在 Console 本地部署中查看审计活动，并下载审计日志的 CSV 文件。
+超级管理员、组织管理员、文件夹或舰队管理员、运营支持分析师、超级查看者或组织查看者。link:reference-iam-predefined-roles.html["了解访问角色"]。
 
 
 
+[[what-the-audit-logs-record]]
+== 审核日志记录的内容
+
+审核日志记录组织中的活动，包括用户、API、服务帐户和控制台助理执行的操作。
+
+控制台本地部署事件涵盖以下类型的活动：
+
+* 身份和访问管理（IAM）：管理您的组织，例如添加用户、创建机队和关联资源。
+* 存储管理：管理存储资源，包括手动、自动化和人工智能辅助（代理）配置。
+* 控制台管理：管理系统设置、配置集成和其他管理任务。
+
+
+link:reference-audit-actions-services.html["了解审核页面中的服务、操作和列"]。
+
+
+
+[[search-and-filter-audit-activity]]
 [[audit-user-activity-from-the-audit-page]]
-== 从"审核"页面审核用户活动
+== 搜索并筛选审核活动
 
-在解决事件或验证运营责任时，监控管理活动以跟踪整个 NetApp Console 本地部署的更改。
+将“审核”页面缩小到您需要的事件，例如身份和访问管理更改，以确认谁修改了资源并支持安全调查。
 
-"审核"页面显示用户在组织内完成的操作。例如，您可以验证谁向组织添加了成员、确认用户是否删除了 fleet，或查看用户在组织中执行的其他存储管理操作。
-
-审核日志显示以下服务的活动：
-
-* 租用：与管理组织相关的操作，例如添加用户、创建队列以及关联资源。
-* 存储管理：与管理存储资源相关的操作。
-* 联合身份验证：与管理联合身份验证相关的操作，例如创建联合身份验证以及添加或删除联合身份验证组织。
-
+例如，将*服务*筛选器设置为*租户*以显示身份和访问管理操作，将*资源*筛选器设置为显示特定资源上的操作，或将*用户*筛选器设置为显示特定用户帐户的操作。
 
 .步骤
 . 选择 *Administration > Audit*。
-. 使用表格上方的筛选器可按时间范围、服务、操作、资源、用户或状态缩小审核活动范围。
-
-
-审核条目显示在可以解析用户身份时执行操作的用户。如果无法解析用户的身份，条目将显示用户的 `auth0Id`而不是其姓名。
-
-+ 例如，您可以使用 *Service* 筛选器显示与特定服务相关的操作，也可以使用 *User* 筛选器显示与特定用户帐户相关的操作。
-
-
-
-[[filter-audit-logs-for-identity-and-access-management-actions]]
-=== 筛选身份和访问管理操作的审核日志
-
-查看访问管理更改，以确认谁修改了组织资源，并支持准确的安全调查。
-
-.步骤
-. 选择 *Administration > Audit*。
-. 使用筛选器缩小结果范围。选择 *Service*，然后选择 *Tenancy*。
-. 使用任何其他筛选器进一步细化结果。
+. 使用表格上方的筛选器按*时间*、*服务*、*操作*、*资源*、*用户*或*状态*缩小活动范围。
 +
-例如，使用 *User* 筛选器显示特定用户帐户执行的 IAM 操作。
+表格会随着您更改筛选器而更新。
+
++
+默认情况下，某些列是隐藏的。请使用表头末尾的列选择器来显示或隐藏列。
 
 
 
 
 
-[[download-audit-logs-from-the-audit-page]]
-=== 从审核页面下载审核日志
+[[review-the-api-request-for-an-action]]
+== 查看某项操作的 API 请求
 
-保留组织行动的独立记录，以支持合规审查和未来的事件调查。下载的 CSV 文件包括所有审核日志列，即使您应用筛选器或更改显示的列也是如此。
+查看操作背后的 API 请求，以确认用户或服务要求 Console 本地部署执行的操作。
 
 .步骤
-. 在*审核*页面中，选择表格右上角的下载图标。
+. 选择 *Administration > Audit*。
+. 在表中，找到操作，例如*AddWorkingEnvironment*或*更新用户*。
+. 指向该行，然后选择该行最右侧的详细信息图标。
++
+该行展开以显示 API 请求，包括方法、URL 和正文。
+
+
+
+
+
+[[review-console-assistant-workflows]]
+== 查看控制台助理工作流程
+
+在审核表中查找 Console 助理工作流程，并查看该助理采取的操作，包括系统建议，以便您可以查看该助理提出的建议。
+
+“审核”页面不会列出您向控制台助理提出的只读问题。
+
+.步骤
+. 选择 *Administration > Audit*。
+. 在表中，找到 *Console assistant workflow* 行。
++
+要缩小表格范围，请将 *Service* 设置为 *Console Assistant*，或将 *Action* 设置为 *Console assistant workflow*。
+
+. 选择行旁边的箭头。
++
+工作流将展开以显示助理执行的操作，例如 *已执行的存储管理工具*。
+
+. 要查看操作的详细信息，请指向其行，然后选择该行最右侧的详细信息图标。
+
+
+
+
+[[trace-an-action-in-netapp-console-local-deployment-to-ontap-with-a-correlation-id]]
+[[trace-console-action-to-ontap]]
+== 使用关联 ID 将 NetApp Console 本地部署中的操作跟踪到 ONTAP
+
+查找 ONTAP 系统更改背后的用户和审计事件，并在审计日志和 ONTAP 审计日志中进行匹配。
+
+每个操作都有一个相关 ID。相同的 ID 出现在审核事件和 ONTAP 审核日志中，并且 Console 本地部署将其添加到操作创建或更新的 ONTAP 对象的注释中。两个审核日志都会命名运行操作的用户，而不是通用用户。在您的安全信息和事件管理（SIEM）工具（如 Splunk）中使用该 ID 来构建操作的统一时间线。
+
+例如，当您创建名为 `vol_01`的卷时，审核事件和 `vol_01`注释会显示相同的 ID，例如 `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`。
+
+.步骤
+. 选择 *Administration > Audit*。
+. 在表中，找到要跟踪的事件。
+. 请使用表头末尾的列选择器显示 *Correlation ID* 列，然后复制事件的 ID。
++
+默认情况下，*关联 ID* 列是隐藏的。您无法按关联 ID 筛选表，但 CSV 文件和 API 包含它。
+
+. 在您的 SIEM 工具或 ONTAP 审核日志中，搜索 `correlationId:<ID>`，将 `<ID>`替换为复制的 ID。link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html["了解有关 ONTAP 审核日志记录的信息"^]。
+
+
+
+NOTE: 控制台本地部署保留现有注释文本，并在创建或更新对象时向其添加相关 ID。它在读取或删除对象时不会更改注释。
+
+
+
+[[download-audit-logs-as-a-csv-file]]
+== 将审核日志下载为 CSV 文件
+
+为合规审查和事件调查保留组织操作的独立记录。
+
+.步骤
+. 选择 *Administration > Audit*。
+. 为要下载的事件应用筛选器。
+. 选择表格上方的下载图标。
++
+CSV 文件包含与您的筛选器匹配的事件，并包含所有列。
+
+
+
+
+
+[[export-audit-logs-to-external-applications]]
+== 将审核日志导出到外部应用程序
+
+将审核日志导出到应用程序，当配置更改或其他记录的操作需要注意时，这些应用程序会通知您的团队或启动审核工作流程。
+
+
+
+[[create-a-webhook-destination]]
+=== 创建 Webhook 目标
+
+创建第一个 Webhook 目标，以便外部应用程序可以响应记录的活动。
+
+.步骤
+. 选择 *管理 > 审计 > Webhooks*。
+. 选择*配置 webhook*。
++
+此按钮仅在 Webhook 不存在时显示。如果存在 Webhook，请改为将其选作目标。
+
+. 输入接收应用程序的详细信息，测试 Webhook 并保存。link:task-console-configure-notifications-delivery.html#configure-a-webhook["了解如何配置 Webhook"]。
+
+
+.结果
+返回 *Webhooks* 页面，新 Webhook 在表中显示为已启用。
+
+
+
+[[select-existing-webhook-destinations]]
+=== 选择现有 Webhook 目标
+
+将审核日志导出到已具有 Webhook 的应用程序，以便其工作流可以对记录的活动执行操作。
+
+.步骤
+. 选择 *管理 > 审计 > Webhooks*。
+. 选择*选择目的地*。
+. 选中要使用的每个 Webhook 目标旁边的复选框。
+. 请确认您的选择。
+
+
+.结果
+选定的 Webhook 将显示在 Webhook 目标表中。
+
+
+
+[[deactivate-a-webhook-destination]]
+=== 停用 Webhook 目标
+
+当应用程序的工作流不再需要审核日志时，停止将审核日志导出到该应用程序。
+
+.步骤
+. 选择 *管理 > 审计 > Webhooks*。
+. 在目的地行中，关闭*已启用*开关。
+
+
+.结果
+控制台本地部署停止将审核日志导出到目标。
+
+
+
+[[edit-refresh-or-remove-a-webhook-destination]]
+=== 编辑、刷新或删除 Webhook 目标
+
+更改 Webhook 目标，检查其交付状态，或停止向其发送审核日志。
+
+* link:task-console-configure-notifications-delivery.html#edit-a-webhook["编辑 Webhook 目标"]
+* link:task-console-configure-notifications-delivery.html#refresh-a-webhook-destination["刷新 Webhook 目标"]
+* link:task-console-configure-notifications-delivery.html#remove-a-webhook-destination-from-audit-log-export["从审核日志导出中删除 Webhook 目标"]
 

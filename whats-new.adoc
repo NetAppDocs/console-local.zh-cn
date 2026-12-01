@@ -18,9 +18,262 @@ summary: 了解最新版本的 NetApp Console 本地部署中的新增功能和�
 
 
 
+[[01-december-2026]]
+== 2026 年 12 月 01 日
+
+
+
+[[administration-features]]
+=== 管理功能
+
+管理功能可帮助您设置、保护和维护 NetApp Console 本地部署，包括访问、网络连接、审核、支持数据、迁移和 VM。在升级之前，请检查入站端口更改，因为被阻止端口上的连接将停止工作。
+
+
+
+==== 使用控制台操作角色控制对系统设置的访问
+
+现在，您可以在 NetApp Console 本地部署的 Console > System configurations 页面上控制谁可以配置设置以及谁只能查看设置。Console 操作管理员配置这些设置，而 Console 操作查看者则在不更改设置的情况下查看它们 https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html["了解控制台操作角色"^]。
+
+
+
+==== 在一个页面上添加成员并分配角色
+
+您现在可以在 NetApp Console 本地部署中的一个页面上添加成员并分配角色，以便新用户更快地获得访问权限。您可以从一个可搜索的角色列表中进行选择，而不是角色类别。 https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["了解有关添加成员和分配角色的信息"^]和 https://docs.netapp.com/us-en/console-local/task-iam-manage-roles.html["了解如何管理成员访问权限"^]。
+
+
+
+==== 将角色分配给 Active Directory 组
+
+现在，您可以在 NetApp Console 本地部署中将 Active Directory 组添加为联合组，并为其分配组织、文件夹或群组级别的访问角色，从而更快地加入目录支持的团队。 https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["了解 Active Directory 组角色"^] 和 https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["了解 Active Directory 集成"^]。
+
+
+
+==== 通过多个域控制器保持身份验证可用
+
+现在，您可以添加备份域控制器，以便在主域控制器发生故障时，使目录身份验证仍可用于 NetApp Console 本地部署。您还可以使用 UPN 或 Bind DN 进行连接，将目录搜索限制为特定 OU，并在不删除 Active Directory 集成的情况下对其进行更新 https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["了解 Active Directory 集成"^]。
+
+
+
+==== 在 Active Directory 中断期间保持访问权限
+
+现在，您可以启用本地管理员用户，以便在 Active Directory 不可用或没有组织管理员可用时保留对 NetApp Console 本地部署的紧急访问权限。在中断期间使用它来管理用户和更新角色 https://docs.netapp.com/us-en/console-local/task-iam-activate-local-admin-account.html["了解本地管理员用户"^]。
+
+
+
+==== 通过代理路由出站流量
+
+现在，您可以配置显式或透明代理服务器，以便 NetApp Console 本地部署的出站 Internet 流量遵循组织的网络策略。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["了解代理服务器配置"^]。
+
+
+
+==== 使用 CA 签名的证书保护连接
+
+您现在可以为 NetApp Console 本地部署安装 CA 签名的 HTTPS 证书，以便连接符合组织的安全策略。 https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["了解 CA 签名的 HTTPS 证书"^]
+
+
+
+==== 在审核页面中查看控制台助理工作流程
+
+您现在可以在 NetApp Console 本地部署的“审核”页面中找到 Console 助理工作流以及其他已审核的操作。展开工作流以查看其详细信息，包括系统建议。 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#review-console-assistant-workflows["了解如何查看控制台助理工作流程"^]
+
+
+
+==== 使用关联 ID 跟踪 ONTAP 更改的操作
+
+您现在可以跟踪 NetApp Console 本地部署中的操作所引发的 ONTAP 更改。Console 本地部署将一个关联 ID 添加到审核事件、ONTAP 审核日志以及对已更改的 ONTAP 对象的注释中，以便您可以在 SIEM 工具中构建一个时间轴。 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#trace-console-action-to-ontap["了解如何将控制台操作跟踪到 ONTAP"^]。
+
+
+
+==== 将审核日志导出到 Webhook 目标
+
+现在，您可以将审核日志从 NetApp Console 本地部署导出到 Webhook 目标，以便外部应用程序可以在记录的操作需要注意时通知您的团队或启动审核工作流程。 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#export-audit-logs-to-external-applications["了解有关导出审核日志的信息"^]。
+
+
+
+==== 更改 AutoSupport 向 NetApp 支持部门发送日志和警报的时间
+
+您现在可以在 NetApp Console 本地部署中查看 AutoSupport 设置，并更改其向 NetApp Support 发送存储系统日志和警报的时间。AutoSupport 默认处于启用状态。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["了解 AutoSupport 配置"^]。
+
+
+
+==== 在升级之前将连接移出被阻止的入站端口
+
+版本 5.1.0 阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口（例如用于 Web 接口的 TCP 端口 9083）的集成在安装或升级后会停止工作，因此请在升级前将其移动到允许的端口（例如端口 443 上的 HTTPS） https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本地部署的网络端口"^]。
+
+
+
+==== 从 Active IQ Unified Manager 迁移
+
+您现在可以在一次引导式迁移中将 Active IQ Unified Manager 集群、用户和设置移动到 NetApp Console 本地部署，然后导入 90 天的历史数据以保留趋势。 https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html["了解迁移规划"^] 和 https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html["了解如何从 Unified Manager 迁移"^]。
+
+
+
+==== 选择部署规模，稍后再增加
+
+现在，您可以根据计划管理的存储系统数量，在安装 NetApp Console 本地部署时选择小型、中型或大型部署规模。您可以随着环境的增长而增加规模，但不能回退到较小的规模。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["了解如何从 OVA 安装"^] 和 https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["了解有关增加虚拟机大小的信息"^]。
+
+
+
+==== 更改 Pod 和服务网络 CIDR
+
+现在，当默认范围与您的网络冲突时，您可以从维护控制台更改 NetApp Console 本地部署的内部 pod 和服务网络范围。此更改将重新启动虚拟机，因此请计划停机时间 https://docs.netapp.com/us-en/console-local/task-console-local-vm-config.html#change-pod-service-network-cidrs["了解如何更改 Pod 和服务网络 CIDR"^]。
+
+
+
+==== 获取 VM 资源、证书到期和配置更改失败的警报
+
+现在，您可以了解 NetApp Console 本地部署虚拟机的 CPU、内存或磁盘空间何时不足，以便在服务变慢或发生故障之前添加资源。“警报”页面还会显示 TLS 证书何时即将到期，或者配置更改（如代理或部署大小更改）何时失败 https://docs.netapp.com/us-en/console-local/reference-vm-alerts.html["了解控制台本地部署虚拟机警报"^]。
+
+
+
+[[storage-management-features]]
+=== 存储管理功能
+
+存储管理功能可帮助您添加、配置、监控和保护 Console 本地部署管理的存储系统，并响应其警报和事件。
+
+
+
+==== 使用存储角色管理通知
+
+存储管理员现在可以在 NetApp Console 本地部署中查看、创建、修改和删除警报通知规则。存储查看者可以在不更改规则的情况下查看通知。 https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html["了解存储角色权限"^] 和 https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["了解通知规则"^]。
+
+
+
+==== 在警报旁边查看事件
+
+现在，您可以在“警报概述”页面的“事件”选项卡上查看事件的实时动态，例如自动调整卷大小或 Autonomous Engine 操作，与有状态警报分开。 https://docs.netapp.com/us-en/console-local/task-console-events-monitor.html["了解有关查看事件的信息"^]和 https://docs.netapp.com/us-en/console-local/concept-console-alerts.html["了解警报和事件"^]。
+
+
+
+==== 针对警报、事件或两者的路由通知
+
+您现在可以创建与警报、事件或两者匹配的通知规则，其条件范围限定为机队、系统或存储类。这使您可以通过已用于警报的相同通知渠道来路由操作事件（例如作业完成） https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["了解有关配置通知规则的信息"^]。
+
+
+
+==== 查看和自定义警报监控器
+
+现在，您可以在 NetApp Console 本地部署的“监视器”页面上查看 NetApp 提供的每个警报监视器和事件监视器。您可以启用或禁用警报监视器并调整其阈值。 https://docs.netapp.com/us-en/console-local/concept-alert-event-rules.html["了解警报和事件监视器"^]
+
+
+
+==== 监控整个机群清单的保护和健康状况
+
+现在，您可以查看整个机群的保护范围和关系运行状况，并监控跨系统、SVM、卷等的硬件和运行状况。新的“保护”和“运行状况”视图加入了 NetApp Console 本地部署机群清单中的“容量”、“性能”和“安全”视图 https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html["了解如何使用清单监控机群"^]。
+
+
+
+==== 使用标签标记和整理存储
+
+您现在可以创建标签目录和组织范围的标签规则，并在发现或配置期间将标签手动应用于系统、SVM、卷和 LUN。分配标签管理员角色以管理目录，分配标签用户角色以应用标签 https://docs.netapp.com/us-en/console-local/concept-labels.html["了解标签"^]。
+
+
+
+==== 配置存储时获取系统建议
+
+现在，当您使用存储类配置卷或 LUN 时，您可以从最推荐的系统中进行选择，这些系统根据其与存储类策略的匹配程度进行排名。卷和 LUN 的创建现在作为后台作业运行，并且在启动、完成或失败时您会收到通知 https://docs.netapp.com/us-en/console-local/task-provisioning-manual.html["了解有关配置存储的信息"^]。
+
+
+
+==== 将存储类与现有卷关联
+
+您现在可以在 NetApp Console 本地部署中关联、更改或删除现有卷的存储类，以便根据该类监控该卷 https://docs.netapp.com/us-en/console-local/task-storage-class-volume-associate.html["了解如何将存储类与卷关联"^]。
+
+
+
+==== 开启存储类漂移的自动修复
+
+现在，您可以为系统定义的存储类打开自动修复，以便 NetApp Console 本地部署在匹配的漂移警报触发时还原预期的自动增长或 Snapshot 策略设置 https://docs.netapp.com/us-en/console-local/task-storage-class-drift-remediate.html["了解如何修复存储类偏移"^]。
+
+
+
+==== 添加 StorageGRID 和 E 系列系统
+
+现在，除了本地 ONTAP 集群之外，您还可以使用相同的引导式添加系统流程，将 StorageGRID 和 E 系列系统添加到 NetApp Console 本地部署。 https://docs.netapp.com/us-en/console-local/task-add-systems.html["了解如何添加系统"^]。
+
+
+
+==== 分组和批量修复警报
+
+现在，您可以从“可修复的警报”选项卡中查看按警报规则分组的警报，并在整个组中应用单一修复操作或解除，而不是单独处理每个警报 https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html["了解有关警报修复操作的信息"^]。
+
+
+
+==== 在主页上查找可补救的警报组
+
+您现在可以直接从 NetApp Console 本地部署的主页查看可以修复的警报组。此列表将替换“推荐的补救措施”卡片 https://docs.netapp.com/us-en/console-local/task-storage-dashboard.html["了解主页指标"^]。
+
+
+
+==== 规划和监控 ONTAP 升级
+
+您现在可以从升级控制面板查看整个机群的升级准备情况、CVE 暴露情况和 ONTAP 版本分布，并通过自动预检查和后检查来规划单系统升级。跟踪正在进行的升级，并查看整个机群的升级历史记录。ONTAP 升级是 NetApp Console 本地部署中的技术预览。 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["了解 ONTAP 升级"^] 和 https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["了解有关监控升级的信息"^]。
+
+
+
+==== 监控 MetroCluster 机群关系
+
+现在，您可以在与其他保护关系相同的机群视图中跟踪 ONTAP MetroCluster 保护关系及其运行状况。 https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html["了解 MetroCluster 机群支持"^]。
+
+
+
+==== 监控 E-Series 和 StorageGRID 警报
+
+您现在可以在 NetApp Console 本地部署中，在与 ONTAP 和 NetApp Backup and Recovery 警报相同的“警报”页面上监控 E-Series 和 StorageGRID 警报。每个警报都包含严重性和影响区域，并且您可以将这些警报包含在通知规则中。 https://docs.netapp.com/us-en/console-local/reference-e-series-alerts.html["了解 E-Series 警报"^] 和 https://docs.netapp.com/us-en/console-local/reference-storagegrid-alerts.html["了解 StorageGRID 警报"^]。
+
+
+
+==== 使用控制台助理进行指标、配置和 ONTAP 管理
+
+您现在可以在 NetApp Console 本地部署中使用控制台助手来分析容量和性能指标，获取调配建议或调配卷、LUN 和 CIFS/SMB 共享，并执行受支持的 ONTAP 管理操作。可用操作取决于您的角色。控制台助手是一项技术预览 https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html["了解受支持的控制台助手操作"^]。
+
+
+
+==== 控制控制台助理在不询问的情况下执行的操作量
+
+现在，您可以选择 Console 助理在 NetApp Console 本地部署中使用的功能以及每个功能的自主权，以便存储更改获得团队所需的审核。对于分析存储和管理存储，请选择关闭、要求批准每个新请求，或选择允许以让助理在未经批准的情况下继续操作。Console 助理是一项技术预览。 https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities["了解如何在 Console 助手执行操作前询问时进行选择"^]。
+
+
+
+[[data-services-features]]
+=== 数据服务功能
+
+数据服务功能将保护和恢复您数据的 NetApp 服务引入控制台本地部署中，并通过角色来控制谁可以使用各项服务。
+
+控制台本地部署 5.1.0 包含以下数据服务版本。
+
+[cols="2,1,3"]
+|===
+| 产品名称 | 版本 | 自上一版本以来的更改 
+
+
+| NetApp Backup and Recovery | 5.9.0 | 转到  https://docs.netapp.com/us-en/console-relnotes/whats-new.html#09-november-2026["NetApp Console 页面中的新增功能"^]。 
+
+
+| NetApp Disaster Recovery | 4.3.9 | Console 本地部署中的第一个版本。转到 https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html#09-november-2026["NetApp Disaster Recovery 页面中的新增功能"^]。 
+|===
+
+
+==== 使用 NetApp Disaster Recovery 保护和恢复 VMware 和 Kubernetes 应用程序
+
+您现在可以在 NetApp Console 本地部署中使用 NetApp Disaster Recovery 来保护您的 VMware 和 Kubernetes 应用程序，并在中断、故障或计划内维护后恢复它们。灾难恢复角色控制谁可以使用该服务。 https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html["了解灾难恢复角色"^] 和 https://docs.netapp.com/us-en/console-local/concept-data-services.html["了解数据服务"^]。
+
+
+
+==== 管理 AWS 和 Azure 凭据以用于 NetApp Backup and Recovery
+
+现在，您可以使用存储在 NetApp Console 本地部署中的 AWS 或 Azure 凭据将 NetApp Backup and Recovery 连接到云备份目标，并为不同的帐户或访问范围管理单独的凭据集。 https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html["了解 AWS 凭据"^] 或 https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html["了解 Azure 凭据"^]。
+
+
+
+[[10-august-2026]]
+== 2026年8月10日
+
+
+
 [[introducing-netapp-console-local-deployment]]
 === 介绍 NetApp Console 本地部署
 
-https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["了解 NetApp Console 本地部署"]。
+https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["了解 NetApp Console 本地部署"^]。
 
-https://docs.netapp.com/us-en/console-local/console-differences.html["了解 NetApp Console 本地部署与 NetApp Console SaaS 和私有模式之间的区别"]。
+https://docs.netapp.com/us-en/console-local/console-differences.html["了解 NetApp Console 本地部署与 NetApp Console SaaS 和私有模式之间的区别"^]。

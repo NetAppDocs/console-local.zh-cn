@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-rename-organization.html 
 keywords: rename organization, change organization name, name change, rename, change name, iam, ID, integration, fleet, organization, API, identity and access management 
-summary: 如果需要，可以更改 NetApp Console 本地部署组织的名称。 
+summary: 重命名 NetApp Console 本地部署组织，并找到集成和 API 所需的组织和机队 ID。 
 ---
 = 管理您的 NetApp Console 本地部署组织和机群 ID
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 如果需要，可以更改 NetApp Console 本地部署组织的名称�
 
 
 [role="lead"]
-在 NetApp Console 本地部署中，您的 NetApp Console 组织具有名称和 ID。您可以为组织选择一个名称以便于识别。您可能还需要检索某些集成的组织 ID。
+在 NetApp Console 本地部署中重命名您的组织，并查找集成和 API 所需的组织和 fleet ID。
 
 .必需的访问角色
 超级管理员或组织管理员。link:reference-iam-predefined-roles.html["了解访问角色"]。

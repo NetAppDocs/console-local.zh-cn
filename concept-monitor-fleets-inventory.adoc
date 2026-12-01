@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-monitor-fleets-inventory.html 
-keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
+keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, protection, health, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
 summary: 使用清单监控机群运行状况并调查 NetApp Console 本地部署中的存储资源。 
 ---
 = 在 NetApp Console 本地部署中使用清单监控机群
@@ -14,9 +14,9 @@ summary: 使用清单监控机群运行状况并调查 NetApp Console 本地部�
 
 
 [role="lead"]
-在 NetApp Console 本地部署中，使用清单监控机群运行状况并调查整个环境中的存储资源。清单提供容量、安全性和性能视图，可帮助您识别问题、了解资源利用率并跟踪受管存储系统。
+在 NetApp Console 本地部署中，使用清单监控机群运行状况并调查整个环境中的存储资源。清单提供容量、安全性、性能、保护和运行状况视图，可帮助您识别问题、了解资源利用率并跟踪托管存储系统。
 
-库存主要是一个信息和诊断工作区。从库存中，您可以查看整个机群的系统、卷和其他存储对象，并执行常见操作，例如调配存储资源。对于高级存储管理操作，NetApp Console 本地部署会将您重定向到 System Manager。
+清单主要是一个信息和诊断工作区。在清单中，您可以查看整个机群的系统、卷和其他存储对象，并执行常见操作，例如调配存储资源。对于高级存储管理操作，Console 本地部署会将您重定向到 System Manager。
 
 
 
@@ -40,11 +40,13 @@ summary: 使用清单监控机群运行状况并调查 NetApp Console 本地部�
 *Inventory* 提供多个视图，可帮助您分析存储环境的不同方面。
 
 容量:: 查看容量利用率并识别占用存储资源的系统、卷和其他存储对象。
+数据保护:: 查看托管存储资源的保护范围和关系健康状况。
+运行状况:: 跨托管存储资源查看硬件故障和操作运行状况。
 安全性:: 查看托管存储资源中与安全相关的信息和合规性状态。
 性能:: 分析与性能相关的指标，并确定可能需要进一步调查的资源。
 
 
-显示的信息因选定视图和对象类型而异。
+显示的信息因选定的维度和对象选项卡而异。
 
 
 
@@ -58,6 +60,8 @@ summary: 使用清单监控机群运行状况并调查 NetApp Console 本地部�
 * 跟踪托管存储系统
 * 确定卷和其他占用容量的对象
 * 调查潜在的安全或性能问题
+* 查看保护范围和关系健康状况
+* 识别硬件故障和其他运行状况问题
 * 查找需要管理关注的资源
 
 

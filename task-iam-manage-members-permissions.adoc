@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-manage-members-permissions.html 
-keywords: user, directory user, directory users, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services 
-summary: 添加成员并分配角色，以跨组织资源层次结构的不同级别提供权限。 
+keywords: user, local user, directory user, directory users, federated group, federated groups, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services, onboard user, onboard users, assign role to Active Directory group, service account client secret 
+summary: 通过在组织、文件夹或舰队级别添加用户、服务帐户和联合组并分配角色，只需一步即可授予其访问权限。 
 ---
-= 将成员添加到 NetApp Console 本地部署组织
+= 在 NetApp Console 本地部署中添加成员并分配角色
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: 添加成员并分配角色，以跨组织资源层次结构的不同�
 
 
 [role="lead"]
-将成员添加到 NetApp Console 本地部署组织并分配角色，以授予用户、服务帐户和目录用户在组织、文件夹或群组级别的访问权限。
+在添加成员时为其分配角色，从而为他们在您的组织、文件夹或机队中提供所需的访问权限。
 
 .必需的访问角色
 超级管理员、组织管理员或文件夹或车队管理员（针对他们管理的文件夹和车队）。link:reference-iam-predefined-roles.html["了解访问角色"]。
@@ -24,22 +24,21 @@ summary: 添加成员并分配角色，以跨组织资源层次结构的不同�
 [[before-you-begin]]
 == 开始之前
 
+准备好您的文件夹、队列和资源，以便每个成员都可以访问正确的范围。
+
 * 创建与贵组织匹配的文件夹和车队层次结构。link:task-iam-manage-folders-fleets.html["了解如何使用文件夹和队列组织资源"]。
 * 在分配成员访问权限之前，请将资源与正确的队列关联。link:task-iam-manage-resources.html["了解如何管理文件夹和队列中的资源"]。
-* 如果要添加目录用户，请先集成目录服务。link:task-iam-active-directory-integrate.html["了解如何与您的目录服务集成"]。
 
 
 
 
-[[understand-how-access-is-granted-in-netapp-console-local-deployment]]
-== 了解如何在 NetApp Console 本地部署中授予访问权限
+[[choose-the-scope-for-each-role]]
+== 选择每个角色的范围
 
-NetApp Console 使用基于角色的访问控制 (RBAC) 来管理权限。为成员分配角色以提供所需的访问权限。每个角色都定义了特定资源的允许操作。
+请仔细选择分配范围，以便每个成员只能在需要的位置进行访问。
 
-请注意以下有关在 NetApp Console 本地部署中授予访问权限的信息：
-
-* 必须将每个用户显式添加到您的组织，并至少分配一个角色，该用户才能访问资源。
-* 在组织或文件夹级别分配的角色由子作用域继承，因此请仔细选择分配作用域，仅在需要时授予成员访问权限。link:concept-iam-rbac.html#role-inheritance["了解 NetApp Console 本地部署中的角色继承"]。
+* 必须将每个成员显式添加到您的组织，并至少分配一个角色，该成员才能访问资源。
+* 在组织或文件夹级别分配的角色由子作用域继承link:concept-iam-rbac.html#role-inheritance["了解 NetApp Console 本地部署中的角色继承"]。
 
 
 
@@ -48,48 +47,41 @@ NetApp Console 使用基于角色的访问控制 (RBAC) 来管理权限。为成
 [[add-members]]
 == 将成员添加到您的组织
 
-NetApp Console 支持三种类型的成员：用户帐户、目录用户和服务帐户。
+添加每个成员并在一个页面上分配他们的第一个角色。
 
 
-NOTE: 在添加用户之前，必须首先配置电子邮件服务器以与 Console 本地部署配合使用。 link:task-console-configure-notifications-delivery.html["了解如何配置电子邮件服务器。"]
+NOTE: 在添加成员之前，请配置电子邮件服务器，因为 Console 本地部署会通过它发送邀请。要添加目录用户或组，还应集成您的目录服务。link:task-console-configure-notifications-delivery.html#configure-an-email-server["了解如何配置电子邮件服务器"]。link:task-iam-active-directory-integrate.html["了解如何与您的目录服务集成"]。
 
-目录用户通过您的集成目录服务进行身份验证，但您仍然必须单独添加每个目录用户并在 Console 本地部署中分配角色。直接在 Console 中创建服务帐户。
-
-要访问 Console 本地部署，所有成员必须至少明确分配一个角色。
-
-添加成员时，请选择成员需要访问的组织、文件夹或舰队，并分配他们所需的起始角色。
+目录用户和联合组通过集成目录服务进行身份验证，但仍必须单独添加每个用户和联合组，并在 Console 本地部署中分配角色。
 
 
 
-[[add-a-user-account]]
-=== 添加用户帐户
+[[add-a-local-user]]
+=== 添加本地用户
 
-要将用户添加到组织、文件夹或队列，以便他们可以访问资源，您必须具有组织管理员或文件夹或队列管理员角色。
+添加本地用户，以便团队成员可以登录到 Console 本地部署并使用其角色允许的资源。
 
 .步骤
 . 选择 *Administration > Identity and access*。
 . 选择 *Members*。
-. 选择*添加成员*。
-. 对于*成员类型*，请保持选择*用户*。
-. 对于*用户的电子邮件*，输入与他们创建的登录名关联的用户的电子邮件地址。
-. 请使用*选择组织、文件夹或 Fleet* 部分，选择成员需要访问的位置。
-+
-请注意以下事项：
-
+. 选择*添加用户*。
+. 对于*成员类型*，选择*本地用户*。
+. 请输入用户的姓名和电子邮件地址。
+. 在*选择资源*面板中，选择成员需要访问的组织、文件夹或舰队。
 +
 ** 您只能选择您有权限的文件夹和车队。
-** 选择组织或文件夹时，您将授予成员对其所有内容的权限。
-** 您只能在组织级别分配*Organization admin*角色。
+** 当您选择组织或文件夹时，成员将获得其包含的所有内容的角色。
 
 
-. *选择一个类别*，然后选择一个*角色*，为成员提供所选组织、文件夹或队列所需的起始权限。
+. 在*选择角色*面板中，选择一个或多个角色，为成员提供所选资源所需的权限。使用*按角色名称搜索*查找角色。link:reference-iam-predefined-roles.html["了解访问角色"]。
+. 选择*添加角色*。
 +
-link:reference-iam-predefined-roles.html["了解访问角色"]。
+资源和角色显示在*所选角色*表中。
 
-. 要允许访问更多文件夹、队列或角色，请选择 *Add role*，选择文件夹、队列或角色类别，然后选择一个角色。
+. 可选：要授予成员对更多资源或其他资源上的其他角色的访问权限，请再次选择资源和角色，然后选择*添加角色*。
 . 选择 *Add*。
 +
-Console 通过电子邮件将说明发送给用户。
+控制台本地部署通过电子邮件向用户发送设置密码的说明。
 
 
 
@@ -98,68 +90,94 @@ NOTE: 本地用户邀请链接为一次性链接，7 天后失效。如果链接
 
 
 
-[[add-a-service-account]]
-[[service-account]]
-=== 添加服务帐户
+[[add-a-directory-user-from-active-directory]]
+[[add-a-directory-user]]
+=== 从 Active Directory 中添加目录用户
 
-需要自动执行任务或安全连接到 Console API 时，请添加服务帐户。创建帐户后，复制其客户端 ID 和客户端密钥，以供将使用该帐户的集成使用。
+向 Active Directory 用户授予其首个角色，以便他们可以在您分配的资源中工作。
 
 .步骤
 . 选择 *Administration > Identity and access*。
 . 选择 *Members*。
-. 选择*添加成员*。
-. 对于 *Member Type*，选择 *Service account*。
-. 输入服务帐户的名称。
-. 使用*选择组织、文件夹或队列*部分，选择服务账号需要访问的位置。
+. 选择*添加用户*。
+. 对于*成员类型*，选择*目录用户*。
+. 输入目录用户的电子邮件地址。它必须与您目录中的电子邮件地址匹配。
+. 在*选择资源*面板中，选择成员需要访问的组织、文件夹或舰队。
 +
-请注意以下事项：
-
-+
-** 您只能从您有权限的文件夹和队列中进行选择。
-** 选择一个组织或文件夹将授予成员访问其所有内容的权限。
-** 您只能在组织级别分配*Organization admin*角色。
+** 您只能选择您有权限的文件夹和车队。
+** 当您选择组织或文件夹时，成员将获得其包含的所有内容的角色。
 
 
-. 选择一个 *Category*，然后选择一个 *Role*，为服务帐户提供所选组织、文件夹或 fleet 所需的起始权限。
+. 在*选择角色*面板中，选择一个或多个角色，为成员提供所选资源所需的权限。使用*按角色名称搜索*查找角色。link:reference-iam-predefined-roles.html["了解访问角色"]。
+. 选择*添加角色*。
 +
-link:reference-iam-predefined-roles.html["了解访问角色"]。
+资源和角色显示在*所选角色*表中。
 
-. 要允许访问更多文件夹、队列或角色，请选择 *Add role*，选择文件夹、队列或角色类别，然后选择一个角色。
-. 下载或复制客户端 ID 和客户端密钥。
+. 可选：要授予成员对更多资源或其他资源上的其他角色的访问权限，请再次选择资源和角色，然后选择*添加角色*。
+. 选择 *Add*。
+
+
+
+
+[[add-a-service-account]]
+[[service-account]]
+=== 添加服务帐户
+
+添加服务帐户，以便自动化和集成可以仅使用您授予的角色调用 Console 本地部署 API。
+
+.步骤
+. 选择 *Administration > Identity and access*。
+. 选择 *Members*。
+. 选择*添加用户*。
+. 对于*成员类型*，选择*服务帐户*。
+. 输入服务帐户的名称。此名称最多可包含 40 个字符：字母、数字、下划线（_）、句点（.）和连字符（-）。
+. 在*选择资源*面板中，选择成员需要访问的组织、文件夹或舰队。
 +
-Console 仅显示一次客户端密码。请安全地复制它；如果丢失，您可以稍后重新创建。
+** 您只能选择您有权限的文件夹和车队。
+** 当您选择组织或文件夹时，成员将获得其包含的所有内容的角色。
+
+
+. 在*选择角色*面板中，选择一个或多个角色，为成员提供所选资源所需的权限。使用*按角色名称搜索*查找角色。link:reference-iam-predefined-roles.html["了解访问角色"]。
+. 选择*添加角色*。
++
+资源和角色显示在*所选角色*表中。
+
+. 可选：要授予成员对更多资源或其他资源上的其他角色的访问权限，请再次选择资源和角色，然后选择*添加角色*。
+. 选择 *Add*。
+. 复制或下载客户端 ID 和客户端密钥。
++
+控制台本地部署仅显示一次客户端密码。请妥善复制；如果丢失，您可以稍后重新创建。
 
 . 选择*Close*。
 
 
 
 
-[[add-a-directory-user-to-your-organization]]
-== 将目录用户添加到您的组织
+[[add-a-federated-group-from-active-directory]]
+[[add-a-federated-group]]
+=== 从 Active Directory 添加联合组
 
-从集成目录服务中添加用户并授予其第一个角色。例如，从 Active Directory 中添加新的存储工程师，并在 `Production-US-East`机群中分配 Storage admin 角色，以便他们可以在该机群中工作。
+授予 Active Directory 组成员其第一个角色，以便他们可以在您分配的资源中工作。
 
-添加目录用户之前，必须先配置目录服务。link:task-iam-active-directory-integrate.html["了解如何与您的目录服务集成"].
+角色是累加的。拥有自己的角色且属于具有角色的联合组的目录用户在登录时会同时获得这两个角色。
 
 .步骤
 . 选择 *Administration > Identity and access*。
 . 选择 *Members*。
-. 选择*添加成员*。
-. 对于*成员类型*，选择*目录用户*。
-. 对于*用户的电子邮件*，请输入要添加的目录用户的电子邮件地址。此电子邮件地址必须与用户在您的目录中登录时关联的电子邮件地址匹配。
-. 使用*选择组织、文件夹或舰队*部分选择目录用户需要访问的位置。
+. 选择*添加用户*。
+. 对于*成员类型*，选择*联合组*。
+. 输入要添加的 Active Directory 组的名称。此名称必须与您的目录中与该组登录相关联的名称相匹配。
+. 在*选择资源*面板中，选择成员需要访问的组织、文件夹或舰队。
 +
-请注意以下事项：
+** 您只能选择您有权限的文件夹和车队。
+** 当您选择组织或文件夹时，成员将获得其包含的所有内容的角色。
 
+
+. 在*选择角色*面板中，选择一个或多个角色，为成员提供所选资源所需的权限。使用*按角色名称搜索*查找角色。link:reference-iam-predefined-roles.html["了解访问角色"]。
+. 选择*添加角色*。
 +
-** 您只能从您有权限的文件夹和队列中进行选择。
-** 选择一个组织或文件夹将授予成员访问其所有内容的权限。
-** 您只能在组织级别分配*Organization admin*角色。
+资源和角色显示在*所选角色*表中。
 
-
-. 选择一个*Category*，然后选择一个*Role*，为目录用户提供所选组织、文件夹或队列所需的起始权限。
-+
-link:reference-iam-predefined-roles.html["了解访问角色"]。
-
-. 要授予用户对其他文件夹、队列或角色的额外访问权限，请选择 *Add role*，选择文件夹或队列、角色类别，然后选择一个角色。
+. 可选：要授予成员对更多资源或其他资源上的其他角色的访问权限，请再次选择资源和角色，然后选择*添加角色*。
+. 选择 *Add*。
 

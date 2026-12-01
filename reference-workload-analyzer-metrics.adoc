@@ -17,6 +17,9 @@ summary: 工作负载分析器中所有可用指标的参考，按分析部分�
 在 NetApp Console 本地部署中，Workload Analyzer 显示六个部分的指标。每个指标描述都解释了分析器如何在图表上呈现指标，以及它对卷行为的指示。
 
 
+NOTE: 如果您从 Active IQ Unified Manager 迁移，某些图表会显示您导入的历史记录。 link:reference-aiqum-metrics-mapping.html["了解哪些图表显示导入的历史记录，哪些历史记录不会结转。"]
+
+
 
 [[qos-reference-lines-in-latency-charts]]
 === 延迟图表中的 QoS 参考线

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-analyst-roles.html 
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local 
-summary: 您可以将运营支持分析师角色分配给用户，为他们提供对警报和监控的访问权限。具有此角色的用户也可以打开支持个案。 
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles 
+summary: 操作支持分析师角色允许成员访问 NetApp Console 本地部署中的监控警报、通知和审计活动。 
 ---
-= NetApp Console 本地部署中的运维支持分析师访问角色
+= NetApp Console 本地部署的运营支持分析师角色
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,12 +14,17 @@ summary: 您可以将运营支持分析师角色分配给用户，为他们提�
 
 
 [role="lead"]
-在 NetApp Console 本地部署中，您可以将操作支持分析师角色分配给用户，以便为他们提供对警报和监控的访问权限。
+NetApp Console 本地部署中的操作支持分析师角色为成员提供了监控警报、通知和审核活动所需的访问权限。
+
+link:concept-iam-choose-roles.html#application-role-examples["了解如何选择用于存储管理和监控的角色"]。
 
 
 
-[[operational-support-analyst]]
-== 运营支持分析师
+[[operations-support-analyst-permissions]]
+[[operations-support-analyst]]
+== 运营支持分析师权限
+
+查看运营支持分析师权限，以确认监控警报、通知和审计活动的成员可以执行哪些操作。
 
 [cols="1,2"]
 |===
@@ -32,5 +37,5 @@ summary: 您可以将运营支持分析师角色分配给用户，为他们提�
 | 查看审核页面和通知 | 是 
 
 
-| 查看、下载和配置警报 | 是 
+| 查看和下载警报，并配置警报通知规则 | 是 
 |===

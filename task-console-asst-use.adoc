@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-asst-use.html 
-keywords: console assistant, ai assistant, ask questions, provision storage, natural language, agentic, netapp console local 
-summary: 使用 Console 助手在 NetApp Console 本地部署中进行存储指导、分析、配置和支持的操作。 
+keywords: console assistant, ai assistant, Console assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
+summary: 在 NetApp Console 本地部署中，使用控制台助手获取有关存储指导、容量和性能问题、配置以及受支持操作的帮助。 
 ---
-= 在 NetApp Console 本地部署中使用 NetApp Console 助理
+= 在 NetApp Console 本地部署中使用 Console 助手
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,28 +14,12 @@ summary: 使用 Console 助手在 NetApp Console 本地部署中进行存储指�
 
 
 [role="lead"]
-使用 NetApp Console 本地部署中的 NetApp Console 助手来管理存储并通过自然语言获取答案。用简单的语言描述您的需求，NetApp Console 本地部署将在您的存储策略和基于角色的访问权限范围内执行相应操作。
+在您的策略和访问角色范围内，以通俗易懂的语言向 NetApp Console 本地部署中的 Console 助理寻求解答或进行存储更改。
 
 
 NOTE: 本文档以技术预览形式提供有关将 LLM 连接到 Console 助理以启用 AI 功能的文档。通过此预览产品，NetApp 保留在正式发布之前修改产品详情、内容和时间表的权利。
 
 助理的操作受您分配的基于角色的访问权限的限制。link:reference-iam-predefined-roles.html["了解访问角色"]。
-
-
-
-[[see-what-you-can-do-with-the-console-assistant]]
-== 了解您可以使用控制台助理执行的操作
-
-通过一个对话界面识别存储条件和支持的操作，以便您可以决定何时需要指导或干预。提出问题或描述任务，它会返回答案、分析或建议的操作。该助手提供以下功能：
-
-* *调配存储* 用通俗易懂的语言描述工作负载。Assistant 会推荐一个存储类和位置，然后在您确认详细信息后创建卷或 LUN。例如，要求其创建具有特定容量的 CIFS 卷。Assistant 标识集群和存储虚拟机 (SVM)，填写所需参数，并预配存储。
-* *分析指标* 询问允许范围内资源的受支持容量、性能和存储指标。助理根据可用的机群状态返回只读分析。
-* *搜索并获取指导* 询问有关存储环境的问题，查找 Console 本地部署功能，并从 NetApp 文档和当前机群状态中获取上下文答案。
-* *Investigate alerts* 要求助理查看活动警报。它会分析问题并提出修复建议，或者在您确认的情况下执行补救措施。
-* *管理 ONTAP 系统* 以自然语言请求受支持的 ONTAP 管理操作。助手会识别缺少的系统或 SVM 上下文，呈现建议的操作，并在执行写入操作前要求确认。
-
-
-助理仅向管理员在 Console 本地部署中配置的 LLM 端点发送请求。它会在执行存储更改操作之前请求确认，所有操作均遵循分配给您帐户的基于角色的访问控制。
 
 
 
@@ -48,31 +32,110 @@ NOTE: 本文档以技术预览形式提供有关将 LLM 连接到 Console 助理
 
 
 
-[[ask-the-console-assistant-a-question-or-request-an-action]]
-== 向 Console 助理提问或请求操作
+[[choose-when-the-console-assistant-asks-before-it-acts]]
+[[console-assistant-capabilities]]
+== 选择控制台助手在执行操作前何时进行询问
 
-以会话方式请求受支持的存储工作，以便您可以在建议的更改影响您的基础架构之前对其进行评估。
+选择控制台助手在分析或更改存储之前是否进行询问，以便每个操作都能获得您所需的审核。
+
+您的级别仅适用于当前会话。默认情况下，这两种功能都设置为*询问*。如果您想要不同的级别，请在新会话中再次设置级别。
+
+* 若要在不更改存储空间的情况下获取答案，请使用*只读*。*管理存储空间*不可用。
+* 要查看每个存储更改，请使用*读写*并将*管理存储*设置为*询问*。
+* 要让存储更改在没有提示的情况下运行，请使用*读写*并将*管理存储*设置为*允许*。
+
+
+当您不希望助手使用它时，将任一功能设置为*关闭*。
 
 .步骤
 . 从 NetApp Console 本地部署仪表板中，选择 *Console assistant* 按钮。
-. 选择访问模式：
+. 选择*只读*和*读写*选项旁边的齿轮图标。
+. 在*功能和自主权*中，为每个功能选择一个级别：
 +
-** 选择*只读*即可提出问题并获得指导，无需进行更改。
-** 选择*Read/write*以允许助手对您的存储基础设施进行操作。
+** *关闭*：助手不使用此功能。
+** *询问*：在为新请求使用该功能之前，助手会征求您的批准。
+** *允许*：助理无需请求批准即可使用此功能。
++
+*分析存储*收集和分析性能和容量数据。*管理存储*创建、修改和删除存储对象和数据保护，并且仅在*读写*模式下可用。
 
 
-. 输入描述您的问题或任务的提示，然后选择*Send*。
+
+. 要在聊天中显示助理使用的功能，请打开*记录在聊天中使用的功能*。关闭此选项时，审批请求仍会显示。
+
+
+
+
+[[review-the-actions-the-console-assistant-supports]]
+== 查看 Console 助手支持的操作
+
+确定与您的作业匹配的操作，以便您可以请求 Console assistant 支持的指导或存储更改。
+
+* *存储配置* 查找应托管新卷或 LUN 的系统。link:reference-console-assistant-operations.html#storage-provisioning["了解 Console 助手如何配置存储"]。
+* *指标和分析* 调查您范围内的容量和性能。link:reference-console-assistant-operations.html#metrics-and-analytics["了解如何调查容量和性能"]。
+* *ONTAP 管理* 查看或更改已注册的 ONTAP 系统。link:reference-console-assistant-operations.html#ontap-management["了解受支持的 ONTAP 操作"]。
+* *对话指导和搜索* 询问您的存储环境或 Console 本地部署功能。
+
+
+助理仅向管理员在 Console 本地部署中配置的 LLM 端点发送请求。
+
+
+
+[[find-which-system-should-host-a-new-volume]]
+== 查找应托管新卷的系统
+
+使用简单的语言要求 Console 助手帮助您确定应由哪个系统托管新卷。该建议来自您的存储类，因此该卷符合您为此工作负载设置的标准。您可以决定是在创建卷之前对其进行审查，还是直接让更改运行。跟踪该工作，以便了解卷的创建时间。
+
+.步骤
+. 从 NetApp Console 本地部署仪表板中，选择 *Console assistant* 按钮。
+. 选择模式：
 +
-例如： `Create a 10GiB volume for home directories named home, and share it with Everyone set to FULL_CONTROL.`
+** 选择*只读*以获取建议，而不创建卷。
+** 选择*读写*让助手创建卷。
+
+
+. 描述卷并询问应由哪个系统托管，然后选择*发送*。
++
+例如： `Create a 10GiB volume for shared files and recommend which system should host it.`
 
 . 请查看该助理的回复：
 +
-** 对于问题，助手会返回一个答案，您可以根据该答案采取行动。
-** 对于操作，助理显示建议的操作，询问缺少的详细信息（如权限级别），然后在继续之前要求确认。
+** 助理建议哪个系统应该托管此卷。
+** 在创建卷时，它会显示建议的操作并询问缺少的详细信息。如果 *管理存储* 设置为 *询问*，助手将在继续之前征求您的批准。
 
 
-. 确认操作。对于异步操作，例如卷创建，助手创建作业以完成请求。
+. 如果助理要求批准，则批准该操作。
++
+当*管理存储*设置为*允许*时，助手无需询问即可运行更改。对于不能立即完成的工作，例如创建卷，助手会创建一个作业。
+
 . 要查看请求，请咨询助手。例如，输入 `Let me know when the job completes`，助手将返回当前状态。
+
+
+如果您的角色允许您查看“审核”页面，link:task-audit-console-activity.html#review-console-assistant-workflows["查看 Console 助理工作流程"] 以识别谁发起了存储更改并查看系统建议。
+
+
+
+[[ask-another-question-during-a-console-assistant-task]]
+== 在 Console 助理任务期间提出另一个问题
+
+在任务运行时询问其他事项，以便在不丢失原始请求的情况下获得答案。
+
+.步骤
+. 若要在任务执行过程中询问其他问题，请在同一聊天中输入新问题。然后，您可以继续执行原始请求。
+. 如果助手将新问题视为单独的工作，则会打开一个新选项卡。在新选项卡中继续该请求。
+
+
+
+
+[[stop-a-console-assistant-task]]
+== 停止控制台助理任务
+
+停止正在运行的任务，以便后续步骤不会启动，并且您可以看到哪些存储更改已完成。
+
+.步骤
+. 要停止当前任务，请选择*停止*。
++
+已完成的更改将保持不变。助手已发送至 ONTAP 的更改将继续进行，并且该任务的后续步骤不会启动。助手会告知您仅部分完成的工作。
+
 
 
 
@@ -86,23 +149,22 @@ NOTE: 本文档以技术预览形式提供有关将 LLM 连接到 Console 助理
 . 打开 Console 助理。
 . 从助手标题中的按钮打开提示库。
 . 从库中选择一个提示，查看并提交请求。
-. 按照助手的响应操作。根据请求，助手可能会返回信息、询问更多详细信息，或在执行操作之前请求确认。
+. 按照助手的响应操作。
++
+根据要求，助理可能会返回信息或询问更多详细信息。您可以选择是在运行之前查看存储更改，还是在不询问的情况下让其运行。
 
 
 
 
-[[use-the-assistant-for-metrics-and-analytics]]
-== 使用助手进行指标和分析
 
-在不更改存储环境的情况下，在允许的范围内调查容量和性能状况。提出只读问题，以确定您想要了解的资源、范围、指标和时间段。助手将返回受支持指标的分析，且不会更改您的存储。
+[[use-the-console-assistant-to-investigate-storage-capacity-and-performance]]
+== 使用 Console 助手调查存储容量和性能
+
+调查范围内的容量或性能，以便在不更改存储的情况下了解指标。
+
+.步骤
+. 从 NetApp Console 本地部署仪表板中，选择*控制台助理*按钮，然后选择*只读*。
+. 输入一个指明资源、指标和时间段的问题，然后选择*发送*。
+
 
 使用 Console 助手对您权限范围内的资源进行自然语言问题解答和高级分析。如果需要对单个卷进行详细的基于时间的分析（包括延迟、吞吐量、资源利用率、容量、事件和预测），请使用 Workload Analyzer。
-
-
-
-[[use-the-assistant-for-ontap-management]]
-== 使用助理进行 ONTAP 管理
-
-通过已审核的助理提案管理受支持的 ONTAP 操作，以便基础设施更改保持审慎且受权限控制。
-
-link:reference-console-assistant-operations.html["了解受支持的控制台助手操作"].

@@ -1,0 +1,93 @@
+---
+sidebar: sidebar 
+permalink: task-install-ca-cert.html 
+keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment 
+summary: 为 NetApp Console 本地部署安装或续订 CA 签名的 HTTPS 证书。 
+---
+= 为 NetApp Console 本地部署安装 CA 签名的 HTTPS 证书
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+安装 CA 签名的 HTTPS 证书，以满足您的组织访问 NetApp Console 本地部署的安全要求。
+
+默认情况下，控制台使用自签名证书对 NetApp Console 本地部署进行 HTTPS 访问。您可以将其替换为由证书颁发机构（CA）签名的证书。
+
+您可以在控制台中生成证书签名请求（CSR）或安装现有的 CA 签名证书。
+
+
+
+[[generate-a-csr-and-install-a-ca-signed-certificate]]
+[[generate-csr]]
+== 生成 CSR 并安装 CA 签名的证书
+
+当您在控制台中生成证书签名请求（CSR）时，它会将密钥对存储在控制台本地部署中，并在您安装证书时检索私钥。
+
+.步骤
+. 选择 *Administration > Console*。
+. 在*配置*页面上，从*证书*图块中选择*编辑*。
+. 在 *配置安全证书* 页面上，输入控制台本地部署主机的主机名或 DNS（其通用名称），然后选择 *生成 CSR*。
++
+控制台显示证书签名请求。
+
+. 使用 CSR 向 CA 提交证书请求。
++
+确保您安装的证书采用隐私增强邮件（PEM）Base-64 编码的 X.509 格式。
+
+. 上传证书文件，然后选择*安装*。
+
+
+
+
+[[install-an-existing-ca-signed-certificate]]
+[[install-existing-certificate]]
+== 安装现有 CA 签名的证书
+
+如果您在控制台外生成了 CSR，请在安装时提供证书和外部存储的私钥。
+
+.步骤
+. 选择 *Administration > Console*。
+. 在*配置*页面上，从*证书*图块中选择*编辑*。
+. 在*配置安全证书*页面上，选择*安装 CA 签名的证书*。
++
+确保您安装的证书采用隐私增强邮件（PEM）Base-64 编码的 X.509 格式。
+
+. 加载证书文件和私钥，然后选择*安装*。
+
+
+
+
+[[renew-the-ca-signed-certificate]]
+== 续订 CA 签名的证书
+
+在证书过期之前续订证书，以避免用户访问 NetApp Console 本地部署时出现警告。
+
+.步骤
+. 选择 *Administration > Console*。
+. 在*配置*页面上，从*证书*图块中选择*编辑*。
++
+有关证书显示的详细信息，包括到期日期。
+
+. 请按照<<generate-csr,生成 CSR 并安装 CA 签名的证书>>或<<install-existing-certificate,安装现有 CA 签名的证书>>中的步骤进行操作。
+
+
+
+
+[[view-the-details-for-the-ca-signed-certificate]]
+== 查看 CA 签名证书的详细信息
+
+您可以查看 CA 签名证书的详细信息以验证到期日期和其他相关信息。
+
+.步骤
+. 选择 *Administration > Console*。
+. 在*配置*页面上，从*证书*图块中选择*查看*。
++
+有关证书显示的详细信息，包括到期日期。
+
+. 请按照<<generate-csr,生成 CSR 并安装 CA 签名的证书>>或<<install-existing-certificate,安装现有 CA 签名的证书>>中的步骤进行操作。
+

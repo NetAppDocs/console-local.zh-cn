@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: 灾难恢复角色将 NetApp Console 本地部署中的恢复管理、故障转移、复制规划和查看职责分开。 
+---
+= NetApp Console 本地部署的灾难恢复角色
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本地部署中的灾难恢复角色将恢复管理、故障转移、复制规划和查看职责分开，以便每个成员仅具有其工作所需的访问权限。
+
+link:concept-iam-choose-roles.html#data-service-role-examples["了解如何为数据服务选择角色"]。
+
+NetApp Disaster Recovery 具有以下角色：
+
+* [[disaster-recovery-admin]]*灾难恢复管理员*：执行任何操作。
+* [[disaster-recovery-failover-admin]]*灾难恢复故障转移管理员*：执行故障转移和迁移。
+* [[disaster-recovery-application-admin]]*灾难恢复应用程序管理员*：创建和修改复制计划并启动测试故障转移。
+* [[disaster-recovery-viewer]]*灾难恢复查看器*：在不执行操作的情况下查看信息。
+
+
+每个角色仅适用于分配该角色的组织、文件夹或舰队中的资源。
+
+link:reference-iam-predefined-roles.html["比较所有记录的访问角色"]。
+
+
+
+[[disaster-recovery-role-permissions]]
+== 灾难恢复角色权限
+
+比较灾难恢复角色权限，以确定谁管理恢复，谁运行故障转移和迁移，谁规划复制，以及谁只能查看。
+
+[cols="28,18,18,18,18"]
+|===
+| 操作 | 灾难恢复管理员 | 灾难恢复故障转移管理员 | 灾难恢复应用程序管理员 | 灾难恢复查看器 
+
+
+5+| *激活和发现* 
+
+
+| 激活许可证 | 是 | 否 | 是 | 否 
+
+
+| 开始免费试用 | 是 | 否 | 否 | 否 
+
+
+| 启动工作负载发现 | 是 | 否 | 否 | 否 
+
+
+| 查看控制面板和所有选项卡 | 是 | 是 | 是 | 是 
+
+
+| 查看许可证信息 | 是 | 是 | 是 | 是 
+
+
+| 查看凭据 | 是 | 是 | 否 | 否 
+
+
+| 创建、更新或删除凭据 | 是 | 是 | 否 | 否 
+
+
+5+| *站点* 
+
+
+| 查看站点 | 是 | 是 | 是 | 是 
+
+
+| 添加、修改或删除站点或集群 | 是 | 否 | 否 | 否 
+
+
+| 查看集群 | 是 | 否 | 否 | 否 
+
+
+5+| *复制计划* 
+
+
+| 查看复制计划 | 是 | 是 | 是 | 是 
+
+
+| 查看复制计划详细信息 | 是 | 是 | 是 | 是 
+
+
+| 创建或修改复制计划 | 是 | 是 | 是 | 否 
+
+
+| 创建报告 | 是 | 否 | 否 | 否 
+
+
+| 查看快照 | 是 | 是 | 是 | 是 
+
+
+| 执行故障转移测试 | 是 | 是 | 是 | 否 
+
+
+| 执行故障转移 | 是 | 是 | 否 | 否 
+
+
+| 执行故障恢复 | 是 | 是 | 否 | 否 
+
+
+| 执行迁移 | 是 | 是 | 否 | 否 
+
+
+5+| *设置* 
+
+
+| 创建或修改 AppVaults | 是 | 是 | 否 | 否 
+
+
+| 创建或修改资源转换 | 是 | 是 | 否 | 否 
+
+
+5+| *资源组* 
+
+
+| 查看资源组 | 是 | 是 | 是 | 是 
+
+
+| 创建、修改或删除资源组 | 是 | 否 | 是 | 否 
+
+
+5+| *作业监控* 
+
+
+| 查看作业 | 是 | 否 | 是 | 是 
+
+
+| 取消作业 | 是 | 是 | 是 | 否 
+|===

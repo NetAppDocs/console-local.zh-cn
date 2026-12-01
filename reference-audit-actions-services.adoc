@@ -1,0 +1,137 @@
+---
+sidebar: sidebar 
+permalink: reference-audit-actions-services.html 
+keywords: audit, audit log, activity log, audit page, auditable actions, hidden columns, column chooser, services, actions, columns, Service filter, Action filter, Correlation ID, Request ID, Resource, Status, Tenancy, storage-management, Console, Console Assistant, AP Config Manager, Webhook, AutoSupport, AutoSupport Enabled By Default, AddWorkingEnvironment, Console assistant workflow, Create new Organization, CreateWebhook, Delete LLM configuration, DeleteWebhook, Executed storage management tool, LLM configuration, Test LLM configuration, TestWebhook, Update LLM configuration, Update user, UpdateWebhook, NetApp Console local deployment 
+summary: 查找服务、操作和列，包括请求 ID 和关联 ID，以筛选 NetApp Console 本地部署中的审核日志。 
+---
+= 审核 NetApp Console 本地部署中的页面操作、服务和列
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+检查哪些服务、操作和列显示在审核页面中，以便了解在 NetApp Console 本地部署中要筛选和调查的内容。
+
+link:task-audit-console-activity.html#audit-user-activity-from-the-audit-page["了解如何筛选审核活动"]。
+
+
+
+[[services-in-the-audit-page]]
+[[audit-services]]
+== 审核页面中的服务
+
+使用*服务*过滤器显示一个服务的活动。
+
+[cols="2*"]
+|===
+| 服务 | 显示内容 
+
+
+| *AP 配置管理器* | LLM 配置操作，例如更新配置。 
+
+
+| *控制台* | 控制台操作，例如默认启用 AutoSupport。 
+
+
+| *控制台助理* | 控制台助理工作流程和助理执行的操作。link:task-audit-console-activity.html#review-console-assistant-workflows["了解如何查看控制台助理工作流程"]。 
+
+
+| *storage-management* | 存储管理操作，例如添加工作环境。 
+
+
+| *租户* | 身份和访问管理操作。 
+
+
+| *Webhook* | Webhook 操作，例如创建、更新、测试和删除 Webhook。link:task-audit-console-activity.html#export-audit-logs-to-external-applications["了解如何将审核日志导出到 Webhook"]。 
+|===
+
+
+[[actions-in-the-audit-page]]
+[[audit-actions]]
+== 审核页面中的操作
+
+使用*操作*筛选器可显示一个操作。查找记录操作的服务，以便您还可以设置*服务*筛选器。
+
+[cols="2*"]
+|===
+| 操作 | 服务 
+
+
+| *AddWorkingEnvironment* | 存储管理 
+
+
+| *AutoSupport 默认已启用* | 控制台 
+
+
+| *控制台助理工作流程* | Console Assistant 
+
+
+| *创建新组织* | 租户 
+
+
+| *CreateWebhook* | Webhook 
+
+
+| *删除 LLM 配置* | AP 配置管理器 
+
+
+| *DeleteWebhook* | Webhook 
+
+
+| *已执行的存储管理工具* | Console Assistant 
+
+
+| *测试 LLM 配置* | AP 配置管理器 
+
+
+| *TestWebhook* | Webhook 
+
+
+| *更新 LLM 配置* | AP 配置管理器 
+
+
+| *更新用户* | 租户 
+
+
+| *UpdateWebhook* | Webhook 
+|===
+
+
+[[columns-in-the-audit-page]]
+[[audit-columns]]
+== 审核页面中的列
+
+请使用表头末尾的列选择器来显示或隐藏列。link:task-audit-console-activity.html#download-audit-logs-as-a-csv-file["了解如何下载审核日志"]。
+
+[cols="2*"]
+|===
+| 列 | 显示 
+
+
+| *时间* | 操作何时发生。 
+
+
+| *操作* | 已执行的操作。 
+
+
+| *服务* | 记录此操作的服务。 
+
+
+| *资源* | 受操作影响的资源。该列显示资源名称，或者当资源没有名称时显示资源 ID。 
+
+
+| *请求 ID* | 每个审核事件的唯一 ID。 
+
+
+| *相关 ID* | 将事件与 ONTAP 审核日志匹配的 ID。默认情况下隐藏。link:task-audit-console-activity.html#trace-console-action-to-ontap["了解如何将操作跟踪到 ONTAP"]。 
+
+
+| *用户* | 执行此操作的用户。 
+
+
+| *状态* | 此操作的结果。 
+|===

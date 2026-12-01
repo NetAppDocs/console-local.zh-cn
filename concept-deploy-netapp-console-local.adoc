@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: concept-deploy-netapp-console-local.html 
-keywords: deploy, install, vCenter, Linux, high availability, deployment options, netapp console local 
-summary: 了解 NetApp Console 本地部署的部署选项，包括 vCenter 和 Linux 安装。 
+keywords: deploy, install, vCenter, VMware, OVA, deployment options, netapp console local 
+summary: 了解如何在 VMware vCenter 中从 OVA 部署 NetApp Console 本地部署。 
 ---
 = NetApp Console 本地部署的部署选项
 :hardbreaks:
@@ -14,21 +14,21 @@ summary: 了解 NetApp Console 本地部署的部署选项，包括 vCenter 和 
 
 
 [role="lead"]
-在您的 vCenter 环境中安装 NetApp Console 本地部署。
+将 NetApp Console 本地部署部署在 VMware vCenter 中，以便从贵组织控制的基础架构管理 ONTAP 资源。
 
 
 
-[[install-in-your-vcenter-environment]]
-=== 安装在您的 vCenter 环境中
+[[install-netapp-console-local-deployment-in-vmware-vcenter]]
+== 将 NetApp Console 本地部署安装在 VMware vCenter 中
 
-使用预配置的 OVA 映像，将 NetApp Console 本地部署作为虚拟设备部署在 VMware vCenter 环境中。
+使用预配置的 OVA 镜像，在您的 VMware vCenter 环境中将 NetApp Console 本地部署为 VM。
 
-link:task-install-agent-on-prem-ova.html["在您的 vCenter 环境中安装 NetApp Console 本地部署"]。
+link:task-install-console-local-ova.html["在您的 vCenter 环境中安装 NetApp Console 本地部署"]。
 
 
 
-[[next-steps]]
-== 后续步骤
+[[complete-netapp-console-local-deployment-setup]]
+== 完成 NetApp Console 本地部署设置
 
 部署后，请完成以下任务以开始使用：
 

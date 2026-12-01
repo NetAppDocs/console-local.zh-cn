@@ -1,0 +1,70 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-labels-roles.html 
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles 
+summary: Label admin 和 Label user 角色将标签治理与将批准的标签应用于 NetApp Console 本地部署中的存储资源分开。 
+---
+= NetApp Console 本地部署的标签角色
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本地部署中的标签角色控制由谁管理标签治理，以及由谁将批准的标签应用于存储资源。
+
+link:concept-iam-choose-roles.html#application-role-examples["了解如何选择用于存储管理和监控的角色"]。
+
+
+
+[[label-role-responsibilities]]
+== 标签角色职责
+
+* [[label-admin]]*Label admin*：拥有标签目录和标签规则。可以创建和管理标签和标签规则，并可以将标签应用于存储资源。仅在组织级别分配。
+* [[label-user]]*Label user*：专为日常运营而构建。可以将现有标签应用于存储资源，但不能创建标签或标签规则。可以在组织、文件夹或机队级别进行分配，以限定其可以标记的存储范围。
+
+
+
+
+[[label-role-permissions]]
+== 标签角色权限
+
+比较标签管理员和标签用户权限，以确定谁管理标签目录和规则，以及谁将批准的标签应用于存储资源。
+
+[cols="40,20a,20a"]
+|===
+| 功能和操作 | 标签管理员 | 为用户添加标签 
+
+
+3+| *标签目录* 
+
+
+| 创建、编辑或删除标签  a| 
+是
+ a| 
+否
+
+
+
+3+| *标签规则* 
+
+
+| 创建、编辑、删除、启用或禁用标签规则  a| 
+是
+ a| 
+否
+
+
+
+3+| *应用标签* 
+
+
+| 在系统发现期间、配置期间或从清单中应用现有标签  a| 
+是
+ a| 
+是
+
+|===

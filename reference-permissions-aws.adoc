@@ -1,0 +1,104 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-aws.html 
+keywords: aws, permissions, iam, amazon s3, backup and recovery, search and restore, datalock 
+summary: 查看 IAM 用户在 NetApp Console 本地部署中用于 NetApp Backup and Recovery 所需的 AWS 权限。 
+---
+= NetApp Console 本地部署中 NetApp Backup and Recovery 的 AWS 权限
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+授予 NetApp Backup and Recovery 所需的 AWS 权限，以便 NetApp Console 本地部署可以管理您在 Amazon S3 中的 Backup and Recovery 资源。
+
+将权限分配给您要将其访问密钥 ID 和秘密访问密钥添加到 Console 本地部署的 IAM 用户。Console 本地部署 VM 使用这些凭据发出 AWS API 请求。
+
+Backup and Recovery 还需要 ONTAP 集群的 S3 权限。有关 ONTAP 策略和当前目标要求，请参阅 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["设置 NetApp Backup and Recovery 的 S3 权限"^]。
+
+
+
+[[required-aws-permissions-for-backup-and-recovery]]
+== 备份和恢复所需的 AWS 权限
+
+为标准 Backup and Recovery 操作授予以下权限：
+
+* s3:GetBucketLocation
+* s3:ListAllMyBuckets
+* s3:ListBucket
+* s3：CreateBucket
+* s3:GetLifecycleConfiguration
+* s3:PutLifecycleConfiguration
+* s3：PutBucketTagging
+* s3:ListBucketVersions
+* s3:GetBucketAcl
+* s3:PutBucketPublicAccessBlock
+* s3:GetObject
+* ec2:DescribeVpcEndpoints
+* kms:ListAliases
+* s3:PutEncryptionConfiguration
+
+
+
+
+[[additional-aws-permissions-for-search-and-restore]]
+== 用于搜索和还原的其他 AWS 权限
+
+使用“搜索和还原”时，请授予这些附加权限：
+
+* s3：CreateBucket
+* s3:DeleteObject
+* s3:DeleteObjectVersion
+* s3:GetBucketAcl
+* s3:ListBucket
+* s3:ListBucketVersions
+* s3:ListBucketMultipartUploads
+* s3:PutObject
+* s3:PutBucketAcl
+* s3:PutLifecycleConfiguration
+* s3:PutBucketPublicAccessBlock
+* s3:AbortMultipartUpload
+* s3:ListMultipartUploadParts
+
+
+
+
+[[additional-aws-permissions-for-datalock]]
+== 适用于 DataLock 的其他 AWS 权限
+
+使用 DataLock 时授予这些额外权限：
+
+* s3:GetObjectVersionTagging
+* s3:GetBucketObjectLockConfiguration
+* s3:GetObjectVersionAcl
+* s3:PutObjectTagging
+* s3:DeleteObject
+* s3:DeleteObjectTagging
+* s3:GetObjectRetention
+* s3:DeleteObjectVersionTagging
+* s3:PutObject
+* s3:GetObject
+* s3:PutBucketObjectLockConfiguration
+* s3:GetLifecycleConfiguration
+* s3:ListBucketByTags
+* s3:GetBucketTagging
+* s3:DeleteObjectVersion
+* s3:ListBucketVersions
+* s3:ListBucket
+* s3：PutBucketTagging
+* s3:GetObjectTagging
+* s3:PutBucketVersioning
+* s3:PutObjectVersionTagging
+* s3:GetBucketVersioning
+* s3:GetBucketAcl
+* s3:BypassGovernanceRetention
+* s3:PutObjectRetention
+* s3:GetBucketLocation
+* s3:GetObjectVersion
+
+
+配置权限后，link:task-adding-aws-accounts.html["将 AWS 凭据添加到 Console 本地部署"]。

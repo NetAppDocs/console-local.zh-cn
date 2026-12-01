@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: reference-ontap-upgrade-status.html 
+keywords: ontap upgrade status, upgrade progress, upgrade history, precheck, postcheck, netapp console local 
+summary: 有关在 NetApp Console 本地部署中正在进行的 ONTAP 升级和升级历史记录中显示的状态值的参考。 
+---
+= NetApp Console 本地部署中的 ONTAP 升级状态值
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+查看“正在进行的升级”和“升级历史记录”选项卡上显示的 ONTAP 升级状态值。
+
+
+
+[[upgrade-in-progress-status-values]]
+== 正在升级状态值
+
+[cols="25,75"]
+|===
+| 状态 | 问题描述 
+
+
+| 正在下载映像 | ONTAP 升级映像正在下载或暂存到系统。 
+
+
+| 安装 ONTAP | ONTAP 升级正在应用于系统。 
+
+
+| 预检查已暂停 | 升级在升级前检查期间暂停。请先查看此问题，然后再继续。 
+
+
+| 后检查已暂停 | 升级后检查期间暂停升级。请先查看此问题，然后再继续。 
+|===
+
+
+[[upgrade-history-status-values]]
+== 升级历史记录状态值
+
+[cols="25,75"]
+|===
+| 状态 | 问题描述 
+
+
+| 已完成 | 升级已成功完成。 
+
+
+| 图片上传失败 | 无法将升级映像上传或暂存到系统。 
+
+
+| 预检查失败 | 在继续升级之前，升级前检查失败。 
+
+
+| ONTAP 升级失败 | ONTAP 升级本身未能完成。 
+
+
+| 后检查失败 | ONTAP 升级完成后，升级后检查失败。 
+|===
+.相关信息
+* link:concept-ontap-upgrades.html["了解 ONTAP 升级"]
+* link:task-ontap-upgrades-monitor.html["监控 ONTAP 升级准备情况和状态"]
+

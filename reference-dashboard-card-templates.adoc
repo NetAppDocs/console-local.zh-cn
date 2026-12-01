@@ -152,6 +152,9 @@ NOTE: 卡片模板是预定义的，不是用户创建的。
 
 性能模板侧重于指示工作负载压力的延迟、吞吐量和利用率信号。
 
+
+NOTE: 如果您从 Active IQ Unified Manager 迁移，某些图表会显示您导入的历史记录。 link:reference-aiqum-metrics-mapping.html["了解哪些图表显示导入的历史记录，哪些历史记录不会结转。"]
+
 [cols="25,20,55"]
 |===
 | 模板 | 图表类型 | 问题描述 

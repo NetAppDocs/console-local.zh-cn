@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: concept-labels.html 
+keywords: labels, metadata, label catalog, labeling rules, inheritance, labels API, business context, netapp console local 
+summary: 了解如何通过 NetApp Console 本地部署中的标签将业务上下文（如站点、环境和应用程序）附加到存储对象。 
+---
+= 了解 NetApp Console 本地部署中的标签
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+标签是键值对，例如 `Site=Bangalore`、 `Environment=Production`或 `Application=ERP`，您可以将其附加到系统、SVM、卷或 LUN，以记录该存储背后的业务上下文。标签在*管理*下集中管理，并在整个组织中共享，为 NetApp Console 本地部署和使用它的人员提供了一个共享词汇表，用于回答仅靠基础架构详细信息无法回答的问题，例如卷支持哪个应用程序、它属于哪个站点或谁拥有它。
+
+
+
+[[what-labels-solve]]
+== 标签解决了什么问题
+
+在没有标签的情况下，有关存储对象所属的应用程序、站点、环境或所有者的信息通常位于 Console 本地部署之外，存在于命名约定、电子表格或机构知识中。标签使该上下文成为存储对象本身的一部分，这意味着无论您在 Console 本地部署中的何处工作，它都可用：
+
+* *存储对象具有自己的上下文。*当您发现系统或创建卷或 LUN 时，作为该工作流的一部分，您可以为其应用类似 `Application=ERP`或 `Environment=Dev`的标签。
+* *标签规则可大规模应用该上下文。*您可以定义条件（例如系统的 IP 范围或 SVM 允许的协议），而不是逐个标记资源，从而自动标记匹配的资源，并在需要时允许例外情况。
+
+
+
+
+[[how-labels-work]]
+== 标签的工作原理
+
+Console 本地部署中的标签是由几个相关概念构建的：
+
+* *标签目录*：部署中可用的标签键词汇。每个键都有一组定义的值。当标记规则、对象分配或筛选器正在使用某个键或值时，您不能编辑或删除该键或值；请先删除这些依赖项。
+* *标签规则*：自动执行的规则，根据特定于该资源类型的条件（例如系统的系统名称或 IP 地址，或 SVM 的允许协议和父系统），将标签应用于给定类型（系统、SVM、卷或 LUN）的资源。规则可以运行一次或持续运行，您可以在保存之前预览规则将影响哪些资源。
+* *继承*：标签规则上的一个可选设置，称为*应用于子对象*，它将规则的标签从匹配的对象复制到其子对象，例如从系统复制到其下的 SVM、卷和 LUN。继承仅通过规则发生；您手动应用、在发现期间或在配置期间应用的标签将保留在该对象上。子级可以使用自己的值覆盖继承的值，并且子级的值优先。link:task-labels-manage.html["了解如何创建标签规则"]。
+* *Labels API*：用于创建、读取、更新和查询标签的 API，由其他 Console 本地部署功能和集成用于读取和写入标签。
+
+
+您可以在*管理*下定义和管理标签目录和标签规则。标签管理员角色拥有此配置，仅在组织级别分配，并且可以将标签应用于存储资源。标签用户角色可以将现有标签应用于存储资源，但不能创建或管理标签或标签规则。它可以在组织、文件夹或机队级别进行分配，以限定其可以标记的存储范围。组织管理员将标签管理员和标签用户角色分配给成员，但仅凭组织管理员身份并不能获得目录或标签应用权限link:reference-iam-labels-roles.html["了解标签访问角色"]。
+
+
+
+[[where-labels-appear-in-console-local-deployment]]
+== Console 本地部署中显示标签的位置
+
+定义并应用标签后，Console 本地部署的几个区域将使用它们：
+
+* *清单*：查看资源上的标签，包括在发现或配置期间应用的标签，并在范围内的资源上添加或删除手动标签。
+* *系统发现和配置*：作为可选步骤，将标签应用于新发现的系统或新创建的卷或 LUN。
+
+
+您可以通过 UI 或 Labels API 将标签应用于 Console 本地部署。Console 本地部署不会将标签写回 ONTAP、Unified Manager 或其他源系统。

@@ -16,6 +16,8 @@ summary: 注册 NetApp Console 本地部署后，您可以从基于 Web 的控�
 [role="lead"]
 在组织管理员邀请您加入 NetApp Console 本地部署组织用户帐户后，您可以登录 Console 本地部署。要登录，请使用与您的登录关联的电子邮件地址。
 
+如果您是第一个登录到新部署的用户，则会自动获得*组织管理员*和*控制台操作管理员*角色，而不会获得其他角色。link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["了解首位用户可以执行的操作"]。
+
 如果您已登录但未看到任何资源，请联系您的组织管理员。link:task-user-settings.html#contact-admin["请联系您的组织管理员"]。
 
 .步骤

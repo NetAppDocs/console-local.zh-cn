@@ -1,0 +1,245 @@
+---
+sidebar: sidebar 
+permalink: concept-iam-choose-roles.html 
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment 
+summary: 将每个用户的 NetApp Console 本地部署角色与其管理、存储管理和数据服务职责相匹配。 
+---
+= 为 NetApp Console 本地部署用户选择访问角色
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+在 NetApp Console 本地部署中，将每个人的角色与其管理、存储和数据服务职责相匹配，只会授予他们所需的访问权限。
+
+决定谁管理 Console 本地部署，谁处理存储，以及谁保护或调查数据。然后，在包含其所需资源的文件夹或机群中，为每个用户分配涵盖其工作的最小权限角色。
+
+* link:concept-iam-rbac.html["了解角色和范围如何控制访问权限"]。
+* link:reference-iam-predefined-roles.html["比较所有记录的访问角色"]。
+* link:concept-folders-fleets-overview.html#organization-design-examples["了解文件夹和机队如何设置分配的边界"]。
+
+
+
+
+[[prepare-before-you-assign-roles]]
+[[prepare-before-assigning-roles]]
+== 在分配角色前做好准备
+
+请首先创建文件夹和机队，因为您将在这些作用域中分配角色。小型组织可以使用默认机队。在添加成员之前，您还需要设置电子邮件服务器，并为目录用户设置目录服务。link:task-iam-fleet-mgmt-get-started.html["了解如何设置身份和访问权限"]。
+
+
+
+[[start-with-what-each-user-does]]
+[[match-jobs-to-roles]]
+== 从每个用户的工作开始
+
+查找与用户工作匹配的描述，并分配其旁边的角色。当工作跨越多行时，请分配每个角色。每个角色的权限都是累加的。
+
+[cols="3,2"]
+|===
+| 用户 | 分配 
+
+
+2+| *管理控制台本地部署* 
+
+
+| 将资源组织到文件夹和舰队中，并管理整个组织的访问权限 | link:reference-iam-platform-roles.html#organization-admin["*组织管理员*"]，另外，link:reference-iam-console-operations-roles.html#console-operations-admin["*控制台操作管理员*"] 如果用户还在控制台 > 系统配置页面上配置了代理或迁移设置 
+
+
+| 领导一个地区或团队，并管理其机队、资源和成员 | link:reference-iam-platform-roles.html#folder-or-fleet-admin["*文件夹或机群管理员*"] 在该文件夹或机队中 
+
+
+| 管理公司目录服务集成 | link:reference-iam-platform-roles.html#federation-admin["*联盟管理员*"]，或者 link:reference-iam-platform-roles.html#federation-viewer["*联盟查看器*"] 以在不更改的情况下对其进行审核 
+
+
+| 在“控制台” > “系统配置”页面上配置设置，例如通知传递、代理和迁移 | link:reference-iam-console-operations-roles.html#console-operations-admin["*控制台操作管理员*"]，或 link:reference-iam-console-operations-roles.html#console-operations-viewer["*控制台操作查看器*"] 以在不进行更改的情况下检查它们 
+
+
+| 处理小型团队的所有管理、存储和数据服务 | link:reference-iam-platform-roles.html#super-admin["*超级管理员*"] 
+
+
+| 需要在不进行更改的情况下具有广泛的可见性，例如审计员 | link:reference-iam-platform-roles.html#super-viewer["*超级查看者*"] 
+
+
+2+| *管理和监控存储* 
+
+
+| 发现和修改存储系统 | link:reference-iam-storage-roles.html#storage-admin["*存储管理员*"]，以及 link:reference-iam-platform-roles.html#organization-admin["*组织管理员*"] 或 link:reference-iam-platform-roles.html#super-admin["*超级管理员*"]（如果用户必须从机群中移除系统） 
+
+
+| 发现系统并管理其健康状况，但不得修改或删除它们 | link:reference-iam-storage-roles.html#system-health-specialist["*系统健康专家*"] 
+
+
+| 无需管理即可监控存储系统和通知 | link:reference-iam-storage-roles.html#storage-viewer["*存储查看器*"] 
+
+
+| 监控警报、通知和审核活动 | link:reference-iam-analyst-roles.html#operations-support-analyst["*运营支持分析师*"] 
+
+
+| 维护标签目录和标签规则，或仅应用已批准的标签 | link:reference-iam-labels-roles.html#label-admin["*标签管理员*"] 在组织级别，或 link:reference-iam-labels-roles.html#label-user["*标记用户*"] 仅应用标签 
+
+
+2+| *与数据服务配合使用* 
+
+
+| 通过备份和恢复保护工作负载 | link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin["*备份和恢复超级管理员*"] 设置服务并执行每个操作。对于单独的职责，link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin["*备份和恢复备份管理员*"]、link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin["*备份和恢复还原管理员*"]、link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin["*备份和恢复克隆管理员*"] 或 link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer["*备份和恢复备份查看器*"] 
+
+
+| 通过灾难恢复复制和恢复工作负载 | link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["*灾难恢复管理员*"] 设置服务并执行每个操作。对于单独的职责，link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["*灾难恢复故障转移管理员*"]、link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["*灾难恢复应用程序管理员*"] 或 link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["*灾难恢复查看器*"] 
+|===
+
+
+[[choose-where-to-assign-each-role]]
+[[choose-scope]]
+== 选择在何处分配每个角色
+
+在涵盖用户工作的最窄范围内分配每个角色：
+
+* 在组织级别分配，为用户授予跨每个文件夹和机队的角色。
+* 在文件夹级别分配，以便在一个区域或部门的所有机队中为用户授予相同的访问权限。
+* 分配给机群，以限制用户使用该机群的资源。
+
+
+文件夹分配适用于其下的每个机队。较低作用域的分配会添加权限，并且无法删除用户从较高作用域继承的访问权限。
+
+在包含该职责所需资源的范围内分配每个角色。例如，管理一个机群的存储系统和保护的用户需要在该机群中拥有 *Storage admin* 和 *Backup and recovery backup admin* 角色。
+
+* link:concept-iam-rbac.html#role-inheritance["了解角色继承的工作原理"]。
+
+
+
+
+[[choose-roles-for-administering-console-local-deployment]]
+[[platform-role-examples]]
+== 选择用于管理控制台本地部署的角色
+
+决定如何在中心负责人、区域负责人和专家之间分配管理工作。
+
+
+
+[[decide-what-the-first-user-keeps]]
+[[plan-first-user-roles]]
+=== 决定首位用户保留的内容
+
+第一个登录的用户仅拥有*组织管理员*和*控制台操作管理员*：
+
+* *组织管理员*允许该用户管理访问权限和机群。
+* *控制台操作管理员*允许该用户在控制台 > 系统配置页面上配置所有内容，包括从 Active IQ Unified Manager 迁移。
+
+
+添加其他管理员后，将这些角色保留给该用户或将其移动到一个或多个其他用户：
+
+* 如果您移动*控制台操作管理员*，请将其分配给具有*组织管理员*的用户。然后，该用户可以配置设置、迁移并授予其他用户访问权限。
+* 控制台本地部署始终需要至少一名组织管理员。在从第一个用户中删除该角色之前，请将其分配给其他用户。
+
+
+
+
+[[delegate-administration-to-regional-leads]]
+[[delegate-platform-administration]]
+=== 将管理任务委派给区域主管
+
+在按区域对存储系统进行分组的组织中，按职责划分管理：
+
+* 中央治理主管持有 *组织管理员*。此角色还配置 LLM 集成，并可以从机群中移除系统或永久删除系统。
+* 区域主管在其区域文件夹中拥有*文件夹或机群管理员*权限。他们管理其机群、资源和成员，并可以发现或修改系统。他们仅管理其管理的文件夹和机群的权限。他们无法从机群中移除系统、永久删除系统、配置 LLM 集成或配置通知发送。
+
+
+
+
+[[keep-administration-with-a-small-team]]
+[[centralize-platform-administration]]
+=== 保持小团队管理
+
+请谨慎使用*超级管理员*。为不需要完全管理访问权限的用户分配更具体的角色。
+
+* link:reference-iam-platform-roles.html["查看组织管理员、文件夹或机队管理员、联盟和超级角色权限"]。
+* link:reference-iam-console-operations-roles.html["查看控制台操作角色权限"]。
+
+
+
+
+[[choose-roles-for-storage-management-and-monitoring]]
+[[application-role-examples]]
+== 选择用于存储管理和监控的角色
+
+决定谁来更改存储系统，谁只能查看它们，以及谁来管理标签。
+
+
+
+[[divide-storage-monitoring-and-label-work]]
+[[divide-storage-monitoring-label-work]]
+=== 划分存储、监控和标签工作
+
+当存储团队将受支持的存储系统添加到机群并监控其运行状况时，请围绕这些边界进行规划：
+
+* *存储管理员*可以在 Console 本地部署中发现、修改和删除系统。
+* *System health specialist* 可以输入 System Manager 凭据，但不能查看通知。
+* *存储查看器*可以查看分配范围内的通知，但无法发现系统。
+* *运营支持分析师*可以配置警报，而不仅仅是查看警报。
+* link:reference-iam-storage-roles.html["查看存储角色权限"]。
+* link:reference-iam-analyst-roles.html["审核运营支持分析师权限"]。
+* link:reference-iam-labels-roles.html["查看标签角色权限"]。
+
+
+
+
+[[choose-roles-for-data-services]]
+[[data-service-role-examples]]
+== 选择数据服务的角色
+
+决定谁来保护、恢复或克隆数据，以及谁来规划和运行灾难恢复。
+
+
+
+[[divide-backup-restore-and-clone-work]]
+[[separate-protection-responsibilities]]
+=== 划分备份、还原和克隆工作
+
+保护团队可以将备份、还原和克隆职责分配给其所保护的机群中的不同用户。在备份和恢复角色中，只有 *备份和恢复超级管理员* 可添加主机、安装插件、添加主机、实例和 vCenter 凭据，并激活许可证。当您分离其他职责时，请安排一位能够完成该设置的用户。
+
+* link:reference-iam-backup-rec-roles.html["查看备份和恢复角色权限"]。
+
+
+
+
+[[divide-replication-planning-from-failover]]
+[[separate-recovery-responsibilities]]
+=== 将复制计划与故障转移分开
+
+当恢复团队复制工作负载并运行故障转移时，围绕这些边界进行规划：
+
+* *灾难恢复应用程序管理员*创建和修改复制计划并运行测试故障转移，但不能执行故障转移、故障回复或迁移。
+* *灾难恢复故障转移管理员*执行故障转移、故障回复和迁移，还可以创建和修改复制计划，但不能添加站点或集群。
+* 仅*灾难恢复管理员*添加站点或集群，发现工作负载并创建报告。为能够完成该设置的用户进行规划。
+* link:reference-iam-disaster-rec-roles.html["查看灾难恢复角色权限"]。
+
+
+
+
+[[assign-roles-to-service-accounts-and-federated-groups]]
+[[plan-member-types]]
+== 将角色分配给服务帐户和联合组
+
+每个成员（包括服务帐户、目录用户和联合组）都需要至少一个角色才能访问 Console 本地部署。
+
+* 将角色分配给联合组，以授予其所有成员相同的访问权限。
+* 为每个服务帐户提供其集成所需的最小角色。
+
+
+
+
+[[review-console-local-deployment-access-as-responsibilities-change]]
+[[review-access]]
+== 在职责发生变化时查看控制台本地部署访问权限
+
+当成员调岗、加入新团队或离职时，请审查其访问权限。添加或更改角色以匹配新职责。要终止成员的所有访问权限，请删除该成员，因为您无法删除成员的最后一个角色。
+
+* link:task-iam-manage-roles.html["查看成员在整个组织中拥有的角色"]。
+* link:task-iam-users-fleets-assign.html["查看有权访问文件夹或机群的人员"]。
+* link:task-iam-manage-members-permissions.html["添加成员并分配初始角色"]。
+

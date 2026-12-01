@@ -52,19 +52,14 @@ summary: 了解有关在 NetApp Console 本地部署中管理存储的信息，�
 * 使用一致的模板来确保按照您的标准配置工作负载。
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["四个"] 将存储类与舰队关联
-[role="quick-margin-list"]
-* 将存储类与适用的队列关联。
-* 将类的作用域设置到正确的机群，以便在配置过程中显示正确的选项。
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"] 调配卷或 LUN
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["四个"] 调配卷或 LUN
 [role="quick-margin-list"]
 * 使用与您的操作模型匹配的方法设置卷或 LUN。
 * 选择与您的团队请求、批准和提供存储的方式相一致的工作流程。
+* 您还可以将存储类与已存在的卷关联，并且可以稍后删除该关联。
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png["六"] 监控工作负载并纠正漂移
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"] 监控工作负载并纠正漂移
 [role="quick-margin-list"]
 * 监控工作负载，以检测与已定义策略的偏差。
 * 修正不合规配置以恢复策略对齐。

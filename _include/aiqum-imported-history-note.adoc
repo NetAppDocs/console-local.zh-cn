@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: 如果您从 Active IQ Unified Manager 迁移，某些图表会显示您导入的历史记录。 link:reference-aiqum-metrics-mapping.html["了解哪些图表显示导入的历史记录，哪些历史记录不会结转。"]

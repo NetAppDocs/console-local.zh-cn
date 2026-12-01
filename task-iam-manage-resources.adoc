@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-resources.html 
 keywords: resource, hierarchy, association, access, resource permissions, resource hierarchy, iam, identity and access management 
-summary: 通过将用户添加到 NetApp Console 本地部署组织中的队列和文件夹来控制用户对资源的访问。在队列级别向用户授予访问权限。 
+summary: 通过将资源添加到您的 NetApp Console 本地部署组织中的机群和文件夹来控制用户访问，并在机群级别授予访问权限。 
 ---
 = 管理 NetApp Console 本地部署中的文件夹和队列中的资源
 :hardbreaks:

@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: 在添加成员之前，请配置电子邮件服务器，因为 Console 本地部署会通过它发送邀请。要添加目录用户或组，还应集成您的目录服务。link:task-console-configure-notifications-delivery.html#configure-an-email-server["了解如何配置电子邮件服务器"]。link:task-iam-active-directory-integrate.html["了解如何与您的目录服务集成"]。

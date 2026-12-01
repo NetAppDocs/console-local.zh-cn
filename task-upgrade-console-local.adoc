@@ -1,0 +1,179 @@
+---
+sidebar: sidebar 
+permalink: task-upgrade-console-local.html 
+keywords: NetApp Console local deployment upgrade, ISO upgrade, vCenter, vSphere, VM maintenance console, quiesced snapshot, deployment size, minimum disk size, disk requirements, etcd disk, Hard disk 6, 10 GiB disk 
+summary: 通过将 ISO 挂载到虚拟机并使用维护控制台来升级 NetApp Console 本地部署。 
+---
+= 使用 ISO 升级 NetApp Console 本地部署
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+使用 ISO 应用新的 NetApp Console 本地部署版本，并保留 VM 快照，以防需要恢复。
+
+升级 ISO 同时更新 VM 操作系统和 Console 本地部署软件。
+
+在升级期间，您无法访问 Console 本地部署 Web 界面。升级完成后，虚拟机会自动重新启动。请勿关闭虚拟机电源。
+
+
+
+[[prepare-to-upgrade-netapp-console-local-deployment]]
+== 准备升级 NetApp Console 本地部署
+
+查看最小部署大小、已知限制和访问要求，以避免发生可预防的升级中断。
+
+[WARNING]
+====
+升级到版本 5.1.0 或更高版本会自动阻止批准的允许列表之外的入站端口，包括 TCP 端口 9083。在升级之前，请确定使用被阻止端口的集成和管理流程。升级不会针对使用被阻止端口的连接向您发出警告。将 Web 访问移至 TCP 端口 443 上的 HTTPS，并将其他依赖项移至支持的端口。NetApp 不支持允许列表的例外情况。
+
+查看 link:reference-ports-on-prem.html#blocked-inbound-ports["已阻止 NetApp Console 本地部署的入站端口"]。
+
+====
+* 从 MVP GA 升级后，规划 Medium 部署规模。升级不会更改虚拟机的 vCPU 或内存。
+* 查看 link:reference-local-known-limitations.html["Console 本地部署的已知限制"]。
+* 确认没有正在执行的 NetApp Backup and Recovery 操作。
+* 确保您拥有上传 ISO、创建 VM 快照、编辑 VM 设置以及访问 VM Web 控制台的 vCenter 权限。
+* 获取 `maint`用户密码。
++
+
+NOTE: 您在部署 OVA 时设置了维护密码。link:task-install-console-local-ova.html["了解 NetApp Console 在 VMware vCenter 中的本地部署"]。
+
+* 如果您计划在升级到 5.1.0 版后从 Active IQ Unified Manager（Unified Manager）迁移，请计划为已具有组织管理员角色的用户添加控制台操作管理员角色。link:#assign-console-operations-admin-before-migration["了解升级后的操作"]。
+
+
+
+
+[[download-the-netapp-console-local-deployment-upgrade-iso]]
+== 下载 NetApp Console 本地部署升级 ISO
+
+下载升级 ISO，以便维护控制台可以验证并应用新版本。
+
+.步骤
+. 从 https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["NetApp 支持站点"^]下载 Console 本地部署 ISO。
+
+
+
+
+[[check-the-vm-size-and-add-the-disks-before-you-upgrade]]
+== 检查虚拟机大小并添加磁盘，然后再升级
+
+请确认 VM 大小，增加置备程序磁盘，然后添加新磁盘，以便升级不会停止。
+
+.步骤
+. 在 vSphere 客户端中，选择控制台本地部署虚拟机。
+. 确认虚拟机至少有 16 个保留 vCPU 和 64 GB 的保留内存，即中等部署大小。如果没有，link:task-console-local-increase-vm-size.html["增加虚拟机大小"]。
+. 删除 VM 上的所有快照。当快照存在时，VMware 不允许扩展磁盘。
+. 右键单击 VM 并选择 *Edit Settings*。
+. 将*硬盘 4*设置为 `645` GB，然后选择*确定*。请勿更改其他磁盘。
++
+如果置备程序磁盘小于 645 GB，则升级将停止。您无法从升级菜单中增加磁盘。
+
+. 在 vSphere 客户端中，选择 *启动 Web 控制台*，然后使用 `maint`用户名和维护密码登录。
+. 输入 `1`以打开*系统配置*菜单，然后输入 `2`以选择*增加磁盘大小*。
+. 确认置备程序卷约为 645 GB。您可以在硬盘列表下的*编辑设置*中查看大小。
+. 在*编辑设置*中，在与现有磁盘相同的控制器上添加一个新的 10 GiB 硬盘，然后选择*确定*。
++
+请勿格式化磁盘，也不要从客户机重新扫描磁盘。仅添加一个 10 GiB 磁盘。在升级运行之前，设备无法看到磁盘。
+
+
+
+
+
+[[create-a-snapshot-of-the-netapp-console-local-deployment-vm]]
+== 创建 NetApp Console 本地部署虚拟机的快照
+
+创建静默虚拟机快照，以便在升级失败时拥有已知的恢复点。
+
+升级会将 etcd 数据库移至新磁盘，维护控制台无法将其移回。在开始升级之前拍摄快照。
+
+.步骤
+. 在 vSphere 客户端中，选择控制台本地部署虚拟机。
+. 打开快照操作并选择*拍摄快照*。
+. 输入将快照标识为升级前恢复点的名称和描述。
+. 如果 VMware Tools 和您的环境支持，请启用来宾文件系统静默。
+. 创建快照并确认其显示在 VM 快照列表中。
+
+
+
+
+[[upgrade-netapp-console-local-deployment-from-the-vm-maintenance-console]]
+== 从虚拟机维护控制台升级 NetApp Console 本地部署
+
+从 VM 维护控制台应用经过验证的 ISO，以便 Console 本地部署随新版本重新联机。
+
+.步骤
+. 将升级 ISO 上传到 Console 本地部署虚拟机可以访问的 vCenter 内容库或数据存储。
+. 确认 VM Web 控制台在应用程序状态中显示 *Welcome to NetApp Console Local*。
+. 在 vSphere 客户端中，选择控制台本地部署虚拟机。
+. 挂载 ISO：
++
+.. 右键单击 VM 并选择 *Edit Settings*。
+.. 选择 CD/DVD 驱动器，然后选择适用的内容库或数据存储 ISO 选项。
+.. 浏览到并选择升级 ISO。
+.. 启用*已连接*并选择*确定*。
+
+
+. 选择 *Launch Web Console*。
+. 使用 `maint`用户名和维护密码登录。
+. 输入 `1` 以打开 *System Configuration* 菜单。
+. 输入 `3`以选择*升级*。
+. 确认您装载了正确的 ISO 并备份了 VM，然后在每次提示时输入 `y`以开始升级。
++
+维护控制台在应用升级之前验证 ISO。如果验证失败，请确认虚拟 CD/DVD 驱动器包含有效的升级 ISO。
+
++
+升级首先查找新的 10 GiB 磁盘，然后将 etcd 数据库移动到该磁盘上。保持升级运行。
+
+. 等待维护控制台报告升级成功，然后等待 VM 自动重新启动。请勿关闭 VM 的电源。
+. 验证升级：
++
+.. 在 vSphere Client 中，确认虚拟机电源状态为*开启*。
+.. 确认可以访问 Console 本地部署 Web 界面。
+.. 确认您的集成和管理流程通过已批准的端口运行。
+
+
+. 卸载升级 ISO：
++
+.. 右键单击 VM 并选择 *Edit Settings*。
+.. 选择 CD/DVD 驱动器并断开 ISO 连接或选择 *客户端设备*。
+.. 选择 *OK*。
+
+
+
+
+.结果
+NetApp Console 本地部署升级到新版本。保留升级前快照，直到确认 Console 本地部署正常运行。然后根据组织的保留策略删除快照。
+
+
+
+[[fix-an-upgrade-that-stops]]
+== 修复停止的升级
+
+修复停止升级的磁盘问题，然后使用相同的 ISO 再次运行升级。
+
+* 如果维护控制台报告退出代码 4 并显示“Upgrade Failed: control plane disk is missing.”，则缺少新的 10 GiB 磁盘。在 vSphere 客户端中添加 *硬盘 6*（10 GiB），并且不要重新扫描。使用相同的 ISO 再次运行 *升级*。
+* 如果维护控制台报告退出代码 3 并显示“升级失败：配置程序磁盘小于 645 GB。”，则 *硬盘 4* 小于 645 GB。扩展 *硬盘 4*，运行 *增加磁盘大小*，然后使用相同的 ISO 再次运行 *升级*。
+
+
+
+
+[[assign-the-console-operations-admin-role-before-you-migrate-from-unified-manager]]
+[[assign-console-operations-admin-before-migration]]
+== 在从 Unified Manager 迁移之前分配控制台操作管理员角色
+
+在开始之前，请为运行迁移的用户授予控制台操作管理员角色，以免迁移因缺少权限而被阻止。
+
+升级到 5.1.0 版后，您可以从 Unified Manager 迁移到 Console 本地部署。在迁移之前添加 Console 操作管理员角色。顺序是升级，添加角色，然后迁移。
+
+5.1.0 版的新安装不需要此步骤，因为第一个登录的用户会自动接收组织管理员和控制台操作管理员角色。link:task-aiqum-migrate-console.html#before-you-begin["了解您需要迁移的角色"]。
+
+.步骤
+. 完成本主题中的升级，并确认您可以访问 Console 本地部署 Web 界面。
+. 将 Console 操作管理员角色添加给已具有组织管理员角色的用户，以便该用户可以进行迁移，然后授予访问权限并创建其他机队。仅当您的组织已在使用超级管理员角色时，才使用该角色。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["了解如何将访问角色添加到现有成员"]。
+. 以该用户身份登录并开始迁移。link:task-aiqum-migrate-console.html["了解如何从 Unified Manager 迁移到 Console 本地部署"]。
+

@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: task-remove-systems.html 
+keywords: remove storage systems, delete storage systems, permanently delete, fleet, storage management, ONTAP, StorageGRID, E-Series, netapp console local 
+summary: 从群组中删除存储系统，或从 NetApp Console 本地部署中永久删除该存储系统。 
+---
+= 从 NetApp Console 本地部署中删除存储系统
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+当不再需要在某个机群的范围内管理存储系统时，请从该机群中移除该存储系统；或者当您完全不再希望 NetApp Console 本地部署对其进行管理时，请从组织中永久删除该系统。
+
+.必需的访问角色
+组织管理员或超级管理员。link:reference-iam-platform-roles.html#organization-admin-roles["了解组织管理员权限"]。link:reference-iam-platform-roles.html#super-admin-roles["了解超级管理员权限"]。
+
+组织管理员或超级管理员可以从机群中移除系统，或者将其从组织中永久删除。
+
+
+
+[[remove-a-system-from-a-fleet]]
+== 从机群中移除系统
+
+缩小机群的范围，而不影响存储系统本身或其在其他机群中的成员身份。
+
+.步骤
+. 选择 *Storage > Fleets*。
+. 选择*系统*。
+. 使用 *Fleet* 筛选器选择包含要删除的系统的机队。
+. 选择系统，然后从操作菜单image:icon-action.png["由三个并排的点组成的图标"]中选择*删除系统*。
+. 选择*从机群中移除*。
++
+系统将从所选机群中删除。如果系统属于其他机群，它在这些机群中仍然可见，并且底层存储系统本身不会受到影响。要稍后将系统添加回机群，请在 Systems 页面上选择 *Associate system*。
+
+
+
+
+
+[[permanently-delete-a-system-from-the-organization]]
+== 从组织中永久删除系统
+
+当您不再希望系统在组织中的任何位置进行管理时，请永久删除该系统，因为您知道必须再次添加该系统才能对其进行管理。
+
+
+NOTE: 仅当系统属于单个机队且您具有组织管理员或超级管理员角色时，此选项才可用。
+
+.步骤
+. 选择 *Storage > Fleets*。
+. 选择*系统*。
+. 使用 *Fleet* 筛选器选择包含要删除的系统的机队。
+. 选择系统，然后从操作菜单image:icon-action.png["由三个并排的点组成的图标"]中选择*删除系统*。
+. 选中复选框 *将此系统从机群和组织中删除。保留期到期后，数据将被删除。*
+. 选择*从组织中移除*。
++
+系统从机群和组织中移除。NetApp Console 本地部署在保留期到期时删除系统数据。如果在此之前重新添加系统，则会恢复其数据和历史记录。
+
++
+** link:task-add-systems.html["了解如何添加存储系统"]
+** link:task-update-system-credentials.html["了解如何管理存储系统"]
+
+
+

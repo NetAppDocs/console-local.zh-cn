@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-provisioning-agentic.html 
-keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local 
-summary: 使用 AI 辅助配置来请求存储、审查建议的计划以及批准 NetApp Console 本地部署中的更改。 
+keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local, ask, allow 
+summary: 使用 AI 辅助配置来请求存储，并选择是查看计划还是让其在 NetApp Console 本地部署中运行。 
 ---
 = 在 NetApp Console 本地部署中使用 AI 辅助（代理）工作流程调配存储
 :hardbreaks:
@@ -33,14 +33,22 @@ NOTE: 本文档以技术预览形式提供有关将 LLM 连接到 Console 助理
 
 * 确保为 NetApp Console 本地部署配置并启用了 LLM 集成。
 * 确保目标机群包含已发现的存储系统。
-* 确保已配置存储类并将其与队列关联，以便助手可以提出与类对齐的计划。
+* 确保已配置存储类，以便助手可以提出与类对齐的计划。
 
+
+选择是否在助手创建卷、 LUN 或共享之前查看计划。当*管理存储*设置为*询问*时，请批准计划。当*管理存储*设置为*允许*时，助手无需询问即可配置工作负载。link:task-console-asst-use.html#console-assistant-capabilities["了解如何在 Console 助手执行操作前询问时进行选择"]。
 
 .步骤
 . 打开 NetApp Console 助理。
 . 用通俗易懂的语言描述您的需求（例如，协议、规模、环境、性能目标以及目标机群（如适用））。
-. 审核提议的计划，包括：所选机群和目标系统布局（如适用）。所选或推荐的存储类。将应用的关键设置，例如容量行为、保护计划、安全要求和与 QoS 相关的意图（如果显示）。
-. 确认或调整方案。如果计划选择了意外的类或放置位置，请指定所需的类、队列或约束条件，然后重新生成计划。
-. 批准执行以配置工作负载。
+. 当助手显示计划时，请查看该计划，包括：
++
+** 所选机群和目标系统位置（如适用）。
+** 所选或推荐的存储类。
+** 将应用的关键设置，例如容量行为、保护计划、安全要求和与 QoS 相关的意图（如果显示）。
+
+
+. 如果计划选择了意外的类或放置位置，请指定所需的类、队列或约束条件，然后重新生成计划。
+. 如果助理要求批准，则批准该计划。
 . 验证存储库存中创建的资源，并确认其与用于持续漂移监控的预期存储类关联。
 

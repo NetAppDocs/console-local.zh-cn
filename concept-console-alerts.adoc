@@ -29,6 +29,19 @@ NetApp Console 本地部署会生成警报，用于识别本地 ONTAP 集群上�
 
 
 
+[[alerts-and-events]]
+== 警报和事件
+
+Console 本地部署区分两种类型的信号：
+
+* *警报*是有状态的条件，具有从打开到解决的生命周期，例如卷接近容量阈值。警报将保持活动状态，直到基础条件消除或您将其解决。解决警报会关闭该警报实例——它不会将警报移至事件流。
+* *事件*是离散的时间点事件，没有待处理或已解决的状态，例如备份作业开始、完成或失败。事件可能仍需要跟进，但在事件页面上没有任何需要关闭或解决的内容。
+
+
+link:concept-alert-event-rules.html["了解警报和事件监视器"] 和 link:task-console-events-monitor.html["了解“事件”页面"]。
+
+
+
 [[alert-severity-and-impact-areas]]
 == 警报严重程度和影响区域
 
@@ -45,7 +58,7 @@ NetApp Console 本地部署会生成警报，用于识别本地 ONTAP 集群上�
 
 * *ONTAP 警报*源自 Console 本地部署发现的本地集群上的 ONTAP 事件管理系统 (EMS)，以及从 ONTAP 收集的监控指标。 link:https://docs.netapp.com/us-en/ontap-ems/acp-auto-events.html["详细了解 ONTAP EMS 和可用警报。"^]
 * *NetApp Backup and Recovery alerts* 源自备份和恢复操作。 link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["详细了解 NetApp Backup and Recovery 警报。"^]
-* 您的权限决定您可以查看哪些机群。将视图范围扩展到整个组织、特定机群或单个系统。*系统运行状况*选项卡显示每个系统的状态，*警报*选项卡显示选定范围的当前警报列表。
+* 您的权限决定您可以查看哪些机队。从范围选择器中，选择*全部*或特定机队。此范围适用于*警报*、*事件*和*系统健康*选项卡。
 * CSV 导出反映当前范围、搜索文本和筛选器。
 
 
@@ -54,7 +67,9 @@ NetApp Console 本地部署会生成警报，用于识别本地 ONTAP 集群上�
 [[notification-rules]]
 == 通知规则
 
-创建通知规则，以确定哪些警报生成通知以及由谁接收通知。通知规则具有以下特征：
+创建警报通知规则，以确定哪些警报生成通知以及由谁接收这些通知。通知规则具有以下特征：
+
+存储管理员可以查看、创建、修改和删除警报通知规则。存储查看者可以查看通知，但不能管理警报通知规则。link:reference-iam-storage-roles.html["了解存储角色权限"]。
 
 * 它匹配服务（例如 ONTAP 管理或 Backup and Recovery）、严重程度、影响区域和目标系统上的警报。
 * 对于电子邮件传递，它向具有指定访问角色的用户发送通知。对于 Webhook 传递，它将警报数据发送到配置的端点——对该数据的访问由接收应用程序控制，而非由 Console 本地部署控制。
@@ -62,12 +77,17 @@ NetApp Console 本地部署会生成警报，用于识别本地 ONTAP 集群上�
 * 它可以在计划的维护窗口期间静音，以抑制预期的警报。
 
 
-控制台本地部署包括安装后立即激活的默认通知规则。默认规则监控所有服务和系统的关键严重性警报，并仅向控制台通知中心发送通知——在您设置之前，不会配置电子邮件或 Webhook 传递。您可以查看和调整此规则，并创建与您的环境相匹配的自定义规则。
+Console 本地部署包括安装后立即激活的默认通知规则。默认规则监控所有服务的关键严重性警报，并仅向 Console 通知中心发送通知——在您设置之前，不会配置电子邮件或 webhook 传递。您可以查看和调整此规则，并创建与您的环境相匹配的自定义规则。
 
 信息级别的警报在警报页面中可见，但不会通过通知发送，除非您明确创建包含信息严重级别的规则。
 
 .相关信息
 * link:task-alerts-monitor.html["监控和调查警报"]
+* link:task-console-events-monitor.html["查看事件"]
+* link:concept-alert-event-rules.html["了解警报和事件监视器"]
 * link:task-alert-rules-manage.html["创建和管理通知规则"]
 * link:reference-ontap-alerts.html["了解 NetApp Console 本地部署中的 ONTAP 警报"]
+* link:reference-e-series-alerts.html["了解 NetApp Console 本地部署中的 E-Series 警报"]
+* link:reference-storagegrid-alerts.html["了解 NetApp Console 本地部署中的 StorageGRID 警报"]
+* link:reference-vm-alerts.html["了解控制台本地部署虚拟机警报"]
 

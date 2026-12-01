@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: task-disaster-rec-setup.html 
+keywords: disaster recovery, set up, get started, license, BYOL, roles, replication plans, failover, failback, data services, netapp console local 
+summary: 通过分配角色、添加许可证，然后设置和使用该服务，在 NetApp Console 本地部署中设置 NetApp Disaster Recovery。 
+---
+= 在 NetApp Console 本地部署中设置 NetApp Disaster Recovery
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+使用 NetApp Disaster Recovery 来保护您的 VMware 和 Kubernetes 应用程序，并在中断、故障或计划内维护后快速恢复它们。分配角色并在 NetApp Console 本地部署中添加许可证，然后在服务中设置复制和恢复。
+
+.必需的访问角色
+组织管理员或超级管理员，用于分配角色并添加许可证。link:reference-iam-predefined-roles.html["了解访问角色"]。
+
+
+
+[[control-who-can-use-disaster-recovery-in-console-local-deployment]]
+== 控制谁可以在控制台本地部署中使用灾难恢复
+
+为每个成员提供其恢复职责所需的灾难恢复访问权限，以便他们可以在服务中工作。
+
+* 选择与每个成员的恢复职责相匹配的灾难恢复角色。link:reference-iam-disaster-rec-roles.html["查看灾难恢复角色"]。
+* 在组织、文件夹或舰队级别分配角色。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["了解如何向成员添加访问角色"]。
+
+
+
+
+[[license-disaster-recovery-in-console-local-deployment]]
+== 控制台本地部署中的许可证灾难恢复
+
+向控制台本地部署添加灾难恢复许可证，以便您可以使用该服务。
+
+灾难恢复仅支持自带许可证（BYOL）许可。
+
+* 将许可证文件上传到 Console 本地部署。link:task-manage-licenses.html#add-a-license["了解如何添加许可证"]。
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["了解灾难恢复许可"^]。
+
+
+
+
+[[protect-and-recover-workloads-with-disaster-recovery]]
+== 使用灾难恢复保护和恢复工作负载
+
+在服务中设置复制并恢复您的工作负载，以便您的应用程序保持受保护状态。
+
+Console 本地部署不使用 Console 代理。跳过 Disaster Recovery 文档中的 Console 代理先决条件。
+
+* 准备环境、创建复制计划并恢复工作负载。 https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-quick-start.html["了解如何设置和恢复工作负载"^]。
+

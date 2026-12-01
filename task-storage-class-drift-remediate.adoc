@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-storage-class-drift-remediate.html 
-keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, drift detection, storage governance, storage standards, netapp console local 
-summary: 在 NetApp Console 本地部署中查找、分析和修正存储类漂移。 
+keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, autofix, drift detection, storage governance, storage standards, netapp console local 
+summary: 查找和修复存储类漂移，并在 NetApp Console 本地部署中打开自动修复。 
 ---
 = 修正 NetApp Console 本地部署中的存储类偏移
 :hardbreaks:
@@ -46,12 +46,31 @@ NOTE: 您只能在拥有权限的队列中查看和修复工作负载。
 +
 有关配置漂移结果，请比较预期设置和实际设置，以确定更改的内容。
 
-. 选择建议的修正操作，例如 *Fix It*。
+. 选择*查看并修复*。
 . 查看建议的更改并应用修复措施。
 . 返回 *Storage > Storage classes*，确认工作负载不再显示为已漂移。
 +
-合规性评估可能需要几分钟才能反映最近的配置更改。如果工作负载仍列为"漂移"，请返回警报详细信息页面并选择*分析*以查看任何剩余结果。
+合规性评估可能需要几分钟才能反映最近的配置更改。如果工作负载仍列为漂移，请返回警报详细信息页面并选择*分析*以再次运行分析。
 
+
+
+
+
+[[turn-on-autofix-for-a-storage-class]]
+== 为存储类开启自动修复
+
+打开存储类的自动更正，以便 Console 本地部署更正该偏移。
+
+系统定义的类在 *自动修复条件* 上列出 *启用自动增长* 和 *恢复 Snapshot 策略*。*启用自动增长* 在 *Volume Used Percentage Breach* 警报触发时恢复预期的自动增长设置。*恢复 Snapshot 策略* 是 *Snapshot 策略漂移* 警报的修正。
+
+在用户定义的类上， *自动修复条件*显示*不支持自动修复*和*此自定义策略没有关联的自动修复*。
+
+.步骤
+. 选择 *Storage > Storage classes*。
+. 选择系统定义的存储类。
+. 选择*自动修复条件*。
+. 为您希望 Console 本地部署应用的更正启用*活动*。
+. 在*激活自动修复*对话框中，选择*激活自动修复*。
 
 
 

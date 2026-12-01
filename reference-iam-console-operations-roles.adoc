@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-console-operations-roles.html 
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles 
+summary: 控制台操作角色将配置与对 NetApp Console 本地部署中的电子邮件、代理、通知和迁移设置的只读访问分开。 
+---
+= NetApp Console 本地部署的控制台操作角色
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+控制台操作角色控制谁可以配置，谁只能查看 NetApp Console 本地部署中的电子邮件、代理、通知传递和迁移设置。
+
+第一个登录到控制台本地部署的用户将自动获得组织管理员和控制台操作管理员角色，以便该用户可以在“控制台” > “系统配置”页面上配置所有内容，包括从 Active IQ Unified Manager 进行的迁移。要向其他用户授予这些权限，请为该用户添加控制台操作管理员角色。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["了解如何将访问角色添加到现有成员"]。
+
+link:concept-iam-choose-roles.html#platform-role-examples["了解如何选择用于管理 Console 本地部署的角色"]。
+
+
+
+[[console-operations-role-permissions]]
+== 控制台操作角色权限
+
+比较控制台操作管理员和控制台操作查看者权限，以确定由谁配置控制台 > 系统配置页面，以及谁只能查看该页面。
+
+[cols="2,1,1"]
+|===
+| 权限 | [[console-operations-admin]]控制台操作管理员 | [[console-operations-viewer]]控制台操作查看器 
+
+
+| 查看电子邮件和代理配置 | 是 | 是 
+
+
+| 配置通知传递和代理设置 | 是 | 否 
+
+
+| 查看 Console 配置警报 | 是 | 否 
+
+
+| 查看 Console 迁移警报 | 是 | 是 
+
+
+| 查看迁移配置 | 是 | 是 
+
+
+| 配置迁移设置 | 是 | 否 
+|===

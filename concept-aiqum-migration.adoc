@@ -1,0 +1,173 @@
+---
+sidebar: sidebar 
+permalink: concept-aiqum-migration.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data 
+summary: 请决定将哪些 Active IQ Unified Manager 资源带入 NetApp Console 本地部署，并为迁移不导入的内容做好计划。 
+---
+= 规划从 Active IQ Unified Manager 到 NetApp Console 本地部署的迁移
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+请决定将哪些资源从 Active IQ Unified Manager（Unified Manager）转移到 NetApp Console 本地部署中，并为迁移未导入的项目做好规划。
+
+
+
+[[requirements-and-limits-for-a-unified-manager-migration]]
+== Unified Manager 迁移的要求和限制
+
+* 拥有超级管理员或控制台操作管理员角色的用户可以运行迁移link:task-aiqum-migrate-console.html#before-you-begin["了解如何获取所需的角色"]。
+* 控制台本地部署支持从 Unified Manager 9.13 或更高版本迁移，以及迁移运行 ONTAP 9.12 或更高版本的集群。
+
+
+
+
+[[resources-you-can-migrate-from-active-iq-unified-manager]]
+== 您可以从 Active IQ Unified Manager 迁移的资源
+
+迁移向导将发现以下 Unified Manager 资源，并允许您选择要导入的资源：
+
+[cols="1,3"]
+|===
+| 资源 | 控制台本地部署如何导入它 
+
+
+| 集群 | 控制台本地部署会将您选择的集群添加到名为 *Unified Manager Fleet* 的机群中。您需要为每个集群提供 ONTAP 管理员凭据。 
+
+
+| 本地用户 | 控制台本地部署导入您选择的用户并为每个用户分配角色。 
+
+
+| 远程用户 | 控制台本地部署导入您选择的用户并为每个用户分配角色。远程用户使用目录服务器登录。 
+
+
+| 目录服务器 | 您可以选择迁移或不迁移 Unified Manager 目录服务器。控制台本地部署使用目录服务器进行远程用户登录。控制台本地部署仅迁移已启用的 Active Directory 服务器。 
+
+
+| 电子邮件服务器 | 您可以选择使用已在 Console 本地部署中配置的电子邮件服务器，或者迁移 Unified Manager 电子邮件服务器。Console 本地部署使用电子邮件服务器邀请本地用户并发送通知。 
+
+
+| 性能服务级别 | 控制台本地部署会将您选择的每个自定义性能服务级别作为性能策略导入，并为每个导入的策略创建存储类。 
+|===
+迁移成功后，您还可以导入 90 天的历史数据。
+
+
+
+[[resource-dependencies-in-a-unified-manager-migration]]
+[[resource-dependencies]]
+== Unified Manager 迁移中的资源依赖关系
+
+一些资源依赖于其他资源：
+
+* *本地用户*：仅当 Unified Manager 或 Console 本地部署具有电子邮件服务器时，Console 本地部署才会导入它们。
+* *远程用户*：控制台本地部署仅在以下情况下导入它们：
++
+** 控制台本地部署没有目录服务器，您需要迁移 Unified Manager 目录服务器。
+** 控制台本地部署已具有与 Unified Manager 目录服务器设置相同的 Active Directory 服务器。控制台本地部署比较基本 DN 和 IP 地址以确认匹配。
+
+
+* *目录服务器*：如果 Console 本地部署已具有目录服务器，则向导将禁用迁移 Unified Manager 目录服务器的选项。
+
+
+
+
+[[resources-that-console-local-deployment-does-not-import-from-unified-manager]]
+[[resources-not-imported]]
+== Console 本地部署未从 Unified Manager 导入的资源
+
+控制台本地部署不会导入每个发现的资源。向导会显示每个资源是否已准备好导入，并解释未准备好的原因。
+
+* *系统定义的性能服务级别*：控制台本地部署已包含系统定义的性能策略。对于每个级别，如果不存在存储类，它会创建一个存储类，并将您的工作负载与其关联。
+* *与现有 Console 本地部署性能策略匹配的自定义性能服务级别*：Console 本地部署不会导入重复项。
+* *通过分配空间设置峰值 IOPS 的性能服务级别*：控制台本地部署不会导入这些级别。
+* *Console 本地部署无法导入的用户*：
++
+** 数据库用户、锁定用户、维护用户和远程组。
+** 在 Console 本地部署中已存在且具有相同电子邮件地址的用户。
+** 当 Unified Manager 中没有可用目录服务器时或迁移后的远程用户。
+** 迁移后没有可用的电子邮件服务器时的本地用户。
+
+
+* *OpenLDAP 目录服务器*：控制台本地部署仅迁移 Active Directory。
+* *其他 Unified Manager 设置*：控制台本地部署仅迁移集群、用户、目录服务器、电子邮件服务器和性能服务级别。它不会迁移其他设置，例如警报设置、阈值和标签。
+
+
+
+
+[[console-local-deployment-roles-for-imported-unified-manager-users]]
+[[user-roles-in-console]]
+== 已导入的 Unified Manager 用户的控制台本地部署角色
+
+控制台本地部署将根据用户在 Unified Manager 中的角色为每个导入的用户分配角色：
+
+[cols="1,1,1"]
+|===
+| Unified Manager 中的角色 | Console 本地部署中的角色 | 范围 
+
+
+| 应用程序管理员 | 超级管理员 | 组织 
+
+
+| 存储管理员 | 存储管理员 | 车队 
+
+
+| 运算符 | 存储查看器 | 车队 
+|===
+对于具有机群范围的角色，Console 本地部署会为 *Unified Manager Fleet* 分配该角色。Console 本地部署不会迁移用户组。
+
+控制台本地部署将超级管理员角色分配给每个应用程序管理员。如果您的组织遵循最低权限原则，请查看导入的分配，并在用户不需要完全管理访问权限时为每个用户分配更具体的角色。link:reference-iam-platform-roles.html#super-admin-roles["了解超级管理员权限"]。
+
+
+
+[[migration-statuses-and-next-actions-in-a-unified-manager-migration]]
+== Unified Manager 迁移中的迁移状态和后续操作
+
+迁移向导有三个步骤：*发现*、*查看和验证资源*以及*迁移*。验证和迁移会在后台运行，可能需要几分钟的时间。您可以退出向导并在 *Migrate Active IQ Unified Manager* 页面上跟踪进度。
+
+*迁移*表显示每次运行的状态以及您可以采取的下一个操作：
+
+[cols="1,3"]
+|===
+| 状态 | 下一步操作 
+
+
+| *验证失败* | 选择*修复错误*，更正错误，然后再次验证。 
+
+
+| *正在迁移* | 等待迁移完成。您无需采取任何行动。 
+
+
+| *已迁移* | （可选）选择*导入历史记录*以导入 90 天的历史数据。 
+
+
+| *已部分迁移*，历史记录状态为*已失败* | 选择*导入历史记录*以重试导入。 
+
+
+| *失败* | 选择挂起操作 *Migrate*，仅重试失败的资源。 
+|===
+如果发现失败且您退出了向导，请为该运行选择*重新发现*。
+
+
+
+[[historical-data-you-can-import-from-unified-manager]]
+[[historical-data-you-can-import]]
+== 您可以从 Unified Manager 导入的历史数据
+
+迁移成功后，您可以为迁移的集群导入 90 天的容量和性能历史记录，以便 Console 本地部署中的图表显示迁移之前的趋势。
+
+您不直接从向导导入此数据。您可以从控制台本地部署下载导出工具，在 Unified Manager 主机上运行，然后上传其创建的文件。
+
+导入历史数据之前，请考虑以下事项：
+
+* Console 本地部署仅导入前 90 天的数据。对于容量历史记录，它在最近 30 天内每天导入一个数据点，在剩余的 60 天内每周导入一个数据点。对于性能历史记录，它导入最近 30 天的 5 分钟样本和其余 60 天的每小时汇总。
+* 如果 Unified Manager 在一段时间内没有记录，则 Console 本地部署中的图表会显示缺口。Console 本地部署不会使用零值来填补缺口。
+
+
+link:reference-aiqum-metrics-mapping.html["了解哪些图表显示导入的历史记录，以及哪些内容未结转"]。
+
+link:task-aiqum-migrate-console.html["了解如何从 Unified Manager 迁移到 Console 本地部署"]。

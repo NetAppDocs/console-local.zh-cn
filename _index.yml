@@ -7,55 +7,75 @@ indexpage:
     role-based access control, storage provisioning
   lead: 使用 NetApp Console 本地部署来管理、监控和保护您的存储基础架构。
   tiles:
-  - title: 了解 NetApp Console 本地部署
+  - title: 设置 NetApp Console 本地部署
     links:
+    - title: NetApp Console 本地部署设置快速入门
+      url: "/task-quick-start-console-setup.html"
+    - title: 在您的 vCenter 环境中安装 Console 本地部署
+      url: "/task-install-console-local-ova.html"
+    - title: 首次登录
+      url: "/task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time"
     - title: 了解 NetApp Console 本地部署
       url: "/concept-netapp-console-local.html"
-    - title: 了解身份和访问管理
-      url: "/concept-identity-and-access-management.html"
-    - title: 了解如何使用 NetApp Console 本地部署管理存储
-      url: "/concept-manage-storage.html"
-    - title: 了解 LLM 集成（AI 辅助管理）
-      url: "/concept-llm-integration.html"
-    - title: 了解 NetApp Backup and Recovery
-      url: "/concept-data-services.html"
     - title: 比较 NetApp Console 本地部署和 NetApp Console
       url: "/console-differences.html"
-  - title: 部署 Console 本地部署并添加存储系统
-    links:
-    - title: 了解如何部署 Console 本地部署
-      url: "/concept-deploy-netapp-console-local.html"
-    - title: 在您的 vCenter 环境中安装 Console 本地部署
-      url: "/task-install-agent-on-prem-ova.html"
-    - title: 将存储系统添加到 NetApp Console 本地部署
-      url: "/task-add-systems.html"
-    - title: 设置 NetApp Console 的快速入门
-      url: "/task-quick-start-console-setup.html"
-    - title: 连接您的 LLM 并启用 Console 助理
-      url: "/task-llm-connect.html"
-    - title: 连接电子邮件服务器以接收通知
-      url: "/task-console-configure-notifications-delivery.html"
-  - title: 设置访问权限和组织
+    - title: NetApp Console 本地部署的网络要求
+      url: "/reference-ports-on-prem.html"
+  - title: 管理贵组织的访问权限
     links:
     - title: 开始使用身份和访问权限
       url: "/task-iam-fleet-mgmt-get-started.html"
+    - title: 选择访问角色
+      url: "/concept-iam-choose-roles.html"
     - title: 创建文件夹和队列
       url: "/task-iam-manage-folders-fleets.html"
-    - title: 添加成员并分配角色
-      url: "/task-iam-manage-members-permissions.html"
     - title: 与 Active Directory 集成
       url: "/task-iam-active-directory-integrate.html"
-  - title: 配置并标准化存储
+    - title: 添加成员并分配角色
+      url: "/task-iam-manage-members-permissions.html"
+    - title: 了解身份和访问管理
+      url: "/concept-identity-and-access-management.html"
+  - title: 配置和维护 NetApp Console 本地部署
+    links:
+    - title: 连接电子邮件服务器以接收通知
+      url: "/task-console-configure-notifications-delivery.html"
+    - title: 连接您的 LLM 并启用 Console 助理
+      url: "/task-llm-connect.html"
+    - title: 配置代理服务器
+      url: "/task-proxy-configure.html"
+    - title: 安装 CA 签名的 HTTPS 证书
+      url: "/task-install-ca-cert.html"
+    - title: 升级 NetApp Console 本地部署
+      url: "/task-upgrade-console-local.html"
+    - title: 在 NetApp Console 本地部署中搜索、跟踪和导出审核日志
+      url: "/task-audit-console-activity.html"
+  - title: 接入、组织和升级存储系统
+    links:
+    - title: 将存储系统添加到 NetApp Console 本地部署
+      url: "/task-add-systems.html"
+    - title: 从 Active IQ Unified Manager 迁移
+      url: "/task-aiqum-migrate-console.html"
+    - title: 了解如何使用 NetApp Console 本地部署管理存储
+      url: "/concept-manage-storage.html"
+    - title: 了解标签
+      url: "/concept-labels.html"
+    - title: 了解 ONTAP 升级
+      url: "/concept-ontap-upgrades.html"
+    - title: 监控 ONTAP 升级准备情况和状态
+      url: "/task-ontap-upgrades-monitor.html"
+  - title: 标准化并配置存储
     links:
     - title: 了解存储类和策略
       url: "/concept-storage-classes.html"
     - title: 创建存储类
       url: "/task-storage-class-manage.html"
+    - title: 关联存储类
+      url: "/task-storage-class-volume-associate.html"
     - title: 手动预配存储
       url: "/task-provisioning-manual.html"
-    - title: 自动配置存储
-      url: "/task-provisioning-automated.html"
-  - title: 监控、调查和修复存储
+    - title: 在 AI 辅助下配置存储
+      url: "/task-provisioning-agentic.html"
+  - title: 监控存储运行状况
     links:
     - title: 了解如何在 NetApp Console 中监控存储运行状况
       url: "/concept-monitor-storage.html"
@@ -63,34 +83,44 @@ indexpage:
       url: "/task-storage-dashboard.html"
     - title: 开始在 NetApp Console 本地部署中使用仪表板
       url: "/task-dashboard-get-started.html"
-    - title: 使用 Workload Analyzer 调查卷
-      url: "/concept-workload-analyzer.html"
-    - title: 查看和管理警报
-      url: "/task-alerts-monitor.html"
-  - title: 使用 AI 辅助管理
-    links:
+    - title: 使用清单监控机群
+      url: "/concept-monitor-fleets-inventory.html"
     - title: 使用 NetApp Console 助手
       url: "/task-console-asst-use.html"
-    - title: 支持的 LLM 提供商和模型
-      url: "/reference-llm-supported-models.html"
-  - title: 维护 Console 本地部署
+    - title: 了解 LLM 集成（AI 辅助管理）
+      url: "/concept-llm-integration.html"
+  - title: 调查并解决问题
     links:
-    - title: 维护已安装 vCenter 的控制台本地部署
-      url: "/task-console-local-vm-config.html"
-    - title: 审核 NetApp Console 本地部署操作
-      url: "/task-audit-console-activity.html"
-  - title: API 文档
+    - title: 了解警报
+      url: "/concept-console-alerts.html"
+    - title: 查看和管理警报
+      url: "/task-alerts-monitor.html"
+    - title: 补救存储类漂移
+      url: "/task-storage-class-drift-remediate.html"
+    - title: 警报修复操作
+      url: "/reference-alert-remediation.html"
+    - title: 使用 Workload Analyzer 调查卷
+      url: "/concept-workload-analyzer.html"
+  - title: 使用 API 实现自动化
     links:
-    - title: 智能体平台
+    - title: NetApp Console 本地部署 API 参考
+      url: https://docs.netapp.com/us-en/console-local-automation/index.html
+    - title: Agentic 平台 API
       url: https://docs.netapp.com/us-en/console-local-automation/agentic/get-configs.html
-    - title: 资产
+    - title: 资产 API
       url: https://docs.netapp.com/us-en/console-local-automation/asset/get-organizations-aggregates.html
-    - title: 身份和访问管理
+    - title: 身份和访问管理 API
       url: https://docs.netapp.com/us-en/console-local-automation/tenancyv4/get-fleets.html
-    - title: 存储管理
+    - title: 存储管理 API
       url: https://docs.netapp.com/us-en/console-local-automation/storage-management/get-v1-organizations-capacitypolicies.html
-  - title: 博客和社区
+    - title: 组织和机群 ID
+      url: "/task-iam-rename-organization.html"
+  - title: 获取帮助和资源
     links:
+    - title: 获取帮助
+      url: "/task-get-help.html"
+    - title: 新增功能
+      url: "/whats-new.html"
     - title: NetApp Console 本地部署
       url: https://www.netapp.com/console
     - title: NetApp 社区

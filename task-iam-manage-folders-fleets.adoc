@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-folders-fleets.html 
 keywords: folders, fleets, resource hierarchy, create folders, create fleets, iam, identity and access management, fleet id, initial iam setup, fleet hierarchy design, folder hierarchy configuration, rbac setup, tenancy setup, organizational onboarding, team structure alignment, delegated administration model, access governance planning, operational readiness 
-summary: 添加文件夹和工作队以匹配您的业务结构。创建文件夹和工作队后，您可以将资源与它们关联，并管理成员对这些工作队的访问权限。 
+summary: 添加文件夹和机群以匹配您的业务结构，然后将资源与之关联，并管理成员对这些机群的访问权限。 
 ---
 = 将文件夹和机群添加到 NetApp Console 本地部署组织
 :hardbreaks:
@@ -78,10 +78,7 @@ NOTE: 成员在队列中工作，而不是在文件夹中工作。仅与文件�
 . 在 *Organization* 页面中，选择 *Add folder or fleet*。
 . 选择 *Folder* 或 *Fleet*。
 . 在*名称和位置*中：输入名称并选择文件夹或队列的位置。
-
-
-[[associate-resource-folder]]
-. 可选：展开 *Resources* 部分，将资源与队列或文件夹关联。
+. [[associate-resource-folder]]（可选）展开 *资源* 部分以将资源与机群或文件夹关联。
 +
 .. 选中要关联的资源旁边的复选框，然后选择 *Associate with the fleet*。如果您尚未将系统添加到 Console 本地部署，可以稍后执行此步骤。
 +
@@ -90,7 +87,7 @@ NOTE: 在将资源分配给队列之前，成员无法访问文件夹中的资�
 
 
 
-. 可选：展开 *Access* 部分，将访问权限分配给成员。选择 *Add a member* 以分配访问权限和角色。默认情况下，创建队列的用户有权访问该队列。
+. （可选）展开*访问权限*部分，将访问权限分配给成员。选择*添加成员*以分配访问权限和角色。默认情况下，创建机群的用户有权访问该机群。
 +
 link:reference-iam-predefined-roles.html["了解访问角色"]。
 

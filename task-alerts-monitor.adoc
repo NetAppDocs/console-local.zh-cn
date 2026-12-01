@@ -16,7 +16,7 @@ summary: 从 NetApp Console 本地部署中的警报概述页面查看整个组�
 [role="lead"]
 监控和调查 NetApp Console 本地部署中的警报，以保持存储正常运行并最大限度地减少中断。
 
-查看整个组织或特定机群的活动警报，按严重程度和影响区域排定优先级，并调查根本原因，以便在问题升级前解决问题。当警报包含建议的操作或 Fix It 选项时，您可以直接从调查转入补救。
+查看整个组织或特定机群的活动警报，按严重程度和影响区域排定优先级，并调查根本原因，以便在问题升级之前解决问题。当警报包含*审核和修复*时，您可以直接从调查转入修复。
 
 .必需的访问角色
 所有角色。警报仅针对您有权查看的资源显示。如果在可用资源列表中未看到资源，则表示您没有查看其警报的权限。link:reference-iam-predefined-roles.html["了解访问角色"]。
@@ -36,9 +36,12 @@ NOTE: 您还可以设置通知规则，以通过电子邮件或 Webhook 接收�
 [[available-alerts]]
 == 可用警报
 
-NetApp Console 本地部署支持 ONTAP 和 NetApp Backup and Recovery 的警报。
+NetApp Console 本地部署支持 ONTAP、E-Series、StorageGRID 以及 NetApp Backup and Recovery 的警报。
 
 * link:reference-ontap-alerts.html["了解 NetApp Console 本地部署中的 ONTAP 警报"]
+* link:reference-e-series-alerts.html["了解 NetApp Console 本地部署中的 E-Series 警报"]
+* link:reference-storagegrid-alerts.html["了解 NetApp Console 本地部署中的 StorageGRID 警报"]
+* link:reference-vm-alerts.html["了解控制台本地部署虚拟机警报"]
 * link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["详细了解 NetApp Backup and Recovery 警报。"^]
 
 
@@ -47,7 +50,7 @@ NetApp Console 本地部署支持 ONTAP 和 NetApp Backup and Recovery 的警报
 [[view-the-alerts-dashboard]]
 == 查看警报控制面板
 
-使用警报仪表板可快速查看所选范围的当前警报活动。控制面板按严重程度和影响区域汇总活动警报，并包含一个图表，显示过去 24 小时内的警报分布情况，以便您快速发现趋势。
+使用警报仪表板可快速查看所选范围的当前警报活动。仪表板按严重程度和影响区域汇总了活动警报，并且 *过去 24 小时内的重大警报趋势* 图表显示了重大警报的变化情况，以便您快速发现趋势。
 
 您可以筛选控制面板，以专注于关键警报或特定影响区域的警报。
 
@@ -127,7 +130,7 @@ image:screenshot-alerts-search.png["按名称或描述搜索提醒"]
 ** 仅可查看该队列警报的特定队列
 
 
-. 在任一选项卡中，选择要调查的警报的名称以查看其详细信息。
+. 在*警报*选项卡上，选择警报的名称。在*系统健康*选项卡上，为系统选择*查看警报*，然后选择警报名称。
 +
 image:screenshot-alerts-investigate.png["查看警报详细信息"]
 
@@ -142,7 +145,7 @@ image:screenshot-alerts-details.png["查看警报详细信息并导航到System 
 [[remediate-an-alert]]
 == 修正警报
 
-当警报包含建议的操作或"修复"选项时，可使用它从调查转入补救，而无需离开警报详细信息。
+当警报包含 *查看并修复* 时，使用它可以从调查转入修复，而无需离开警报详细信息。
 
 .步骤
 . 选择 *Health > Alerts > Overview*。
@@ -153,11 +156,26 @@ image:screenshot-alerts-details.png["查看警报详细信息并导航到System 
 
 
 . 选择要修正的警报。
-. 查看警报详细信息，然后选择建议的操作或 *Fix It* 选项（如果可用）。
-. 按照指导步骤应用补救措施，然后返回警报详细信息以确认警报状态。
+. 查看警报详细信息，然后选择 *查看并修复*（如果可用）。
+. 查看建议的操作，然后选择*补救*。返回警报详细信息以确认警报状态。
 
 
 如果该操作解决了问题，警报将不再显示为该范围的活动警报。如果警报仍处于活动状态，请再次查看警报详细信息并继续调查。
+
+
+
+[[apply-bulk-remediation-to-grouped-alerts]]
+== 对分组警报应用批量修正
+
+对多个对象一起修复相同的警报，以便一次性应用操作。
+
+.步骤
+. 选择*运行状况 > 警报 > 可修复的警报*。
+. 展开警报组，然后选择*查看并修复*。
+. 选择要包含的对象，然后选择*继续*。
+. 填写建议操作显示的任何字段。例如，对于*调整卷大小*，输入大于当前大小的*新大小*，该大小将应用于每个选定对象。
+. 选择*修复*。
+
 
 
 
@@ -178,8 +196,8 @@ image:screenshot-alerts-details.png["查看警报详细信息并导航到System 
 ** 仅可查看该队列警报的特定队列
 
 
-. 选择 *Systems health* 选项卡以查看选定范围的活动警报的完整列表。
-. 在任一选项卡中，选择要调查的警报的名称以查看其详细信息。
+. 选择*警报*选项卡。
+. 选择要调查的警报的名称。
 +
 image:screenshot-alerts-investigate.png["查看警报详细信息"]
 

@@ -1,0 +1,73 @@
+---
+sidebar: sidebar 
+permalink: task-iam-activate-local-admin-account.html 
+keywords: break-glass account, break glass, emergency access, directory outage, organization continuity, local admin user, local admin account, localadmin, enable local admin, activate local admin, change local admin password, NetApp Console local deployment 
+summary: 启用本地管理员用户，以便在 Active Directory 不可用或没有组织管理员可用时紧急访问 NetApp Console 本地部署。 
+---
+= 启用 NetApp Console 本地部署的本地管理员用户
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+使本地管理员用户能够在 Active Directory 不可用或没有组织管理员时保留对 NetApp Console 本地部署的紧急访问权限。
+
+本地管理员用户是默认情况下关闭的内置帐户。任何拥有其密码的人都可以在 Active Directory 不可用时管理您的组织，因此请安全地存储密码并使用目录帐户进行例行访问。
+
+
+NOTE: 您不能对本地管理员用户使用多因素身份验证或为其授予其他角色。
+
+
+
+[[permissions-of-the-local-admin-user]]
+== 本地管理员用户的权限
+
+本地管理员用户具有有限权限。它可以添加和管理用户，包括为用户添加或删除角色。
+
+
+
+[[enable-the-local-admin-user]]
+== 启用本地管理员用户
+
+为本地管理员用户设置密码，以使内置帐户可用于紧急访问。
+
+.必需的访问角色
+超级管理员或组织管理员。
+
+.步骤
+. 选择 *Administration > Identity and access*。
+. 选择 *Members*。
+. 在*未启用本地管理员用户*的横幅中，选择*启用*。
+. 在*启用本地管理员用户*对话框中，为用户输入密码 `localadmin`并确认。
+. 选择 *启用*。
++
+本地管理员用户显示在用户类型为 *本地* 的用户列表中。
+
+
+
+.完成后
+* link:task-iam-manage-members-permissions.html["了解如何添加成员和分配角色"]。
+* link:task-iam-active-directory-integrate.html["了解如何与 Active Directory 集成"]。
+
+
+
+
+[[update-the-local-admin-user-password]]
+== 更新本地管理员用户密码
+
+更改本地管理员用户密码，以便只有当前需要紧急访问的用户才能使用该帐户。
+
+.必需的访问角色
+超级管理员或组织管理员。此外，如果您使用帐户本身登录，则可以更新本地管理员用户密码。
+
+.步骤
+. 选择 *Administration > Identity and access*。
+. 选择 *Members*。
+. 在用户列表中，找到本地管理员用户，选择“操作”菜单 image:icon-action.png["由三个并排的点组成的图标"]，然后选择 *更改密码*。
+. 输入本地管理员用户的新密码并确认。
+. 选择 * 保存 *。
+

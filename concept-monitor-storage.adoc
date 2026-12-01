@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-monitor-storage.html 
 keywords: monitor, health, performance, alerts, workload analyzer, remediation, netapp console local, console local 
-summary: NetApp Console 本地部署提供全队列运行状况仪表板、深度卷分析、可配置警报以及引导式或自动修复，让您能够在存储问题影响工作负载之前识别并解决这些问题。 
+summary: 通过全局运行状况仪表板、卷分析、可配置警报以及引导式或自动修复，监控 NetApp Console 本地部署中的存储。 
 ---
 = NetApp Console 本地部署中的存储监控
 :hardbreaks:

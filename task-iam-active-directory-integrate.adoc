@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-active-directory-integrate.html 
-keywords: AD, Active Directory, LDAP, directory services, directory users, authentication, user management, netapp console 
-summary: 将 NetApp Console 本地部署与 Active Directory 集成，以实现目录支持的登录和用户查找。 
+keywords: AD, Active Directory, LDAP, LDAPS, directory services, directory users, federated groups, domain controller, high availability, search base, UPN, bind DN, authentication, user management, netapp console 
+summary: 连接 Active Directory，以便目录用户登录到 NetApp Console 本地部署，并将备份域控制器和搜索基准的范围限定为您的 OU。 
 ---
 = 将 NetApp Console 本地部署与 Active Directory 集成
 :hardbreaks:
@@ -14,19 +14,14 @@ summary: 将 NetApp Console 本地部署与 Active Directory 集成，以实现�
 
 
 [role="lead"]
-将 NetApp Console 本地部署与 Active Directory 集成，以进行目录支持的登录和用户查找。使用目录服务对用户进行身份验证，然后在 NetApp Console 本地部署中将访问权限分配给这些用户。
+连接 Active Directory，以便目录用户使用其现有凭据登录到 NetApp Console 本地部署。
 
 .必需的访问角色
-超级管理员或组织管理员。link:reference-iam-predefined-roles.html["了解访问角色"]。
-
-与 Active Directory 集成时，Console 本地部署将通过现有目录对用户进行身份验证。添加目录用户后，分配 Console 访问角色以控制该用户可以访问的内容。
-
-Active Directory 集成还可以通过将现有控件、审计跟踪和策略应用于 Console 本地部署访问，帮助您满足合规性要求。
+超级管理员、组织管理员或联合管理员。link:reference-iam-predefined-roles.html["了解访问角色"]。
 
 [NOTE]
 ====
-* Active Directory 集成不会创建联合组，不会同步目录组分配，也不会自动授予访问权限。管理员仍会将目录用户添加到组织并在 Console 本地部署中分配角色。
-* 一次仅支持一个 Active Directory 集成。配置集成后，*添加集成* 按钮将被禁用。要切换到其他目录，请先禁用或删除现有集成。
+* Console 本地部署一次仅支持一个 Active Directory 集成。设置集成后，Console 本地部署将禁用 *Connect Active Directory* 按钮。
 * 目录用户不配置或使用多重身份验证 (MFA)。Console 本地部署仅为本地用户支持 MFA。link:task-manage-member-security.html["了解如何管理成员安全设置"]。
 
 
@@ -36,51 +31,84 @@ Active Directory 集成还可以通过将现有控件、审计跟踪和策略应
 [[before-you-begin]]
 == 开始之前
 
-在与 Active Directory 集成之前，请确认您已：
+收集您的目录详细信息并确认网络访问权限，以便连接测试可以到达您的域控制器。
 
-* 可以查询目录的Active Directory域和凭据
-* LDAP 服务器地址和目录树的基本可分辨名称 (DN)
-* 从 Console 本地部署到 LDAP 服务器的端口 389（LDAP）或 636（LDAPS）的网络访问
-* SSL/TLS 证书（如果您计划使用 LDAPS）
+* 主域控制器和任何备份域控制器的主机名、完全限定域名（FQDN）或 IP 地址
+* 可以查询目录的帐户的用户主体名称（UPN）或绑定 DN 以及密码
+* 如果要将搜索限制为特定的组织单位（OU），则包含您的用户和组的组织单位（OU）的可分辨名称（DN）
+* 从控制台本地部署到端口 636（LDAPS）或 389（LDAP）上的域控制器的网络访问
+* 您的 LDAP 服务器使用的 SSL/TLS 证书，因为默认情况下选择了 *使用 SSL/TLS*
 
+
+
+
+[[connect-active-directory]]
+== 连接 Active Directory
+
+将 Console 本地部署连接到域控制器和搜索基准，以便找到计划添加的用户和组。
 
 .步骤
 . 选择 *Administration > Identity and access*。
-. 选择*目录服务*以打开联盟页面。
-. 选择*添加集成*。
-. 输入 Active Directory 服务器的连接详细信息：
+. 选择*目录服务*。
+. 选择*连接 Active Directory*。
+. 在*域控制器*部分中，输入连接详细信息：
 +
-** 集成的描述性名称。
-** *LDAP 主机*：您的 LDAP 服务器的主机名或 IP 地址。对于多台服务器，请输入主服务器。
-** 端口：LDAP 为 389，LDAPS 为 636。
+** 此连接的名称。
+** 主域控制器：主域控制器的主机名、FQDN 或 IP 地址。
+** 可选：备份域控制器。选择*添加域控制器*并输入其主机名、FQDN 或 IP 地址。当主域控制器没有响应时，控制台本地部署会尝试下一个域控制器。
+** *使用 SSL/TLS*：默认情况下选中，在端口 636 上使用 LDAPS。确认您的 LDAP 服务器支持 LDAPS，并且控制台本地部署可以访问所需的证书。要改为在端口 389 上使用 LDAP，请清除复选框。
 ** *连接超时*以毫秒为单位。默认值为 1000 毫秒。
 
 
-. 选择 *Use SSL/TLS* 以使用 LDAPS。确认您的 LDAP 服务器支持 LDAPS，并且控制台可以访问所需的证书。
-. 测试连接。如果失败，请检查 LDAP 主机、端口、网络连接和 SSL/TLS 证书。
-. 测试成功后，输入目录和用户详细信息：
+. 选择*测试连接*。如果测试失败，请检查 LDAP 主机、端口、网络连接和 SSL/TLS 证书。
+. 在*目录身份验证*部分，输入可以查询您的目录的帐户的用户主体名称（UPN）或绑定 DN，以及该帐户的密码。
+. 选择 *Authenticate*。
+. 在*搜索基准*部分中，指定 Console 本地部署在 Active Directory 中查找用户和组的位置：
 +
-** *Base DN binding*：输入此应用程序将用于连接到目录的 LDAP/AD 帐户的绑定 DN，并输入该帐户的绑定凭据（密码）。Console 使用这些详细信息绑定到 LDAP 并验证连接。
-** *用户 DN*：有权查询目录的用户帐户。例如， `CN=ldap-reader,OU=Service Accounts,DC=example,DC=com`。
+** *用户搜索基准*：Console 本地部署填写您的域的根目录。要将搜索限制为特定 OU，请将其替换为用户帐户所在的 OU 或容器的 DN。例如， `OU=Users,DC=example,DC=com`。要添加其他 OU，请选择*添加用户搜索基准*。
+** *群组搜索库*：可选。输入您的组所在的组织单位或容器的 DN。要添加其他组织单位，请选择*添加群组搜索库*。
 
 
-. 选择*添加*以保存此集成。
+. 选择*查找*以确认搜索基准找到您期望的用户或组。
+. 选择 *Connect* 以保存集成。
 
 
 .完成后
-保存集成后，向组织添加目录用户并分配角色。添加目录用户之前，必须配置并启用至少一个 Active Directory 集成。link:task-iam-manage-members-permissions.html["了解如何添加目录用户并分配角色"]。
+* 将目录用户和联合组添加到您的组织并分配角色。当组位于您配置的搜索库中时，您可以将角色分配给联合组。目录用户显示在*成员*页面上，用户类型为*远程*。link:task-iam-manage-members-permissions.html["了解如何添加目录用户和联合组并分配角色"]。
+* 启用本地管理员用户，以便在 Active Directory 不可用时保留紧急访问权限。link:task-iam-activate-local-admin-account.html["了解如何启用本地管理员用户"]。
+
+
+
+
+[[update-an-active-directory-integration]]
+== 更新 Active Directory 集成
+
+在目录更改时更新 Active Directory 集成，以便目录用户可以继续登录。
+
+.步骤
+. 选择 *Administration > Identity and access*。
+. 选择*目录服务*。
+. 在集成列表中，找到该集成，然后选择该行的操作菜单 image:icon-action.png["由三个并排的点组成的图标"]。
+. 选择*编辑*。
+. 更改所需的设置，例如备份域控制器、凭据、SSL/TLS 设置、超时或搜索基准。您无法更改主域控制器。
+. 选择*测试连接*，然后选择*身份验证*。每次编辑后，您必须再次进行测试和身份验证。
+. 保存更改。
+
+
+
+NOTE: 要使用其他主域控制器，请删除集成，然后添加新集成。link:task-iam-active-directory-integrate.html#delete-an-active-directory-integration["了解如何删除 Active Directory 集成"]。
 
 
 
 [[disable-or-enable-an-active-directory-integration]]
 == 禁用或启用 Active Directory 集成
 
-禁用集成以暂时挂起目录支持的身份验证，而不删除配置。禁用目录服务时，目录用户无法通过目录登录。
+禁用集成以暂时暂停目录支持的登录，而不删除配置。
 
 .步骤
 . 选择 *Administration > Identity and access*。
-. 选择*目录服务*以打开联盟页面。
-. 在集成列表中，找到该集成，然后选择该行的操作菜单。
+. 选择*目录服务*。
+. 在集成列表中，找到该集成，然后选择该行的操作菜单 image:icon-action.png["由三个并排的点组成的图标"]。
 . 选择*禁用*以暂停集成，或选择*启用*以恢复集成。
 
 
@@ -89,11 +117,14 @@ Active Directory 集成还可以通过将现有控件、审计跟踪和策略应
 [[delete-an-active-directory-integration]]
 == 删除 Active Directory 集成
 
-删除集成以永久删除目录服务配置。在删除之前，请查看有关链接到集成的目录用户的任何警告，因为他们的访问权限将受到影响。
+删除集成以永久删除目录服务配置。
+
+
+NOTE: 请先从 Console 本地部署中删除目录用户，然后再删除集成。否则，这些用户将成为孤立用户，无法登录。link:task-iam-manage-roles.html#remove-a-member-from-your-organization["了解如何删除成员"]
 
 .步骤
 . 选择 *Administration > Identity and access*。
-. 选择*目录服务*以打开联盟页面。
-. 在集成列表中，找到该集成，然后选择该行的操作菜单。
+. 选择*目录服务*。
+. 在集成列表中，找到该集成，然后选择该行的操作菜单 image:icon-action.png["由三个并排的点组成的图标"]。
 . 选择 *Delete* 并确认删除。
 

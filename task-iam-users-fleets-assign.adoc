@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-users-fleets-assign.html 
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console 
-summary: 审核或更改 NetApp Console 本地部署中文件夹和存储设备的成员访问分配。 
+summary: 查看或更改哪些成员有权访问 NetApp Console 本地部署中的文件夹或群组。 
 ---
 = 查看或更改 NetApp Console 本地部署中的机群访问分配
 :hardbreaks:
@@ -14,7 +14,9 @@ summary: 审核或更改 NetApp Console 本地部署中文件夹和存储设备�
 
 
 [role="lead"]
-审核或更改 NetApp Console 本地部署中文件夹和存储设备的成员访问分配。文件夹和存储设备管理员通常从此视图工作，因为它仅显示他们管理的范围。
+查看或更改哪些成员有权访问 NetApp Console 本地部署中的文件夹或群组。
+
+文件夹和存储设备管理员通常从此视图工作，因为它仅显示他们管理的范围。
 
 .必需的访问角色
 超级管理员、组织管理员或文件夹或车队管理员。link:reference-iam-predefined-roles.html["了解访问角色"]。

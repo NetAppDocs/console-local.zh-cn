@@ -24,15 +24,15 @@ Console 代理需要此空间， `/var`因为 Docker 或 Podman 的架构设计�
 --
 
 
-* CPU：16 核或 16 个 vCPU（预留）
-* RAM: 64 GB（保留）
-* 磁盘空间：596 GB（建议使用厚资源调配）
+* CPU：适合您部署大小的 vCPU（保留）
+* RAM：部署大小的内存（保留）
+* 磁盘空间：900 GB（建议使用厚资源调配）
 * vSphere 7.0u3 或更高版本，使用虚拟硬件版本 19 或更高版本
 
 
 [NOTE]
 ====
-* 当虚拟机通电时，CPU 和内存在 ESXi 主机上保留，而不仅仅是分配。确保目标主机至少有 16 个 CPU 核心和 64 GB 可用作保留容量。主机上的现有虚拟机保留会降低可用容量。
+* 当虚拟机开机时，CPU 和内存在 ESXi 主机上是保留的，而不仅仅是分配的。确保目标主机至少具有适合您部署规模的 vCPU 和内存作为保留容量可用。主机上现有的虚拟机保留会减少可用容量。
 * 数据存储必须满足最低磁盘写入性能：fsync p99 写入延迟 ≤ 20 ms，4K 随机写入 IOPS ≥ 200。延迟超过 50 ms 或 IOPS 低于 30 会导致部署失败。
 * 不支持 IPv6。需要提供静态 IPv4 地址。
 * 在 vCenter 环境中安装 NetApp Console 本地部署，而不是直接在 ESXi 主机上。
@@ -42,9 +42,7 @@ Console 代理需要此空间， `/var`因为 Docker 或 Podman 的架构设计�
 
 NOTE: Console 代理保留 19000 至 19200 的 UID 和 GID 范围。此范围是固定的，无法修改。如果主机上的任何第三方软件正在使用此范围内的 UID 或 GID，则代理安装将失败。NetApp 建议使用没有第三方软件的主机以避免冲突。
 
-NetApp Console 本地部署使用固定地址空间进行服务间通信。IP 范围 10.42.0.0/16 和 10.43.0.0/16 用于内部网络。在部署 Console 本地部署之前，请确保这些 IP 范围未分配给 Console 本地部署可用的 VLAN 上的其他虚拟机、DHCP 范围、DNS 记录或负载均衡器 VIP 池。
-
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["了解如何更改虚拟机接口的 IP 地址。"^]
+默认情况下，NetApp Console 本地部署使用 10.42.0.0/16 和 10.43.0.0/16 范围作为其内部 pod 和服务网络。在部署之前，请确保这些范围未分配给 Console 本地部署使用的 VLAN 上的其他 VM、DHCP 作用域、DNS 记录或负载均衡器 VIP 池。如果是，请部署 Console 本地部署，然后更改 pod 和服务网络 CIDRlink:task-console-local-vm-config.html#change-pod-service-network-cidrs["了解如何更改 Pod 和服务网络 CIDR"]。
 
 虚拟机管理程序:: 需要具有运行受支持操作系统认证的裸机或托管虚拟机管理程序。
 

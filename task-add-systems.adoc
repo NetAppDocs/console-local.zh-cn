@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-add-systems.html 
-keywords: add storage systems, ONTAP, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local 
-summary: 将存储系统添加到 NetApp Console 本地部署。 
+keywords: add storage systems, ONTAP, StorageGRID, E-Series, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local 
+summary: 将 ONTAP、StorageGRID 和 E-Series 存储系统添加到 NetApp Console 本地部署中。 
 ---
 = 将存储系统添加到 NetApp Console 本地部署
 :hardbreaks:
@@ -14,15 +14,68 @@ summary: 将存储系统添加到 NetApp Console 本地部署。
 
 
 [role="lead"]
-将存储系统添加到 NetApp Console 本地部署，以实现对存储基础架构的监控、清单管理和管理。添加存储系统后，Console 本地部署将发现该系统并开始收集可用于监控和管理任务的信息。
+将存储系统添加到 NetApp Console 本地部署，以便您可以监控和管理存储基础架构。
 
-开始之前，请确保您具有添加存储系统所需的权限，并且可以从 Console 本地部署访问存储系统。
+如果要添加已在组织中注册的系统，则添加会失败。要改为将该系统添加到此机群，请在系统页面上选择*关联系统*。
+
+如果 Active IQ Unified Manager 管理您要添加的集群，则可以迁移它们以及用户和其他受支持的设置，而不必一次添加一个。link:concept-aiqum-migration.html["了解有关从 Active IQ Unified Manager 迁移的信息"] 和 link:task-aiqum-migrate-console.html["从 Active IQ Unified Manager 迁移"]。
+
+
+NOTE: 您也可以从*控制台助理*面板启动此任务。在控制面板上，选择*开始*，展开*推荐操作*下的*添加系统*，然后选择*添加*。由于此入口点尚未限定于某个机群，因此表单中还包含一个*机群*字段，您可以在其中选择目标机群。
+
+.开始之前
+在添加任何系统之前，请确认您有权将系统添加到机群，并且 Console 本地部署可以通过 HTTPS 访问该系统。link:reference-iam-predefined-roles.html["了解访问角色"]。
+
+
+
+[[add-an-on-premises-ontap-system]]
+== 添加本地 ONTAP 系统
+
+将本地 ONTAP 集群添加到群组中，以便 Console 本地部署可以发现它并开始监控它。
+
+.开始之前
+检查集群是否运行 ONTAP 9.12.1 或更高版本，因为 Console 本地部署会拒绝较早的版本。
 
 .步骤
-. 选择 *Storage > Management*。
-. 从 Scope 下拉列表中，选择要将存储系统添加到的群组。
-. 选择*添加系统*。
-. 请输入所需的存储系统详细信息，包括连接信息和凭据。
+. 选择 *存储 > 机群*，然后选择 *系统*。
+. 选择要将存储系统添加到的群组。
+. 选择 *Add system*，然后选择 *On-premises ONTAP*。
+. 请输入群集管理 FQDN 或 IP 地址、用户名和密码。
+. 使用*审批证书*对话框审批系统证书：
++
+** 如果证书无效或已过期，请选择*取消*，在 System Manager 中安装有效证书，然后重新添加系统。或者，如果您接受风险，请选择*在没有证书的情况下继续*。
+
+
+. （可选）将一个或多个标签应用于系统以记录业务上下文，例如站点或环境。标签留在系统上。仅当标签规则使用 *应用于子对象* 时，才会标记使用它发现的 SVM 、卷和 LUN 。仅当您具有标签用户或标签管理员角色时，才会显示 *标签* 部分。您只能分配已存在的标签。如果不存在，标签管理员必须先创建它们。有关详细信息，请参见 link:task-labels-manage.html["管理标签"] 和 link:reference-iam-labels-roles.html["了解标签角色"]。
+. 查看您输入的信息并选择*添加*。
++
+已将存储系统添加至所选群组。Console 本地部署开始发现和监控系统。根据环境和网络连接，系统可能需要几分钟才能显示为完全受管。
+
+
+
+如果在没有证书的情况下继续，右侧面板将显示警告。若要稍后添加有效证书，请将其安装在 System Manager 中。在右侧面板中，选择警告中的*更新证书*链接。然后选择*更新*。
+
+
+
+[[add-a-storagegrid-system]]
+== 添加 StorageGRID 系统
+
+将 StorageGRID 系统添加到机队。添加后，您可以跨容量、性能、安全性和运行状况监控网格、节点和租户信息。您还可以在 Console 本地部署中监控 StorageGRID 警报。
+
+.开始之前
+确认网格管理器用户具有 Root 访问权限或指标查询权限，并且支持 StorageGRID 版本。如果不支持该版本，则错误消息将显示支持的范围。
+
+.步骤
+. 选择 *存储 > 机群*，然后选择 *系统*。
+. 选择要将存储系统添加到的群组。
+. 选择 *Add system*，然后选择 *StorageGRID*。
+. 请输入管理节点 FQDN 或 IP 地址、用户名和密码。
+. 使用*审批证书*对话框审批系统证书：
++
+** 如果证书无效或已过期，则可以选择*取消*，在 Grid Manager 中安装有效证书，然后重新添加系统。有关说明，请参见 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["添加自定义管理接口证书"^]。或者，如果您接受此风险，请选择*在没有证书的情况下继续*。
+
+
+. （可选）将一个或多个标签应用到系统以记录业务上下文，例如站点或环境。标签留在系统上。仅当您具有标签用户或标签管理员角色时，才会显示*标签*部分。您只能分配已存在的标签。如果不存在，标签管理员必须先创建它们。有关详细信息，请参见link:task-labels-manage.html["管理标签"]和link:reference-iam-labels-roles.html["了解标签角色"]。
 . 查看您输入的信息并选择*添加*。
 +
 已将存储系统添加至所选群组。Console 本地部署开始发现和监控系统。根据环境和网络连接，系统可能需要几分钟才能显示为完全受管。
@@ -30,4 +83,91 @@ summary: 将存储系统添加到 NetApp Console 本地部署。
 
 
 
-NOTE: 您还可以通过选择 *Add system* 并提供所需的系统信息，从 *Administration > Identity and access* 页面添加存储系统。
+
+[[update-the-certificate-for-a-storagegrid-system]]
+=== 更新 StorageGRID 系统的证书
+
+在未添加证书的 StorageGRID 系统上安装有效证书，或在已有证书的系统上更新证书，以便确保控制台本地部署与 StorageGRID 之间的连接安全。
+
+如果在没有证书的情况下继续，右侧面板会显示警告。当系统处于待定状态时，不会显示*进入系统*按钮，当系统处于降级状态时，该按钮不可用。
+
+具有 Super admin、Organization admin 或 Storage admin 角色的用户可以从 Console 本地部署中打开 Grid Manager。.步骤 .在 *Systems* 页面上选择 StorageGRID 系统，然后在右侧面板中选择 *Enter system*。.在 Grid Manager 中安装有效证书。有关说明，请参见 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["添加自定义管理接口证书"^]。
+
++ 选择 *配置*，然后选择 *证书*。.选择 *返回* 以返回到 Console 本地部署。.在右侧面板中，选择警告中的 *更新证书* 链接，或打开菜单（⋮）并选择 *更新证书*。然后选择 *更新*。
+
+
+
+[[add-an-e-series-system]]
+== 添加 E 系列系统
+
+将 E-Series 系统添加到机群中，以便您可以与其他存储系统一起监控其容量和卷。
+
+.步骤
+. 选择 *存储 > 机群*，然后选择 *系统*。
+. 选择要将存储系统添加到的群组。
+. 选择 *Add system*，然后选择 *E-Series*。
+. 输入控制器管理 IP 地址、用户名和密码。
+. （可选）将一个或多个标签应用于系统以记录业务上下文，例如站点或环境。标签留在系统上。仅当标签规则使用 *应用于子对象* 时，才会标记使用它发现的 SVM 、卷和 LUN 。仅当您具有标签用户或标签管理员角色时，才会显示 *标签* 部分。您只能分配已存在的标签。如果不存在，标签管理员必须先创建它们。有关详细信息，请参见 link:task-labels-manage.html["管理标签"] 和 link:reference-iam-labels-roles.html["了解标签角色"]。
+. 查看您输入的信息并选择*添加*。
++
+已将存储系统添加至所选群组。Console 本地部署开始发现和监控系统。根据环境和网络连接，系统可能需要几分钟才能显示为完全受管。
+
+
+
+
+
+[[add-metrocluster-systems]]
+== 添加 MetroCluster 系统
+
+添加两个 MetroCluster 伙伴集群，以便查看它们之间的保护关系。
+
+.步骤
+. 选择 *存储 > 机群*，然后选择 *系统*。
+. 选择要添加第一个配对集群的机队。
+. 选择 *Add system*，然后选择 *On-premises ONTAP*。
+. 请输入该合作伙伴集群的集群管理 IP 地址、用户名和密码。
+. 使用*审批证书*对话框审批系统证书：
++
+** 如果证书无效或已过期，请选择*取消*，在 System Manager 中安装有效证书，然后重新添加系统。或者，如果您接受风险，请选择*在没有证书的情况下继续*。
+
+
+. （可选）将一个或多个标签应用于系统以记录业务上下文，例如站点或环境。标签留在系统上。仅当标签规则使用 *应用于子对象* 时，才会标记使用它发现的 SVM 、卷和 LUN 。仅当您具有标签用户或标签管理员角色时，才会显示 *标签* 部分。您只能分配已存在的标签。如果不存在，标签管理员必须先创建它们。有关详细信息，请参见 link:task-labels-manage.html["管理标签"] 和 link:reference-iam-labels-roles.html["了解标签角色"]。
+. 查看您输入的信息并选择*添加*。
++
+控制台本地部署添加系统并将其标识为 MetroCluster 系统。当尚未添加伙伴集群时，*连接* 部分说明：“您输入的 IP 地址属于某个 MetroCluster 系统。指定辅助系统。”
+
+. 选择 *存储 > 机群*，然后选择 *系统*。
+. 选择要添加伙伴集群的机队。
+. 选择 *Add system*，然后选择 *On-premises ONTAP*。
+. 请输入伙伴集群的集群管理 IP 地址、用户名和密码。
+. 使用*审批证书*对话框审批系统证书：
++
+** 如果证书无效或已过期，请选择*取消*，在 System Manager 中安装有效证书，然后重新添加系统。或者，如果您接受风险，请选择*在没有证书的情况下继续*。
+
+
+. （可选）将一个或多个标签应用于合作伙伴集群。标签保留在该集群上。只有当标记规则使用*应用于子对象*时，才会标记使用它发现的 SVM、卷和 LUN。仅当您具有标签用户或标签管理员角色时，才会显示*标签*部分。您只能分配已存在的标签。如果不存在，则标签管理员必须先创建它们。有关详细信息，请参见 link:task-labels-manage.html["管理标签"] 和 link:reference-iam-labels-roles.html["了解标签角色"]。
+. 查看您输入的信息并选择*添加*。
++
+当该系统位于不同的机群中时，*连接*部分显示：“您输入的 IP 地址属于某个 MetroCluster 系统，但对应的对等站点在当前机群中不可用。”
+
+. 在希望查看关系的机队中，选择*添加系统*，选择二级系统，然后选择*添加*。
++
+当两个配对集群位于同一个群组中时，Canvas 会在它们之间显示一条线。选择此线条以查看 *MetroCluster* 关系。右侧面板显示连接状态。
+
+. 在表格视图中，打开集群的关系视图。
++
+关系对话框显示*源名称*和*目标名称*。
+
+
+
+
+NOTE: Console 本地部署不支持创建或重新配置 MetroCluster 关系以及切换或接管操作。link:concept-ontap-metrocluster-fleet-support.html["了解 ONTAP MetroCluster 支持"]。
+
+
+
+[[related-information]]
+== 相关信息
+
+* link:task-remove-systems.html["了解如何删除存储系统"]
+* link:task-update-system-credentials.html["了解如何管理存储系统"]
+

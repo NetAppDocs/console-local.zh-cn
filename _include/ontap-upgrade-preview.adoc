@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: 本文档有关 NetApp Console 本地部署中的 ONTAP 升级，作为技术预览提供。通过此预览产品，NetApp 保留在正式发布之前修改产品详情、内容和时间表的权利。

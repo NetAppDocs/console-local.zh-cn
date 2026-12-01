@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-manage-licenses.html 
-keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license 
-summary: 管理 NetApp Console 本地部署中 NetApp Backup and Recovery 的直接许可证。 
+keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Disaster Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license 
+summary: 在 NetApp Console 本地部署中添加、更新和删除 NetApp Backup and Recovery 和 NetApp Disaster Recovery 的 BYOL 许可证。 
 ---
 = 在 NetApp Console 本地部署中管理许可证
 :hardbreaks:
@@ -14,10 +14,7 @@ summary: 管理 NetApp Console 本地部署中 NetApp Backup and Recovery 的直
 
 
 [role="lead"]
-在 NetApp Console 本地部署中管理 NetApp Backup and Recovery 许可证。这是一个浮动许可证，您可以在与 NetApp Console 组织关联的所有系统上使用。如果许可证提供足够的备份容量，则无需购买其他许可证。您可以添加、更新和删除许可证，并查看其消耗的容量、许可证容量和许可证到期时间。
-
-
-NOTE: NetApp Console 本地部署不需要许可证。NetApp Backup and Recovery 是目前 NetApp Console 本地部署中唯一支持直接许可的服务。此许可证也称为自带许可证 （BYOL）。有关详细信息，请参见 link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["NetApp Backup and Recovery 许可文档"^]。
+通过添加和维护自带许可证（BYOL），在 NetApp Console 本地部署中为 NetApp Backup and Recovery 和 NetApp Disaster Recovery 授予许可证。
 
 .必需的访问角色
 要管理 Console 本地部署中的许可证，您必须具有超级管理员或组织管理员角色。
@@ -30,7 +27,7 @@ NOTE: NetApp Console 本地部署不需要许可证。NetApp Backup and Recovery
 通过上传许可证文件向 Console 组织添加许可证。
 
 .开始之前
-您需要云服务序列号和 NetApp Console 组织 ID 才能生成许可证文件。
+您需要云服务序列号和 NetApp Console 组织 ID 才能生成许可证文件。了解 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["备份和恢复许可"^]和 https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["灾难恢复许可"^]。
 
 .步骤
 . 选择 *Administration > Licenses*。
@@ -80,7 +77,7 @@ NOTE: NetApp Console 本地部署不需要许可证。NetApp Backup and Recovery
 [[remove-a-license]]
 == 删除许可证
 
-从 Console 组织中删除许可证。删除许可证是永久性的。已删除的许可证不再为 NetApp Backup and Recovery 提供容量或持续时间。如果许可证过期，现有策略的备份和还原将继续进行，但您无法创建新的备份策略或将保护扩展到其他工作负载和数据存储区。
+从您的 Console 组织中删除许可证。删除许可证是永久性的。了解许可证在 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["备份和恢复许可"^]和 https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["灾难恢复许可"^]中过期后会发生什么情况。
 
 .步骤
 . 选择 *Administration > Licenses*。

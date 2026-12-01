@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-upgrades.html 
+keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local 
+summary: 在 NetApp Console 本地部署中跟踪您的整个机群的 ONTAP 版本合规性、漏洞暴露情况以及升级准备情况和进度。 
+---
+= 了解 NetApp Console 本地部署中的 ONTAP 升级
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本地部署为您提供了 ONTAP 版本合规性、漏洞暴露和整个机群升级准备情况的单一视图，因此您可以规划和跟踪 ONTAP 升级，而无需将安全公告与系统电子表格进行手动交叉比对。
+
+
+NOTE: 本文档有关 NetApp Console 本地部署中的 ONTAP 升级，作为技术预览提供。通过此预览产品，NetApp 保留在正式发布之前修改产品详情、内容和时间表的权利。
+
+如果没有全局视图，要识别哪些系统面临特定漏洞的风险，就意味着需要逐一将安全公告与每个系统的当前版本进行比对检查，并且没有一个统一的视图来显示哪些系统已准备好升级，或者哪些因素可能会阻止升级成功完成。
+
+在控制台本地部署中使用 ONTAP 升级以：
+
+* 查看机群中所有系统的 ONTAP 版本分布和升级准备情况。
+* 确定哪些系统暴露于已知漏洞（CVE），以及有多少系统或机群受到影响。
+* 在升级之前，请检查每个系统的升级准备情况，并解决任何障碍。
+* 跟踪正在进行的升级状态并查看升级历史记录。
+
+
+
+NOTE: 不支持 StorageGRID 和 E-Series 系统的升级。此页面仅涵盖 ONTAP 升级。
+
+
+
+[[upgrades-dashboard]]
+== 升级信息板
+
+升级控制面板为您提供集群升级状况的日常分类视图。在范围选择器中，您可以查看整个组织或筛选出特定集群。
+
+信息板显示：
+
+* *就绪*：有多少系统已准备好升级，有多少被阻止。
+* *漏洞*：有多少未解决的 CVE 影响您的系统群，以及有多少系统存在严重漏洞。
+* *正在进行的升级*：当前正在进行的升级数量以及暂停的升级数量。
+* 针对每个机队的摘要，显示每个机队的准备升级比率、严重漏洞计数和正在进行的升级计数。
+* 整个机群范围的漏洞摘要，包括未解决的 CVE 数量、受影响的机群和系统，以及严重程度细分（严重、高、中、低）。
+* 整个机群中的 ONTAP 版本分布和硬件分布。
+
+
+
+
+[[ontap-upgrades-page]]
+== ONTAP 升级页面
+
+您可以在 ONTAP 升级页面查看升级准备情况、监控正在进行的升级以及查看升级历史记录。它包括三个选项卡：
+
+* *就绪性*：列出每个系统的当前和目标 ONTAP 版本、已知漏洞和升级就绪性（就绪或已阻止）。在解决任何就绪性问题之前，系统将被阻止。
+* *正在升级*：列出当前正在升级的系统，包括当前阶段（例如下载升级映像或安装 ONTAP）、遇到的任何问题和已用时间。
+* *升级历史*：列出已完成和失败的升级，包括结果和遇到的任何问题。
+
+
+.相关信息
+* link:task-ontap-upgrades-monitor.html["监控 ONTAP 升级准备情况和状态"]
+* link:reference-ontap-upgrade-status.html["了解 ONTAP 升级状态值"]
+

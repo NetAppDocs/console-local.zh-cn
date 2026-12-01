@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: concept-alert-event-rules.html 
+keywords: monitors, alert monitors, event monitors, modified defaults, storage classes, netapp console local 
+summary: 了解 NetApp Console 本地部署中的警报和事件监视器，包括已修改的默认值和存储类。 
+---
+= 了解 NetApp Console 本地部署中的警报和事件监视器
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本地部署中的“监视器”页面为您提供了 NetApp 随附的每个警报监视器和事件监视器的单一视图，以及您所做的任何自定义。
+
+.必需的访问角色
+超级管理员、组织管理员或存储管理员可以自定义监视器。所有其他角色都可以查看“监视器”页面。link:reference-iam-predefined-roles.html["了解访问角色"]。
+
+
+
+[[why-shipped-monitors]]
+== 为什么使用随附监控器
+
+NetApp 会对每个警报监视器和事件监视器进行选择、分类和版本控制，并随 NetApp Console 本地部署版本一起发布更新。您无法从原始 ONTAP EMS 或 E-Series MEL 信号创建新的警报监视器或事件监视器。相反，您：
+
+* 启用或禁用随附的监视器。
+* 调整具有阈值的随附监视器上的阈值。阈值适用于整个组织。
+* 通过您的支持联系人，请求 NetApp 为监视器页面尚未包含的条件添加覆盖范围。
+
+
+这种方法使整个资产的严重性、对象绑定和补救指导保持一致，这意味着监视器标识符在升级过程中保持稳定。
+
+
+
+[[tabs]]
+== 选项卡
+
+*监视器* 页面将监视器组织成选项卡，按您选择的服务筛选（*所有服务*、*备份和恢复*、*控制台*、*E-Series*、*ONTAP 管理*或 *StorageGRID*）：
+
+* *警报监视器*：NetApp 提供的警报监视器。每行显示警报名称、服务、影响区域、严重程度、警报来源和阈值。使用*状态*开关启用或禁用监视器。
+* *修改的默认值*：设置与 NetApp 默认设置不同的警报监视器。每行显示警报名称、服务、严重程度、警报来源、默认值和阈值。
+* *存储类*：Console 本地部署自动从您的存储类定义派生的警报监视器的只读视图。当您保存存储类时，这些监视器会自动更新，因此您可以从存储类而不是此选项卡中管理它们。link:concept-storage-classes.html["了解存储类"]。
+* *事件监视器*：NetApp Console 本地部署及其连接的服务可以发出的操作事件类型的只读注册表。
+
+
+
+
+[[related-information]]
+== 相关信息
+
+* link:concept-console-alerts.html["了解警报和事件"]
+* link:task-console-events-monitor.html["查看事件"]
+* link:task-alert-rules-manage.html["创建和管理通知规则"]
+* link:concept-storage-classes.html["了解存储类"]
+

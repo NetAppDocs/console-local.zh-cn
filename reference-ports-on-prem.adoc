@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-ports-on-prem.html 
-keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, OVA 
-summary: NetApp Console 本地部署 OVA 管理自己的内部防火墙。如果您的环境在虚拟机上实施了外部防火墙策略，请确保可以从管理主机访问以下入站端口。 
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
+summary: NetApp Console 本地部署允许或阻止的入站端口，以及其用于 NTP、凭据和 AutoSupport 所需的出站端口、域和 URL。 
 ---
-= NetApp Console 本地部署的入站端口
+= NetApp Console 本地部署的网络要求
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,39 +14,89 @@ summary: NetApp Console 本地部署 OVA 管理自己的内部防火墙。如果
 
 
 [role="lead"]
-NetApp Console 本地部署 OVA 管理自己的内部防火墙。如果您的环境在虚拟机上实施了外部防火墙策略，请确保可以从管理主机访问以下入站端口。
+查看 NetApp Console 本地部署允许或阻止的入站端口及其所需的出站访问权限，以便在安装或升级之前配置网络访问权限。
 
-[cols="10,10,80"]
+
+
+[[allowed-inbound-ports-for-netapp-console-local-deployment]]
+[[allowed-inbound-ports]]
+== NetApp Console 本地部署允许的入站端口
+
+从 5.1.0 版本开始，在全新安装或升级后，Console 本地部署仅允许来自您网络的入站 TCP 流量通过端口 22、443 和 6443。Console 本地部署 VM 防火墙会强制执行此策略，并阻止所有其他入站流量。NetApp 不支持此允许列表的例外情况。
+
+[IMPORTANT]
+====
+在升级到版本 5.1.0 之前，请确定使用被阻止端口的集成或管理流程，并将其移至允许的端口，例如端口 443 上的 HTTPS。使用被阻止端口的集成在升级后将停止工作，并且升级不会向您发出警告。例如，如果您访问 TCP 端口 9083 上的 Web 界面，请将 URL 更改为在 TCP 端口 443 上使用 HTTPS。
+
+====
+如果您的网络在 VM 前面使用外部防火墙，请允许以下入站端口通过。将端口 22 和 6443 限制为所示的源和条件。
+
+[cols="10,10,40,40"]
 |===
-| 端口 | 协议 | 目的 
+| 端口 | 协议 | 目的 | 何时允许 
 
 
-| 22 | TCP | 用于远程维护和诊断 shell 访问的 SSH 
+| 22 | TCP | 用于授权维护和诊断的 SSH 访问 | 仅来自授权管理主机，且仅当维护需要 SSH 访问时 
 
 
-| 123 | UDP | 用于时间同步的 NTP 
+| 443 | TCP | 对 Console 本地部署 Web 界面的 HTTPS 访问 | 从需要访问 Web 界面的网络 
 
 
-| 2379 | TCP | 用于 RKE2 控制平面 etcd 客户端流量的 etcd 客户端 API 
-
-
-| 2380 | TCP | etcd 用于 etcd 成员到成员复制的对等端口 
-
-
-| 6443 | TCP | 用于 kubectl 和 RKE2 API 访问的 Kubernetes API 服务器 
-
-
-| 8472 | UDP | 用于 RKE2 节点之间的 pod 到 pod 流量的 Canal/Flannel VXLAN 覆盖 
-
-
-| 9091 | TCP | 用于 CNI 健康和指标的 Calico Felix 指标端点 
-
-
-| 9100 | TCP | 用于主机指标抓取的 Prometheus node_exporter 
-
-
-| 9345 | TCP | RKE2 supervisor 和服务器注册端点 
-
-
-| 10250 | TCP | 用于 metrics-server 和 kube-apiserver 到 kubelet 的 Kubelet API 
+| 6443 | TCP | 平台 API 访问 | 仅来自授权管理主机，并且仅在 NetApp 引导您使用平台 API 时 
 |===
+
+
+[[blocked-inbound-ports-for-netapp-console-local-deployment]]
+[[blocked-inbound-ports]]
+== 已阻止的 NetApp Console 本地部署入站端口
+
+控制台本地部署会阻止所有其他入站端口，其中包括：
+
+* TCP 21 （FTP）
+* TCP 23（Telnet）
+* TCP 80 （HTTP）
+* TCP 8000
+* TCP 8080
+* TCP 8088
+* TCP 8888
+* TCP 9083
+
+
+在安装或升级之前，请查看 link:reference-local-known-limitations.html["Console 本地部署的已知限制"] 了解相关限制。
+
+
+
+[[required-outbound-ntp-port-for-netapp-console-local-deployment]]
+[[required-outbound-ntp-port]]
+== NetApp Console 本地部署所需的出站 NTP 端口
+
+允许 Console 本地部署 VM 通过 UDP 端口 123 访问您的网络时间协议（NTP）服务器以进行时间同步。
+
+
+
+[[required-outbound-domains-for-aws-and-azure-credentials-in-netapp-console-local-deployment]]
+[[required-outbound-domains-for-cloud-credentials]]
+== NetApp Console 本地部署中 AWS 和 Azure 凭据所需的出站域
+
+允许从 Console 本地部署虚拟机进行以下出站连接，以便您可以添加 AWS 或 Azure 凭据。如果您为 Console 本地部署配置了代理服务器，请同时允许代理上的域。这些出站规则独立于 Console 本地部署允许的入站端口。
+
+[cols="30,8,12,20,30"]
+|===
+| 领域 | 端口 | 协议 | 需要 | 用于 
+
+
+| `sts.us-east-1.amazonaws.com` | 443 | TCP (HTTPS) | 添加 AWS 凭据 | 检查访问密钥并读取其 AWS 帐户 ID 
+
+
+| `login.microsoftonline.com` | 443 | TCP (HTTPS) | 添加 Azure 凭据 | 将服务主体登录到 Microsoft Entra ID 
+
+
+| `management.azure.com` | 443 | TCP (HTTPS) | 添加 Azure 凭据 | 列出服务主体可以访问的 Azure 订阅 
+|===
+
+
+[[required-outbound-url-for-autosupport-in-netapp-console-local-deployment]]
+[[required-outbound-url-for-autosupport]]
+== 在 NetApp Console 本地部署中 AutoSupport 所需的出站 URL
+
+允许 Console 本地部署虚拟机通过 HTTPS (TCP 443) 访问 `https://support.netapp.com/put/AsupPut`，以便 AutoSupport 消息能够发送给 NetApp 支持部门。如果您为 Console 本地部署配置了代理服务器，请同时在代理上允许该 URL。
