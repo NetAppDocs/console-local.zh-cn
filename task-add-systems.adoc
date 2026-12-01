@@ -91,9 +91,17 @@ NOTE: 您也可以从*控制台助理*面板启动此任务。在控制面板上
 
 如果在没有证书的情况下继续，右侧面板会显示警告。当系统处于待定状态时，不会显示*进入系统*按钮，当系统处于降级状态时，该按钮不可用。
 
-具有 Super admin、Organization admin 或 Storage admin 角色的用户可以从 Console 本地部署中打开 Grid Manager。.步骤 .在 *Systems* 页面上选择 StorageGRID 系统，然后在右侧面板中选择 *Enter system*。.在 Grid Manager 中安装有效证书。有关说明，请参见 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["添加自定义管理接口证书"^]。
+具有 Super admin、Organization admin 或 Storage admin 角色的用户可以从 Console 本地部署中打开 Grid Manager。
 
-+ 选择 *配置*，然后选择 *证书*。.选择 *返回* 以返回到 Console 本地部署。.在右侧面板中，选择警告中的 *更新证书* 链接，或打开菜单（⋮）并选择 *更新证书*。然后选择 *更新*。
+.步骤
+. 在 *Systems* 页面上选择 StorageGRID 系统，然后在右侧面板中选择 *Enter system*。
+. 在 Grid Manager 中安装有效证书。有关说明，请参见 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["添加自定义管理接口证书"^]。
++
+选择 *Configuration*，然后选择 *Certificates*。
+
+. 选择 *返回* 以返回到 Console 本地部署。
+. 在右侧面板中，选择警告中的 *更新证书* 链接，或打开菜单（⋮）并选择 *更新证书*。然后选择 *更新*。
+
 
 
 

@@ -4600,8 +4600,6 @@
   <block id="7a4a5bd42be69cf736b1f75b1dd6aa9f" category="section-title">更新 StorageGRID 系统的证书</block>
   <block id="96645ffed062e3a54c697e2cd35c556b" category="paragraph">在未添加证书的 StorageGRID 系统上安装有效证书，或在已有证书的系统上更新证书，以便确保控制台本地部署与 StorageGRID 之间的连接安全。</block>
   <block id="78fe42a06692703f1fb8826a6e78754a" category="paragraph">如果在没有证书的情况下继续，右侧面板会显示警告。当系统处于待定状态时，不会显示*进入系统*按钮，当系统处于降级状态时，该按钮不可用。</block>
-  <block id="98bbe1b0ef56ed2baab3af52156c6360" category="paragraph">具有 Super admin、Organization admin 或 Storage admin 角色的用户可以从 Console 本地部署中打开 Grid Manager。.步骤 .在 *Systems* 页面上选择 StorageGRID 系统，然后在右侧面板中选择 *Enter system*。.在 Grid Manager 中安装有效证书。有关说明，请参见<block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>。</block>
-  <block id="028a0feacf80e0a017a0e9018075f06d" category="paragraph">+ 选择 *配置*，然后选择 *证书*。.选择 *返回* 以返回到 Console 本地部署。.在右侧面板中，选择警告中的 *更新证书* 链接，或打开菜单（⋮）并选择 *更新证书*。然后选择 *更新*。</block>
   <block id="2426996884a0ae9448685fa430e5fba9" category="section-title">添加 E 系列系统</block>
   <block id="5c198a1c6197bb853b2ffa6efee82aa9" category="paragraph">将 E-Series 系统添加到机群中，以便您可以与其他存储系统一起监控其容量和卷。</block>
   <block id="fdeda9656c789e152fd743d0bb385177" category="list-text">选择 *Add system*，然后选择 *E-Series*。</block>
@@ -5742,4 +5740,10 @@
   <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Manager 中的系统数量必须低于控制台本地部署大小的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">确保 Unified Manager 中的系统数量低于 Console 本地部署大小的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">在*查看和验证资源*页面上，查看每个部分并根据需要更新选择。默认情况下，控制台本地部署会选择所有符合条件的资源。如果 Unified Manager 中的系统数量达到控制台本地部署大小的限制，向导将显示一个错误。</block>
+  <block id="f65ba2aed764df6d26b463b1e1d8b237" category="paragraph">具有 Super admin、Organization admin 或 Storage admin 角色的用户可以从 Console 本地部署中打开 Grid Manager。</block>
+  <block id="034ab09dc618503356ca820aa7694620" category="list-text">在 *Systems* 页面上选择 StorageGRID 系统，然后在右侧面板中选择 *Enter system*。</block>
+  <block id="a764860b0ff14358dc61c3e16bbf03cd" category="list-text">在 Grid Manager 中安装有效证书。有关说明，请参见<block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>。</block>
+  <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">选择 *Configuration*，然后选择 *Certificates*。</block>
+  <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">选择 *返回* 以返回到 Console 本地部署。</block>
+  <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">在右侧面板中，选择警告中的 *更新证书* 链接，或打开菜单（⋮）并选择 *更新证书*。然后选择 *更新*。</block>
 </blocks>
