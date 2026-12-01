@@ -4723,7 +4723,6 @@
   <block id="9f2963feca967b41f82ad4195b2cf7e7" category="list-text">在*发现*页面上，输入 *Unified Manager 地址*、*用户名*和*密码*，然后选择*下一步*。</block>
   <block id="48bbfbfa48d8a0aa9c95d79296c6769f" category="paragraph">控制台本地部署连接到 Unified Manager 并发现可导入的资源。Unified Manager 中没有任何更改。</block>
   <block id="4fb936da7ab03104c990bde9f236f172" category="paragraph">如果发现失败并退出向导，请在*迁移*表中为该运行选择*重新发现*，以再次发现资源。</block>
-  <block id="2259005817ec539513c472d2b7b1d16f" category="list-text">在*查看和验证资源*页面上，查看每个部分并根据需要更新选择。默认情况下，Console 本地部署将选择所有符合条件的资源。</block>
   <block id="e8f33e71e49bdb829dfe7157678fda06" category="list-text">在*群集*中，输入要迁移的每个群集的 ONTAP 管理员密码。用户名默认为<block ref="21232f297a57a5a743894a0e4a801fc3" prefix=" " category="inline-code"></block>。如果用户名为空，请输入。清除不想迁移的任何群集的复选框。</block>
   <block id="8b845337e9e810e4c595c91743fcd324" category="paragraph">要一次更新多个集群的密码，请使用*更新密码*批量操作。此操作仅更改密码，而不更改用户名。</block>
   <block id="0d0b531af7e98dfb2a795e8d7860cca8" category="paragraph">控制台本地部署将所选集群添加到名为 *Unified Manager Fleet* 的 fleet 中。</block>
@@ -5739,4 +5738,8 @@
   <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">版本 5.1.0 会阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口的集成（例如用于 Web 界面的 TCP 端口 9083）在安装或升级后将停止工作，因此在升级之前，请将它们移至允许的端口（例如端口 443 上的 HTTPS）。仅保持所需的最小端口打开可显著改善您的安全状况。<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block></block>
   <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">根据您的 NetApp 环境规模选择部署方式</block>
   <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">现在，您可以根据计划管理的存储系统数量，在安装 NetApp Console 本地部署时选择小型、中型或大型（预览）部署大小。您可以随着环境的增长而增加大小，但不能回退到较小的大小。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和 <block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
+  <block id="332c5ee23c62d09df03f0747c1bb5968" category="inline-link-macro">了解部署大小</block>
+  <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Manager 中的系统数量必须低于控制台本地部署大小的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">确保 Unified Manager 中的系统数量低于 Console 本地部署大小的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">在*查看和验证资源*页面上，查看每个部分并根据需要更新选择。默认情况下，控制台本地部署会选择所有符合条件的资源。如果 Unified Manager 中的系统数量达到控制台本地部署大小的限制，向导将显示一个错误。</block>
 </blocks>
