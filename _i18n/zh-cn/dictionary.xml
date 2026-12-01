@@ -2930,10 +2930,8 @@
   <block id="ec569107fc782efa10da677bb609e371" category="paragraph">现在，您可以启用本地管理员用户，以便在 Active Directory 不可用或没有组织管理员可用时保留对 NetApp Console 本地部署的紧急访问权限。在中断期间使用它来管理用户和更新角色<block ref="7badcaad4f2844e33466dc9ae4b69f5b" category="inline-link-rx"></block>。</block>
   <block id="b4358b02a9f163c87da1a01264109625" category="section-title">通过代理路由出站流量</block>
   <block id="424593ff13f74e5f93039816ee96c32f" category="inline-link">了解代理服务器配置</block>
-  <block id="dbc994f7c820563e7b6436256b4919dd" category="paragraph">现在，您可以配置显式或透明代理服务器，以便 NetApp Console 本地部署的出站 Internet 流量遵循组织的网络策略。<block ref="07558127404bc9ab361b6861ce1b69d4" category="inline-link-rx"></block>。</block>
   <block id="38126b0178da4e0a43f0df630528ea09" category="section-title">使用 CA 签名的证书保护连接</block>
   <block id="215fe504e565ace3dcd6beab6077261e" category="inline-link">了解 CA 签名的 HTTPS 证书</block>
-  <block id="e82177644201091de0eb542860bf67f7" category="paragraph">您现在可以为 NetApp Console 本地部署安装 CA 签名的 HTTPS 证书，以便连接符合组织的安全策略。<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block></block>
   <block id="577450cfdbe40adb86f62e7cd1052921" category="section-title">在审核页面中查看控制台助理工作流程</block>
   <block id="224a53836ed826f196afab0e62378030" category="inline-link">了解如何查看控制台助理工作流程</block>
   <block id="ac9af2b46c2d51dc52a1a60546819847" category="paragraph">您现在可以在 NetApp Console 本地部署的“审核”页面中找到 Console 助理工作流以及其他已审核的操作。展开工作流以查看其详细信息，包括系统建议。<block ref="a9f162a34f10c4778a153ba661d5da44" category="inline-link-rx"></block></block>
@@ -2943,20 +2941,15 @@
   <block id="08b47c7d33544e42103f8b6eb8824201" category="section-title">将审核日志导出到 Webhook 目标</block>
   <block id="010d658ce881c0f74d4b5c13304447a8" category="inline-link">了解有关导出审核日志的信息</block>
   <block id="bc12513c8cb3a7b54b69d49275bc3d81" category="paragraph">现在，您可以将审核日志从 NetApp Console 本地部署导出到 Webhook 目标，以便外部应用程序可以在记录的操作需要注意时通知您的团队或启动审核工作流程。<block ref="8ccfaf27e86837f5d2d3f67bf88ba582" category="inline-link-rx"></block>。</block>
-  <block id="e3749f4c91ea71e072329af954b61a7a" category="section-title">更改 AutoSupport 向 NetApp 支持部门发送日志和警报的时间</block>
   <block id="64bbb89707268ca4ecbd54198eb59e38" category="inline-link">了解 AutoSupport 配置</block>
-  <block id="b504b6e8df0e1737dec8e4e0ec05836b" category="paragraph">您现在可以在 NetApp Console 本地部署中查看 AutoSupport 设置，并更改其向 NetApp Support 发送存储系统日志和警报的时间。AutoSupport 默认处于启用状态。<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block>。</block>
   <block id="294d43e584c65d71669844628f39a0d6" category="section-title">在升级之前将连接移出被阻止的入站端口</block>
   <block id="479f5b79ea8f835a8ca2c383098ad079" category="inline-link">了解 NetApp Console 本地部署的网络端口</block>
-  <block id="b87bab459653cda8b9ac9a2bf1e83cc1" category="paragraph">版本 5.1.0 阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口（例如用于 Web 接口的 TCP 端口 9083）的集成在安装或升级后会停止工作，因此请在升级前将其移动到允许的端口（例如端口 443 上的 HTTPS）<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block>。</block>
   <block id="e9cfc6fc50b59a87e2895e280a551232" category="section-title">从 Active IQ Unified Manager 迁移</block>
   <block id="fdc609c4afe680826af3d7c953e302ab" category="inline-link">了解迁移规划</block>
   <block id="f33a08416e0671f5fc1ce54207ff8527" category="inline-link">了解如何从 Unified Manager 迁移</block>
   <block id="e895e9c0b7655441a6b2919a780b5bae" category="paragraph">您现在可以在一次引导式迁移中将 Active IQ Unified Manager 集群、用户和设置移动到 NetApp Console 本地部署，然后导入 90 天的历史数据以保留趋势。<block ref="b916542514db04f93fe1c7f1e9c377d8" category="inline-link-rx"></block> 和<block ref="5ee4b8b21ccc2fef2515de6b5f076289" category="inline-link-rx"></block>。</block>
-  <block id="40133cf27ca82562c5229674846478f2" category="section-title">选择部署规模，稍后再增加</block>
   <block id="92212e588a562273bb6807d06fea0bc8" category="inline-link">了解如何从 OVA 安装</block>
   <block id="f8b60c1349857bb1ab57d59855d09fdd" category="inline-link">了解有关增加虚拟机大小的信息</block>
-  <block id="8f53a497d16b02c4353df0cab5bf72cb" category="paragraph">现在，您可以根据计划管理的存储系统数量，在安装 NetApp Console 本地部署时选择小型、中型或大型部署规模。您可以随着环境的增长而增加规模，但不能回退到较小的规模。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
   <block id="058a54755e3d4b02e2a62b9a7c73b53f" category="section-title">更改 Pod 和服务网络 CIDR</block>
   <block id="555c93a7198d801b1763f2a4bc6cacdb" category="paragraph">现在，当默认范围与您的网络冲突时，您可以从维护控制台更改 NetApp Console 本地部署的内部 pod 和服务网络范围。此更改将重新启动虚拟机，因此请计划停机时间<block ref="b71c709f52c9809d294c17b2926895e7" category="inline-link-rx"></block>。</block>
   <block id="566ccd27e9d21ed0e7f05024df798f41" category="section-title">获取 VM 资源、证书到期和配置更改失败的警报</block>
@@ -5739,4 +5732,11 @@
   <block id="ba79e708b67753ab0636a6c199d2db28" category="sidebar">StorageGRID 警报参考</block>
   <block id="0f45c597932db40049b084b7282f5def" category="sidebar">控制台本地部署虚拟机警报参考</block>
   <block id="bc518d2ffb075bbb43bf9a4ca3c101f9" category="sidebar">从 Active IQ Unified Manager 导入的历史数据</block>
+  <block id="9b49fd21b0bc257941823c76dcd0f7ef" category="paragraph">现在，您可以为来自 NetApp Console 本地部署的出站 Internet 流量配置显式或透明代理服务器，以便流量遵循组织的网络策略。<block ref="07558127404bc9ab361b6861ce1b69d4" category="inline-link-rx"></block>。</block>
+  <block id="ef4afb9fbd9622825684307da6dfbba5" category="paragraph">您现在可以为 NetApp Console 本地部署安装 CA 签名的证书，并满足组织的安全策略。<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block>。</block>
+  <block id="4158afd9f5288175c767479bf9e1ebf4" category="section-title">启用 AutoSupport 并向 NetApp 技术支持发送日志</block>
+  <block id="5de3ad470dc41ab5e9b1710f25016cb1" category="paragraph">AutoSupport 现已可用并默认启用。您可以将其打开或关闭，并选择将日志发送给 NetApp 支持部门的星期几和时间。您还可以按需发送 AutoSupport 消息。<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block></block>
+  <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">版本 5.1.0 会阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口的集成（例如用于 Web 界面的 TCP 端口 9083）在安装或升级后将停止工作，因此在升级之前，请将它们移至允许的端口（例如端口 443 上的 HTTPS）。仅保持所需的最小端口打开可显著改善您的安全状况。<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block></block>
+  <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">根据您的 NetApp 环境规模选择部署方式</block>
+  <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">现在，您可以根据计划管理的存储系统数量，在安装 NetApp Console 本地部署时选择小型、中型或大型（预览）部署大小。您可以随着环境的增长而增加大小，但不能回退到较小的大小。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和 <block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
 </blocks>

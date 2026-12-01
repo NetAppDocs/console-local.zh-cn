@@ -43,13 +43,13 @@
 
 ==== 通过代理路由出站流量
 
-现在，您可以配置显式或透明代理服务器，以便 NetApp Console 本地部署的出站 Internet 流量遵循组织的网络策略。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["了解代理服务器配置"^]。
+现在，您可以为来自 NetApp Console 本地部署的出站 Internet 流量配置显式或透明代理服务器，以便流量遵循组织的网络策略。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["了解代理服务器配置"^]。
 
 
 
 ==== 使用 CA 签名的证书保护连接
 
-您现在可以为 NetApp Console 本地部署安装 CA 签名的 HTTPS 证书，以便连接符合组织的安全策略。 https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["了解 CA 签名的 HTTPS 证书"^]
+您现在可以为 NetApp Console 本地部署安装 CA 签名的证书，并满足组织的安全策略。 https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["了解 CA 签名的 HTTPS 证书"^]。
 
 
 
@@ -71,15 +71,15 @@
 
 
 
-==== 更改 AutoSupport 向 NetApp 支持部门发送日志和警报的时间
+==== 启用 AutoSupport 并向 NetApp 技术支持发送日志
 
-您现在可以在 NetApp Console 本地部署中查看 AutoSupport 设置，并更改其向 NetApp Support 发送存储系统日志和警报的时间。AutoSupport 默认处于启用状态。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["了解 AutoSupport 配置"^]。
+AutoSupport 现已可用并默认启用。您可以将其打开或关闭，并选择将日志发送给 NetApp 支持部门的星期几和时间。您还可以按需发送 AutoSupport 消息。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["了解 AutoSupport 配置"^]
 
 
 
 ==== 在升级之前将连接移出被阻止的入站端口
 
-版本 5.1.0 阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口（例如用于 Web 接口的 TCP 端口 9083）的集成在安装或升级后会停止工作，因此请在升级前将其移动到允许的端口（例如端口 443 上的 HTTPS） https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本地部署的网络端口"^]。
+版本 5.1.0 会阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口的集成（例如用于 Web 界面的 TCP 端口 9083）在安装或升级后将停止工作，因此在升级之前，请将它们移至允许的端口（例如端口 443 上的 HTTPS）。仅保持所需的最小端口打开可显著改善您的安全状况。 https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本地部署的网络端口"^]
 
 
 
@@ -89,9 +89,9 @@
 
 
 
-==== 选择部署规模，稍后再增加
+==== 根据您的 NetApp 环境规模选择部署方式
 
-现在，您可以根据计划管理的存储系统数量，在安装 NetApp Console 本地部署时选择小型、中型或大型部署规模。您可以随着环境的增长而增加规模，但不能回退到较小的规模。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["了解如何从 OVA 安装"^] 和 https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["了解有关增加虚拟机大小的信息"^]。
+现在，您可以根据计划管理的存储系统数量，在安装 NetApp Console 本地部署时选择小型、中型或大型（预览）部署大小。您可以随着环境的增长而增加大小，但不能回退到较小的大小。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["了解如何从 OVA 安装"^] 和  https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["了解有关增加虚拟机大小的信息"^]。
 
 
 
