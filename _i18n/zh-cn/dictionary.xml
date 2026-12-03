@@ -718,7 +718,6 @@
   <block id="4f9d5100edf765a8f2ae1c53a1a257cc" category="paragraph">AI 辅助管理让用户能够以简单语言描述请求，同时 Console 本地部署应用您的存储策略。</block>
   <block id="60fbe3f23efb906d26a4c4bbd9ca4833" category="paragraph">控制台本地部署仅向您配置的端点发送 LLM 请求。</block>
   <block id="cab4ccf93d529848163ed08f0ada7f06" category="section-title">您可以使用 AI 辅助存储管理做什么</block>
-  <block id="39602a23041c5f7b663f3da5d0e00558" category="list-text">*搜索和指导* 询问有关您的存储环境或 ONTAP 管理的问题。Console 本地部署从文档和当前集群状态返回上下文答案。</block>
   <block id="5f7253fc639860a02e10fa7f2828ed5c" category="section-title">为 Console assistant 选择只读或读/写访问权限</block>
   <block id="bbe76109c7fbe5aecb4f4a81f82d5417" category="paragraph">用户根据他们想要的结果选择助手访问模式：</block>
   <block id="16b0540580ea8308b554fe60b549af3f" category="section-title">了解控制台助理操作的控制因素</block>
@@ -2018,14 +2017,12 @@
   <block id="a3013708d2cf8c341a84dca962344504" category="list-text">输入电子邮件服务器的新连接详细信息。</block>
   <block id="21023e438743ec26a85fc29888772fe0" category="list-text">测试成功后，选择 *Save* 保存新配置。</block>
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">配置 Webhook</block>
-  <block id="f19efafccb40e70e49d027a90324485e" category="paragraph">设置 Webhook，以便从 Console 本地部署向其他工具或服务发送通知。您可以配置多个 Webhook，每个 Webhook 指向不同的端点。例如，一个用于 SIEM，另一个用于值班寻呼服务。</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">创建 webhook 后，具有 Storage admin 角色的用户可以将其分配给特定的警报规则。例如，他们可以将关键警报发送到电子邮件，同时通过 webhook 将所有警报发送到第三方监控工具。</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">确认 Console 本地部署可以通过网络到达接收应用程序，并收集端点 URL、HTTP 方法以及该应用程序所需的任何身份验证或证书详细信息。</block>
   <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">在 *Webhook 集成* 部分，选择 *配置*。</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">输入 Webhook 所需的详细信息：</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">Webhook 的描述性名称。</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">接收应用程序提供的端点 URL。</block>
-  <block id="3ded167f4ad4afb85c6ace5862e27ba0" category="list-text">HTTP 方法</block>
   <block id="7334ecec9262f1c23cd2e7579113f118" category="list-text">可选：PEM 格式的自签名证书。</block>
   <block id="a01e9c972911d8de846a4bd2d462a4cd" category="list-text">任何必需的标头或机密（身份验证凭据）。</block>
   <block id="5897fc546789fbb4cfe11b945ac46027" category="list-text">发送 Webhook 时使用的格式。支持 JSON 和 OTEL (OpenTelemetry)。</block>
@@ -2160,9 +2157,7 @@
   <block id="f2b5e92952531dba522ce88cb4c16dae" category="inline-link-macro">了解 NetApp Console 中的资源层次结构</block>
   <block id="72551437f64d2aa4e99e202dbc428cc4" category="paragraph">NetApp Console 本地部署在您创建组织时会创建一个默认群组。您可以添加更多群组并将其与文件夹分组。<block ref="3ff8a71797cdccee53e5a806a28529f8" category="inline-link-macro-rx"></block>。</block>
   <block id="5a439f074f070478120794cc08a51e55" category="section-title">使用文件夹和队列组织资源</block>
-  <block id="a3f16600f154c19d4296cbdd7587b7c9" category="paragraph">文件夹和 fleet 是您用来将组织塑造成与团队实际工作方式相匹配的两个构建模块。例如，每个区域一个文件夹，每个区域内都有一个生产 fleet 和一个开发 fleet。</block>
   <block id="efad463356d7f14d553d60fd708a8349" category="list-text">文件夹对相关队列进行分组，并支持委派管理和角色继承。</block>
-  <block id="6eb888aa40831b7f3eba2e94053e986b" category="list-text">队列是您关联资源以进行管理以及向用户授予操作访问权限的地方。</block>
   <block id="04a7fb9ca5964ac56041f7a8bd9dca8a" category="paragraph">您可以先创建文件夹和 fleet，然后再添加资源和成员访问权限。这使您可以在 Console 本地部署中添加用户和资源之前规划资源层次结构。如果您的结构已定义，您可以在创建 fleet 时添加资源并分配访问权限。您可以随时更新 fleet。</block>
   <block id="4764a4374085287149fa09996d3405ef" category="paragraph">例如，将生产集群置于生产舰队中，将测试集群置于测试舰队中，并仅授予每个团队对其所属舰队的访问权限。</block>
   <block id="0967fd6f556c050ca5171b737952fec6" category="paragraph">文件夹按业务结构（例如业务部门、地区或团队）组织机群。您可以嵌套文件夹以映射您的组织结构。</block>
@@ -2741,7 +2736,6 @@
   <block id="a0f815fa331e417e035c94057c02da63" category="paragraph"><block ref="9cb01a50e3be9e51b4836d3b61b3a330" category="inline-link-macro-rx"></block>.</block>
   <block id="12818197bdccc6b71577f79083f87ab9" category="summary">了解 NetApp Console 本地部署如何与 LLM 提供商集成，以支持 AI 辅助存储管理、分析和操作。</block>
   <block id="86bd9186f70e386755999e81499ded00" category="paragraph">启用 LLM 集成后，Console 本地部署将通过 Console 助手提供以下功能：</block>
-  <block id="3bbe97361de9c8c53c88bf2d9e8c64a0" category="list-text">*Metrics and analytics* 询问有关当前机群状态下的存储容量、性能和其他支持指标的问题。此功能为只读。</block>
   <block id="59772d058082216c0ad36e64556c225e" category="list-text">助手在访问队列、系统和存储资源时使用已登录用户的作用域。</block>
   <block id="70215a79da775b85263f210fed046e9d" category="paragraph"><block ref="1a3a7e8df14b08dab1953f3a058a454f" category="inline-link-macro-rx"></block>.</block>
   <block id="d49c8ce9358d0437778308c33e11e8d7" category="inline-link-macro">连接您的 LLM 以启用 NetApp Console 助理</block>
@@ -3406,8 +3400,6 @@
   <block id="909d356557908e2c8f708bb76de96e41" category="list-text">*系统发现和配置*：作为可选步骤，将标签应用于新发现的系统或新创建的卷或 LUN。</block>
   <block id="e38454bfda63b6f7b05e53bcce665f36" category="paragraph">您可以通过 UI 或 Labels API 将标签应用于 Console 本地部署。Console 本地部署不会将标签写回 ONTAP、Unified Manager 或其他源系统。</block>
   <block id="81120de5e40ba65f49e35331b6d424f4" category="paragraph">决定是否将大型语言模型（LLM）连接到 NetApp Console 本地部署，以便用户可以使用自然语言请求存储指导、分析、配置和支持的操作。</block>
-  <block id="9372627ad8fe06b1916eed4ddbafae8d" category="list-text">*存储资源调配* 以通俗易懂的语言描述工作负载要求。控制台本地部署会从您的存储类中推荐一项计划。您可以选择在创建卷之前对其进行审查，或者直接运行更改。</block>
-  <block id="f1410d5be155487928ee6c53e16ac962" category="list-text">*ONTAP 管理* 要求助理在已注册的 ONTAP 系统上查看或执行支持的管理操作。</block>
   <block id="5c2e7ec1ecbc4f206cf0336a4e130d84" category="list-text">*只读*模式，用于指导和调查，无需进行基础架构更改。</block>
   <block id="454a8a92e450222f2f3364a26713ea31" category="list-text">当助手需要能够更改存储时的 *读写* 模式。审批取决于每项功能的自主级别。</block>
   <block id="a72896bdfe6f7f96d7f9e592e7bf3711" category="list-text">每个功能的自主级别控制助手是否在存储更改之前请求批准。当 *管理存储* 设置为 *允许* 时，写入操作将在未经批准的情况下进行。<block ref="d321112095cc37984a9997960fd99653" category="inline-link-macro-rx"></block>。</block>
@@ -3949,7 +3941,6 @@
   <block id="f35421bce8bee080cb9c57ed22aee736" category="cell">驱动器固件未验证</block>
   <block id="0a84ce5d9606239c1aacc9202a48afa2" category="cell">检测到较低版本的驱动器固件</block>
   <block id="893ed59e5d8956c3ec0459685bd6cacc" category="cell">驱动器闪存技术不受支持</block>
-  <block id="35a0674b82c72d6756fb4d2b1a588012" category="cell">此系统不支持驱动器的闪存技术。例如，不支持 QLC 驱动器的系统中的 NVMe QLC 驱动器，或需要 QLC 驱动器的系统中的非 QLC 驱动器。</block>
   <block id="cbebf3c6a2766c5866dc94a35be0215f" category="cell">仿真驱动器对齐不兼容</block>
   <block id="b6dacb46c025b4bbeb800c434af4eb32" category="cell">仿真驱动器对齐不兼容</block>
   <block id="b0b4eb82c15deb0f80dc334ed20e5e01" category="cell">由于配置无效，驱动器不兼容</block>
@@ -5525,7 +5516,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">上传透明代理服务器的 PEM 格式的证书文件。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">更新用于 Console 本地部署的代理服务器</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">通过更新配置以匹配您的网络，在代理设置更改时维护控制台本地部署 Internet 访问和 AutoSupport 交付。</block>
-  <block id="39600ee3e8771cf6e9261a687fc21875" category="paragraph">如果网络的代理配置发生变化，则 Console 本地部署可能会失去对 Internet 的访问权限并无法发送 AutoSupport 消息。例如，如果有人更改了代理服务器的密码或更新了证书。</block>
   <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">根据需要更新代理类型、服务器地址、端口或身份验证详细信息。</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">选择*保存*以应用更改。</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">通过安装软件、创建组织、配置集成和设置数据服务来设置 NetApp Console 本地部署。</block>
@@ -5746,4 +5736,14 @@
   <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">选择 *Configuration*，然后选择 *Certificates*。</block>
   <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">选择 *返回* 以返回到 Console 本地部署。</block>
   <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">在右侧面板中，选择警告中的 *更新证书* 链接，或打开菜单（⋮）并选择 *更新证书*。然后选择 *更新*。</block>
+  <block id="ac70a9f59d1a8b838806087d4e8d6482" category="list-text">*存储配置*：用简单的语言描述工作负载要求。控制台本地部署会根据您的存储类推荐一个计划。您可以选择在创建卷之前对其进行审查，或者直接让更改运行。</block>
+  <block id="4430d4354233b6a0034044169614a703" category="list-text">*指标和分析*：询问有关当前设备群状态下的存储容量、性能和其他支持指标的问题。此功能为只读。</block>
+  <block id="80906c93581d0363088c3b042a12752c" category="list-text">*ONTAP 管理*：要求助理在已注册的 ONTAP 系统上查看或执行受支持的管理操作。</block>
+  <block id="c718aaf4c1f079efa16b2fbfc7777649" category="list-text">*搜索和指导*：询问有关您的存储环境或 ONTAP 管理的问题。控制台本地部署会根据文档和当前机群状态返回上下文相关的答案。</block>
+  <block id="056612d0b462e450540d0123497fc361" category="cell">此系统不支持此驱动器的闪存技术。例如，对于不支持 QLC 驱动器的系统中的 NVMe QLC 驱动器，或需要 QLC 驱动器的系统中的非 QLC 驱动器，将显示此警报。</block>
+  <block id="7d2048ffdcc084cead185a017c7179cb" category="paragraph">设置 Webhook 以从 Console 本地部署向其他工具或服务发送通知。您可以配置多个 Webhook，每个 Webhook 指向不同的端点。例如，您可以为一个 SIEM 配置一个，为待命寻呼服务配置另一个。</block>
+  <block id="3433dba6c9bf90e2dbe99f5e93b297ca" category="list-text">要使用的 HTTP 方法。</block>
+  <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">文件夹和机队是您用来将组织塑造成与团队实际工作方式相匹配的两个构建模块。例如，您可以为每个区域创建一个文件夹，并在其中包含一个生产机队和一个开发机队。</block>
+  <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">机群是您关联资源以进行管理并授予用户操作访问权限的位置。</block>
+  <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">如果网络的代理配置发生变化，则 Console 本地部署可能会失去对 Internet 的访问权限并无法发送 AutoSupport 消息。例如，有人可能会更改代理服务器的密码或更新证书。</block>
 </blocks>
