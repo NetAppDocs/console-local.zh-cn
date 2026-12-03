@@ -5476,8 +5476,6 @@
   <block id="73dfafee0feefafba4f69d4583b67a5e" category="paragraph">确认您的代理类型、协议和托管位置受支持，以规划 Console 本地部署的出站连接。</block>
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">透明代理服务器</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">显式代理服务器</block>
-  <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTP 和 HTTPS。</block>
-  <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">代理服务器可以位于云中，也可以位于您的网络中。</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">通过您组织的代理路由 Console 本地部署的出站 Internet 流量，以满足需要代理访问的网络策略。</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">在*系统配置*页面上，从*代理*图块中选择*编辑*。</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">选择代理类型。您可以选择显式或透明。您选择的类型决定了后续的配置步骤。</block>
@@ -5488,7 +5486,6 @@
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">如果服务器需要基本身份验证，请指定用户名和密码。</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">对于域用户，您必须输入 \ 的 ASCII 码，如下：domain-name%92user-name</block>
   <block id="5596775e1e7017bff2ae389af56efd57" category="paragraph">例如：netapp%92proxy</block>
-  <block id="d501be4ceca84059df2debf5daf16e11" category="list-text">控制台不支持包含 @ 字符的密码。</block>
   <block id="d1b5f137ff63b60243155548810ffc07" category="list-text">如果选择透明代理作为代理类型：</block>
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">上传透明代理服务器的 PEM 格式的证书文件。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">更新用于 Console 本地部署的代理服务器</block>
@@ -5761,4 +5758,7 @@
   <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">了解所需的出站访问权限</block>
   <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">配置您的代理，以允许从 Console 本地部署到其所需端点的流量，例如用于 AutoSupport 的<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block>和<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block>。<block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>。</block>
   <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">为 NetApp Console 本地部署配置显式或透明代理</block>
+  <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTP 和 HTTPS</block>
+  <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">云中或网络中的代理服务器</block>
+  <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">控制台本地部署不支持包含 @ 字符的密码。</block>
 </blocks>

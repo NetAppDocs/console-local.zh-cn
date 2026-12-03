@@ -16,7 +16,7 @@ summary: 在 NetApp Console 本地部署中搜索审核日志，查看 API 请�
 [role="lead"]
 通过搜索、跟踪、下载和导出审计日志来查找谁在 NetApp Console 本地部署中更改了资源，以支持事件调查和合规性审查。
 
-.必需角色
+.必需的访问角色
 超级管理员、组织管理员、文件夹或舰队管理员、运营支持分析师、超级查看者或组织查看者。link:reference-iam-predefined-roles.html["了解访问角色"]。
 
 

@@ -16,7 +16,7 @@ summary: 将集群、用户、服务器设置和服务级别从 Active IQ Unifie
 [role="lead"]
 将集群、用户、目录服务器和电子邮件服务器设置以及性能服务级别从 Active IQ Unified Manager (Unified Manager) 移动到 NetApp Console 本地部署，以便您可以在一个位置管理它们。迁移成功后，请导入 90 天的容量和性能历史记录以保留趋势数据。
 
-.必需角色
+.必需的访问角色
 超级管理员或 Console 操作管理员。link:reference-iam-console-operations-roles.html["了解控制台操作角色"]。
 
 

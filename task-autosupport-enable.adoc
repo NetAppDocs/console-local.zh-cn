@@ -21,7 +21,7 @@ summary: 在 NetApp Console 本地部署中配置 AutoSupport，以将存储系�
 
 NOTE: 控制台本地部署会自动启用 AutoSupport。使用此任务可查看配置或更改发送消息的时间。
 
-.必需角色
+.必需的访问角色
 超级管理员或 Console 操作管理员。link:reference-iam-console-operations-roles.html["了解控制台操作角色"]。
 
 .开始之前
