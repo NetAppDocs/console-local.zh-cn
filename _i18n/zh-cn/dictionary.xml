@@ -5699,9 +5699,6 @@
   <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">根据您的 NetApp 环境规模选择部署方式</block>
   <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">现在，您可以根据计划管理的存储系统数量，在安装 NetApp Console 本地部署时选择小型、中型或大型（预览）部署大小。您可以随着环境的增长而增加大小，但不能回退到较小的大小。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和 <block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
   <block id="332c5ee23c62d09df03f0747c1bb5968" category="inline-link-macro">了解部署大小</block>
-  <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Manager 中的系统数量必须低于控制台本地部署大小的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
-  <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">确保 Unified Manager 中的系统数量低于 Console 本地部署大小的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
-  <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">在*查看和验证资源*页面上，查看每个部分并根据需要更新选择。默认情况下，控制台本地部署会选择所有符合条件的资源。如果 Unified Manager 中的系统数量达到控制台本地部署大小的限制，向导将显示一个错误。</block>
   <block id="f65ba2aed764df6d26b463b1e1d8b237" category="paragraph">具有 Super admin、Organization admin 或 Storage admin 角色的用户可以从 Console 本地部署中打开 Grid Manager。</block>
   <block id="034ab09dc618503356ca820aa7694620" category="list-text">在 *Systems* 页面上选择 StorageGRID 系统，然后在右侧面板中选择 *Enter system*。</block>
   <block id="a764860b0ff14358dc61c3e16bbf03cd" category="list-text">在 Grid Manager 中安装有效证书。有关说明，请参见<block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>。</block>
@@ -5761,4 +5758,7 @@
   <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTP 和 HTTPS</block>
   <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">云中或网络中的代理服务器</block>
   <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">控制台本地部署不支持包含 @ 字符的密码。</block>
+  <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">已在 Console 本地部署中的系统加上您要迁移的系统必须低于您的部署大小限制：Small 少于 10 个，Medium 少于 40 个，Large 少于 80 个（预览版）。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">确保 Console 本地部署中已有的系统以及您选择迁移的系统低于部署规模的限制：Small 少于 10 个，Medium 少于 40 个，Large 少于 80 个（预览版）。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">在*查看和验证资源*页面上，查看每个部分并根据需要更新选择。默认情况下，Console 本地部署会选择所有符合条件的资源。如果 Console 本地部署中的系统加上您选择的系统达到了部署大小的限制，则*集群*部分会显示错误并阻止*验证*和*下一步*。清除集群的复选框，直到总数低于限制，然后选择*验证*。</block>
 </blocks>

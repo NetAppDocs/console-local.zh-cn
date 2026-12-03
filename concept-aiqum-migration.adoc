@@ -23,7 +23,7 @@ summary: 请决定将哪些 Active IQ Unified Manager 资源带入 NetApp Consol
 
 * 拥有超级管理员或控制台操作管理员角色的用户可以运行迁移link:task-aiqum-migrate-console.html#before-you-begin["了解如何获取所需的角色"]。
 * 控制台本地部署支持从 Unified Manager 9.13 或更高版本迁移，以及迁移运行 ONTAP 9.12 或更高版本的集群。
-* Unified Manager 中的系统数量必须低于控制台本地部署大小的限制。link:task-console-local-increase-vm-size.html["了解部署大小"]。
+* 已在 Console 本地部署中的系统加上您要迁移的系统必须低于您的部署大小限制：Small 少于 10 个，Medium 少于 40 个，Large 少于 80 个（预览版）。link:task-console-local-increase-vm-size.html["了解部署大小"]。
 
 
 
