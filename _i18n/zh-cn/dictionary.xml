@@ -2992,7 +2992,6 @@
   <block id="d0fdead67c69c49018071a1c7b045824" category="section-title">规划和监控 ONTAP 升级</block>
   <block id="d5e67ad9e9a84a282caee216233369b4" category="inline-link">了解 ONTAP 升级</block>
   <block id="d80a9faa1edf559bb1b35fe4ab380f45" category="inline-link">了解有关监控升级的信息</block>
-  <block id="8cf17fdbe26306c194bceceec3b4c792" category="paragraph">您现在可以从升级控制面板查看整个机群的升级准备情况、CVE 暴露情况和 ONTAP 版本分布，并通过自动预检查和后检查来规划单系统升级。跟踪正在进行的升级，并查看整个机群的升级历史记录。ONTAP 升级是 NetApp Console 本地部署中的技术预览。<block ref="186a78527b5ea0803f5e5c4bf8a2b907" category="inline-link-rx"></block> 和<block ref="fc5a0ca62465b9bc7edfa1cd129293e1" category="inline-link-rx"></block>。</block>
   <block id="9fe37e8d0c7d3658ae6e1361a91ef2a3" category="section-title">监控 MetroCluster 机群关系</block>
   <block id="df30499d29b03188ec06821a828b9a00" category="inline-link">了解 MetroCluster 机群支持</block>
   <block id="5463caf252f8a1e28e267008e8ec5f2f" category="paragraph">现在，您可以在与其他保护关系相同的机群视图中跟踪 ONTAP MetroCluster 保护关系及其运行状况。<block ref="91525d35bf40f2c8b01170b1f3a3c0e5" category="inline-link-rx"></block>。</block>
@@ -5434,19 +5433,12 @@
   <block id="858ae5240721936b274b59d3ce9daf6c" category="list-text">查看系统的*当前版本*、*升级就绪*、*漏洞*和*上次升级*摘要。</block>
   <block id="4b2d6ed2ac399b87a4b45d3889b9deb6" category="list-text">选择*升级就绪*、*漏洞*或*升级历史记录*选项卡以了解更多详细信息。</block>
   <block id="884ce3a72bff1b2622b2066945e25dd4" category="list-text">（可选）选择*运行预检查*以验证系统的升级准备情况，而无需计划升级。</block>
-  <block id="a221de3db30b254d9b9334654f0ea672" category="section-title">升级单个系统</block>
-  <block id="1c80a731e814f341914c3bd673db0a16" category="paragraph">直接从“就绪”选项卡升级单个系统。</block>
-  <block id="31e2d0ac4fe1406bfad2aa2174bd786b" category="list-text">对于要升级的系统，选择要使用的*目标版本*。默认情况下会选择推荐的版本。</block>
   <block id="9f1553ee32bbe70c36791eb5095bac5e" category="admonition">选择*查看权益*以更详细地比较目标版本选项。该面板显示每个版本的亮点摘要和显示每个版本解决哪些风险的*漏洞影响*选项卡，以及*计划升级*按钮，以便您可以选择版本并从同一面板开始计划。</block>
-  <block id="98fc89803a341c5d372a67f2869ea1ae" category="list-text">选中系统的复选框。</block>
   <block id="07c9c2a5ebf3d699e8ca2c2c10e71d6c" category="list-text">选择*计划升级*。</block>
-  <block id="145c18ba9dffe6e40eca565347b1ef00" category="list-text">控制台本地部署对选定目标版本运行预检查验证，并打开一个显示结果的面板。</block>
   <block id="3642a43bb9f1618d526f988a04d02451" category="list-text">如果未发现问题，请选择*升级*。</block>
-  <block id="c7ba4028e2c62dc9f46f9dddf369e383" category="list-text">如果发现警告，请查看每个警告及其受影响的节点和影响区域，然后选择*带警告的升级*继续，或选择*关闭*以取消并先解决警告。</block>
   <block id="d59048f21fd887ad520398ce677be586" category="inline-xref">了解更多</block>
   <block id="a29827eeb85782ed6eb44b5ff8ee3317" category="admonition">被阻止的系统根本无法被选择进行升级，因此在此步骤中，预检查验证只会显示警告，而不会显示阻止项。在系统变为可选状态之前，请先解决其阻止项。<block ref="08e00ed36a9b40d33b597000a3b742f2" category="inline-xref-macro-rx"></block>。</block>
   <block id="9a0b0a7088664162477827971fd5808b" category="list-text">在*上传映像*页面上，可选择编辑默认的*升级名称*。</block>
-  <block id="d4cbde80f4fc072a9a10925a9299c2e5" category="list-text">在 *ONTAP 镜像* 下，提供系统目标版本的自托管镜像 URL。如果镜像源需要身份验证，请启用 *镜像源身份验证* 并提供凭据。</block>
   <block id="675d1b48f60f024789fcc2219368dd0b" category="inline-xref">了解如何监控正在执行的升级</block>
   <block id="67900f05db45842b135c68bfb327e461" category="paragraph">要跟踪升级进度，请转到*升级进行中*选项卡。<block ref="f7d39419fb1a1d3c780c62bb0abcc851" category="inline-xref-macro-rx"></block>。</block>
   <block id="f952107794aa99ec5c3e3b65a59ba713" category="section-title">监控正在进行的升级</block>
@@ -5617,7 +5609,6 @@
   <block id="2335d92c3d588941dab48885ebdbfb73" category="list-text">如果您计划在升级到 5.1.0 版后从 Active IQ Unified Manager（Unified Manager）迁移，请计划为已具有组织管理员角色的用户添加控制台操作管理员角色。<block ref="20804f5b214ac369d61cb792a50cf77c" category="inline-link-macro-rx"></block>。</block>
   <block id="905fd507583638d318a9b9993c6af714" category="section-title">下载 NetApp Console 本地部署升级 ISO</block>
   <block id="43dc64ee99b5aeeb4f9367daa3d15081" category="paragraph">下载升级 ISO，以便维护控制台可以验证并应用新版本。</block>
-  <block id="c34d391a30c8ab75d741d448d18b5ac9" category="list-text">从<block ref="99637e01fa8caa34a544049093cac68c" category="inline-link-rx"></block>下载 Console 本地部署 ISO。</block>
   <block id="f7d5150066f0d06d7aed85882ec45b2e" category="section-title">检查虚拟机大小并添加磁盘，然后再升级</block>
   <block id="538788666158d0839dc05b1edc3159c7" category="paragraph">请确认 VM 大小，增加置备程序磁盘，然后添加新磁盘，以便升级不会停止。</block>
   <block id="ccf7632f2cbb6e659b4593260da693d3" category="list-text">确认虚拟机至少有 16 个保留 vCPU 和 64 GB 的保留内存，即中等部署大小。如果没有，<block ref="f40cc4d6cd582a950fa37ad69ed04b42" category="inline-link-macro-rx"></block>。</block>
@@ -5746,4 +5737,17 @@
   <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">文件夹和机队是您用来将组织塑造成与团队实际工作方式相匹配的两个构建模块。例如，您可以为每个区域创建一个文件夹，并在其中包含一个生产机队和一个开发机队。</block>
   <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">机群是您关联资源以进行管理并授予用户操作访问权限的位置。</block>
   <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">如果网络的代理配置发生变化，则 Console 本地部署可能会失去对 Internet 的访问权限并无法发送 AutoSupport 消息。例如，有人可能会更改代理服务器的密码或更新证书。</block>
+  <block id="641a4ed716b904adb95f69a9d9ad07b7" category="paragraph">现在，您可以从升级控制面板查看整个机队的升级准备情况、CVE 漏洞暴露和 ONTAP 版本分布，并通过自动预检查和升级后检查并行规划多达 10 个系统的升级。跟踪正在进行的升级，并查看整个机队的升级历史记录。ONTAP 升级是 NetApp Console 本地部署中的技术预览。<block ref="186a78527b5ea0803f5e5c4bf8a2b907" category="inline-link-rx"></block> 和<block ref="fc5a0ca62465b9bc7edfa1cd129293e1" category="inline-link-rx"></block>。</block>
+  <block id="a747bb25ec4a759752606c1ca64a6be5" category="list-text">一次升级一个或多个系统，最多可并行升级 10 个系统。</block>
+  <block id="6488e0b923f1aa2dc602c9f764036386" category="section-title">升级一个或多个系统</block>
+  <block id="8d6b5ef07f8e5c01d72aa86f73e28845" category="paragraph">直接从“就绪”选项卡升级一个或多个系统。您最多可以并行运行 10 个系统升级。</block>
+  <block id="8131af8a0dccb5e7839b5c7aeb8e4031" category="list-text">对于要升级的每个系统，选择要使用的*目标版本*。默认情况下会选择推荐的版本。</block>
+  <block id="da38d0646d94534c47cd9edf3a585494" category="list-text">选中要升级的每个系统的复选框。</block>
+  <block id="d8f2e319e1d052251fda57ee7e81aaf4" category="list-text">控制台本地部署为选定系统运行预检查验证，并打开一个显示结果的面板。</block>
+  <block id="5b432bea406e40881962694a592ec435" category="list-text">如果发现警告，请查看每个警告、其系统、受影响的节点及其影响区域，然后选择*带警告的升级*继续，或选择*关闭*取消并先解决警告。</block>
+  <block id="8781aa72a567041e911314fea85fd9a3" category="admonition">升级前必须确认复制、SnapMirror 和应用程序依赖项。</block>
+  <block id="11a3ba8154115d89da9c5bd01b23a2ea" category="list-text">在 *ONTAP 镜像* 下，为每个系统提供自托管的 ONTAP 镜像 URL。URL 必须为 .tgz 文件。如果镜像源需要身份验证，请启用 *镜像源身份验证* 并提供凭据。</block>
+  <block id="7c65263c8c9d9d8b3008a370b9de90c6" category="admonition">升级期间，同名的现有映像将被覆盖。如果升级多个系统，且某个映像源需要不同的凭据，请将这些系统纳入单独的升级操作中。</block>
+  <block id="42bfcf85094a94c9a1f4c81d54e1dffa" category="list-text">选择*下一步*以转到*审核*步骤。</block>
+  <block id="ce443b229646ee34f5684a766364c679" category="list-text">从<block ref="507683dced259d5417b8876aa25c58a0" category="inline-link-rx"></block>下载 Console 本地部署 ISO。</block>
 </blocks>

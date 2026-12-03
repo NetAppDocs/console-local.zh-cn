@@ -207,7 +207,7 @@ AutoSupport 现已可用并默认启用。您可以将其打开或关闭，并�
 
 ==== 规划和监控 ONTAP 升级
 
-您现在可以从升级控制面板查看整个机群的升级准备情况、CVE 暴露情况和 ONTAP 版本分布，并通过自动预检查和后检查来规划单系统升级。跟踪正在进行的升级，并查看整个机群的升级历史记录。ONTAP 升级是 NetApp Console 本地部署中的技术预览。 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["了解 ONTAP 升级"^] 和 https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["了解有关监控升级的信息"^]。
+现在，您可以从升级控制面板查看整个机队的升级准备情况、CVE 漏洞暴露和 ONTAP 版本分布，并通过自动预检查和升级后检查并行规划多达 10 个系统的升级。跟踪正在进行的升级，并查看整个机队的升级历史记录。ONTAP 升级是 NetApp Console 本地部署中的技术预览。 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["了解 ONTAP 升级"^] 和 https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["了解有关监控升级的信息"^]。
 
 
 
