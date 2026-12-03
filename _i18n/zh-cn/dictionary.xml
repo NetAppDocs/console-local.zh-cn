@@ -2905,7 +2905,6 @@
   <block id="722ecf4117b58b2040a8b9e3c0e63b9c" category="paragraph"><block ref="126a4dc1d5db4e3011d232b08f749f70" category="inline-link-rx"></block>。</block>
   <block id="357f66d353a7db99ace2722977c10ee7" category="paragraph"><block ref="f4acde8060b36490eb55e299ec5b6e49" category="inline-link-rx"></block>。</block>
   <block id="f8a608ad9b8151d28cef8c989fc88592" category="doc">管理功能</block>
-  <block id="1ee8f5ccba3d89ca6c07d13586f1560e" category="paragraph">管理功能可帮助您设置、保护和维护 NetApp Console 本地部署，包括访问、网络连接、审核、支持数据、迁移和 VM。在升级之前，请检查入站端口更改，因为被阻止端口上的连接将停止工作。</block>
   <block id="8e17c7782364f702e18ff6a32ffe8f5d" category="section-title">使用控制台操作角色控制对系统设置的访问</block>
   <block id="08fd8f01ebc0717f1b528ccfa7f153fb" category="inline-link">了解控制台操作角色</block>
   <block id="292c4f611d82559fecafe427e3cd49c4" category="paragraph">现在，您可以在 NetApp Console 本地部署的 Console &gt; System configurations 页面上控制谁可以配置设置以及谁只能查看设置。Console 操作管理员配置这些设置，而 Console 操作查看者则在不更改设置的情况下查看它们<block ref="e87e37afcf08a6ca3f2709b9a607dabf" category="inline-link-rx"></block>。</block>
@@ -4366,9 +4365,7 @@
   <block id="991cfb073d9ea205a1f9c94047047b1b" category="paragraph">要了解当前目的地要求，请参阅<block ref="08e9f29bf9682c71ff66611b29a86eab" category="inline-link-rx"></block>。</block>
   <block id="808d5ee26b9d3946ab8d7070fd6f9645" category="inline-link-macro">将 Azure 凭据添加到控制台本地部署</block>
   <block id="026ccbe184ead0f16196c0463ce39941" category="paragraph">配置权限后，<block ref="e64d8a3b8b9ee97fc003b6c67ffc7bb0" category="inline-link-macro-rx"></block>。</block>
-  <block id="eafee397d90f337a58fa73848b44c8b6" category="summary">NetApp Console 本地部署允许或阻止的入站端口，以及其用于 NTP、凭据和 AutoSupport 所需的出站端口、域和 URL。</block>
   <block id="b585ad9b1dacfa1e75df105fa5e980fe" category="doc">NetApp Console 本地部署的网络要求</block>
-  <block id="575d7b42bcbe14587eb889f31e509f6c" category="paragraph">查看 NetApp Console 本地部署允许或阻止的入站端口及其所需的出站访问权限，以便在安装或升级之前配置网络访问权限。</block>
   <block id="fcd4d0228d3e2f045677071ba872df20" category="section-title">NetApp Console 本地部署允许的入站端口</block>
   <block id="2e7e218e1b07462df0a032e796801ee0" category="paragraph">从 5.1.0 版本开始，在全新安装或升级后，Console 本地部署仅允许来自您网络的入站 TCP 流量通过端口 22、443 和 6443。Console 本地部署 VM 防火墙会强制执行此策略，并阻止所有其他入站流量。NetApp 不支持此允许列表的例外情况。</block>
   <block id="96b761b2e693df0b22bc6d7e5c164e87" category="paragraph">在升级到版本 5.1.0 之前，请确定使用被阻止端口的集成或管理流程，并将其移至允许的端口，例如端口 443 上的 HTTPS。使用被阻止端口的集成在升级后将停止工作，并且升级不会向您发出警告。例如，如果您访问 TCP 端口 9083 上的 Web 界面，请将 URL 更改为在 TCP 端口 443 上使用 HTTPS。</block>
@@ -4393,11 +4390,6 @@
   <block id="2f2ef870d901faf841569ba28f24dbd8" category="list-text">TCP 9083</block>
   <block id="d137173fa219d75d61a073b9a5c86326" category="inline-link-macro">Console 本地部署的已知限制</block>
   <block id="6b771a520377a5d36602ce46755c0b96" category="paragraph">在安装或升级之前，请查看 <block ref="0c9fc8f2522e0a57b693a8f7af543981" category="inline-link-macro-rx"></block> 了解相关限制。</block>
-  <block id="2d05e831817700e1f4867e4adc4269f9" category="section-title">NetApp Console 本地部署所需的出站 NTP 端口</block>
-  <block id="748148aa8c1a98cd4956e8c48390ea3c" category="paragraph">允许 Console 本地部署 VM 通过 UDP 端口 123 访问您的网络时间协议（NTP）服务器以进行时间同步。</block>
-  <block id="bb76789981db05d43871c9c3488578a3" category="section-title">NetApp Console 本地部署中 AWS 和 Azure 凭据所需的出站域</block>
-  <block id="6c3fdfc0d7147984b12d37d95afc47be" category="paragraph">允许从 Console 本地部署虚拟机进行以下出站连接，以便您可以添加 AWS 或 Azure 凭据。如果您为 Console 本地部署配置了代理服务器，请同时允许代理上的域。这些出站规则独立于 Console 本地部署允许的入站端口。</block>
-  <block id="eae639a70006feff484a39363c977e24" category="cell">领域</block>
   <block id="2fdd430d982b9371b3cfaa467f23f497" category="cell">需要</block>
   <block id="f5791a18ace280c34a57c2ee7a726d7b" category="cell">用于</block>
   <block id="8353d19175824a43cd92cc72cbc74db9" category="cell"><block ref="5ef887046be9c56adb9d5abd94ab64d2" prefix="" category="inline-code"></block></block>
@@ -4409,8 +4401,6 @@
   <block id="6af6d9c09c7c6d946cb4c6b0ec972596" category="cell">将服务主体登录到 Microsoft Entra ID</block>
   <block id="45ebeb26ff1bddb939b67d98a689d482" category="cell"><block ref="91ff4b9f667fa25204de538ead3a0b93" prefix="" category="inline-code"></block></block>
   <block id="b76c94cadf0a7c3c466ca66690c63578" category="cell">列出服务主体可以访问的 Azure 订阅</block>
-  <block id="f24a614e64550933e3083dec97e601f0" category="section-title">在 NetApp Console 本地部署中 AutoSupport 所需的出站 URL</block>
-  <block id="e88229583d47b86c6d1aab1e533d6db6" category="paragraph">允许 Console 本地部署虚拟机通过 HTTPS (TCP 443) 访问<block ref="12ee6802acdb4f5b1d8dfec3ab08405d" prefix=" " category="inline-code"></block>，以便 AutoSupport 消息能够发送给 NetApp 支持部门。如果您为 Console 本地部署配置了代理服务器，请同时在代理上允许该 URL。</block>
   <block id="90594aad6e916cb6bbca1e6bd76a9029" category="paragraph">NetApp Console 本地部署包括跨所有四种策略类型的系统定义策略。在创建或自定义存储类时，确定哪种策略最适合您的工作负载要求。</block>
   <block id="c7d29698e4449ed1df888c7e7fd134c9" category="list-text">用于平台默认容量行为可接受的一般工作负载。</block>
   <block id="b32b22c0ce06bd239c0e80f65665d306" category="list-text">用于包含需要勒索软件保护的敏感或关键业务数据的工作负载。</block>
@@ -4892,14 +4882,11 @@
   <block id="ce640b936d206f0b0bb877663eea9d30" category="list-text"><block ref="ce640b936d206f0b0bb877663eea9d30" category="inline-link-macro-rx"></block></block>
   <block id="685eccee97a1e19a06dd99146a3283d4" category="inline-link-macro">从审核日志导出中删除 Webhook 目标</block>
   <block id="27150c8be1f4c32e37feae1ff3003f54" category="list-text"><block ref="27150c8be1f4c32e37feae1ff3003f54" category="inline-link-macro-rx"></block></block>
-  <block id="c67b6d322afa3b385d52b5083fad521c" category="summary">配置 AutoSupport 于 NetApp Console 本地部署中，以将存储系统日志和警报发送至 NetApp 支持部门，并更改消息计划。</block>
   <block id="44ab8d5e0ce2a670c121bda2763e8fc5" category="doc">配置 AutoSupport</block>
   <block id="156ef2787c6b04c1926270a5cfd279ca" category="paragraph">配置 AutoSupport 于 NetApp Console 本地部署中，以自动将存储系统日志和警报发送给 NetApp 支持部门，从而进行主动监控和问题解决。</block>
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">了解如何手动发送要与 NetApp 支持人员共享的日志文件</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">您也可以根据需要手动发送 AutoSupport 消息。<block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>。</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">控制台本地部署会自动启用 AutoSupport。使用此任务可查看配置或更改发送消息的时间。</block>
-  <block id="166cae04f99742834fd7515dbddb7779" category="inline-link-macro">了解 AutoSupport 所需的出站 URL</block>
-  <block id="43299accc631c8cd276e109d63031771" category="list-text">允许控制台本地部署虚拟机通过 HTTPS (TCP 443) 访问<block ref="12ee6802acdb4f5b1d8dfec3ab08405d" prefix=" " category="inline-code"></block>。<block ref="bd8ef00c70c4d66d2493464d0d474bdf" category="inline-link-macro-rx"></block>。</block>
   <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">选择 *管理 &gt; 控制台* 以查看系统配置页面。</block>
   <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">在*AutoSupport 消息*图块上选择*编辑*以打开 AutoSupport 配置页面。</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">请查看 AutoSupport 设置。</block>
@@ -5483,7 +5470,6 @@
   <block id="aba90f7865c37461ac8bd690f20ebfd2" category="list-text">*创建新启动程序组*：输入新启动程序组的名称，然后从发现的列表中选择启动程序或手动输入它们。</block>
   <block id="3c9c2e4e9257c980b773ee10be238d9f" category="list-text">（可选）将一个或多个标签应用于 LUN 以记录业务上下文，例如应用程序或环境。应用于 LUN 的标签仅保留在该 LUN 上；如果此工作流还创建了 LUN 的父卷，则新卷不会接收 LUN 的标签。要标记该卷，请选择 *Add*，然后选择 *Volume*，或从 *Inventory* 中添加标签。有关详细信息，请参见 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block>。</block>
   <block id="9e5aec8f7ce0f6a5b5a5a5da28d51bef" category="paragraph">LUN 创建作为后台作业运行。作业启动时会收到通知确认，并且在创建 LUN 时，LUN 表会自动刷新。如果创建失败或超时，系统会通知您。</block>
-  <block id="f93128e6738c719ab534d3e4940f7833" category="summary">为 NetApp Console 本地部署配置显式或透明代理服务器，以通过代理路由出站 Internet 流量。</block>
   <block id="e6b578708b3e8bc008490f1351b582f8" category="doc">配置 NetApp Console 本地部署以使用代理服务器</block>
   <block id="f357bd0af336d9b4bf2412854b66e272" category="paragraph">当网络策略要求出站 Internet 流量通过代理时，请为 NetApp Console 本地部署配置显式或透明代理服务器。</block>
   <block id="a61760780b3fc9ea0ef68e506eef86c3" category="section-title">支持的代理配置</block>
@@ -5492,7 +5478,6 @@
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">显式代理服务器</block>
   <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTP 和 HTTPS。</block>
   <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">代理服务器可以位于云中，也可以位于您的网络中。</block>
-  <block id="7545918ba591a3b11f895f87087e1da2" category="section-title">为 NetApp Console 本地部署启用显式代理</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">通过您组织的代理路由 Console 本地部署的出站 Internet 流量，以满足需要代理访问的网络策略。</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">在*系统配置*页面上，从*代理*图块中选择*编辑*。</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">选择代理类型。您可以选择显式或透明。您选择的类型决定了后续的配置步骤。</block>
@@ -5714,7 +5699,6 @@
   <block id="ef4afb9fbd9622825684307da6dfbba5" category="paragraph">您现在可以为 NetApp Console 本地部署安装 CA 签名的证书，并满足组织的安全策略。<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block>。</block>
   <block id="4158afd9f5288175c767479bf9e1ebf4" category="section-title">启用 AutoSupport 并向 NetApp 技术支持发送日志</block>
   <block id="5de3ad470dc41ab5e9b1710f25016cb1" category="paragraph">AutoSupport 现已可用并默认启用。您可以将其打开或关闭，并选择将日志发送给 NetApp 支持部门的星期几和时间。您还可以按需发送 AutoSupport 消息。<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block></block>
-  <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">版本 5.1.0 会阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口的集成（例如用于 Web 界面的 TCP 端口 9083）在安装或升级后将停止工作，因此在升级之前，请将它们移至允许的端口（例如端口 443 上的 HTTPS）。仅保持所需的最小端口打开可显著改善您的安全状况。<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block></block>
   <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">根据您的 NetApp 环境规模选择部署方式</block>
   <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">现在，您可以根据计划管理的存储系统数量，在安装 NetApp Console 本地部署时选择小型、中型或大型（预览）部署大小。您可以随着环境的增长而增加大小，但不能回退到较小的大小。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和 <block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
   <block id="332c5ee23c62d09df03f0747c1bb5968" category="inline-link-macro">了解部署大小</block>
@@ -5750,4 +5734,31 @@
   <block id="7c65263c8c9d9d8b3008a370b9de90c6" category="admonition">升级期间，同名的现有映像将被覆盖。如果升级多个系统，且某个映像源需要不同的凭据，请将这些系统纳入单独的升级操作中。</block>
   <block id="42bfcf85094a94c9a1f4c81d54e1dffa" category="list-text">选择*下一步*以转到*审核*步骤。</block>
   <block id="ce443b229646ee34f5684a766364c679" category="list-text">从<block ref="507683dced259d5417b8876aa25c58a0" category="inline-link-rx"></block>下载 Console 本地部署 ISO。</block>
+  <block id="59bdfdf7c5aa6dadf6be8814c525fe4d" category="paragraph">管理功能可帮助您设置、保护和维护 NetApp Console 本地部署，包括访问、网络连接、审核、支持数据、迁移和 VM。</block>
+  <block id="04342ad0ca00ed8ff26a725284ae9420" category="paragraph">版本 5.1.0 阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口的集成和管理流程，例如访问 TCP 端口 9083 上的 Web 界面，在安装或升级后将停止工作，并且升级不会发出警告。在升级之前，请将它们移至允许的端口，例如端口 443 上的 HTTPS。仅保持所需的最小端口打开可显著改善您的安全状况。<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block></block>
+  <block id="b4d58818d0bd764acbb12f5731831065" category="summary">NetApp Console 本地部署允许或阻止的入站端口，以及其用于 NTP、凭据和 AutoSupport 所需的出站端口和端点。</block>
+  <block id="0c37bee72afbd7ab4550e5ccfea731fa" category="paragraph">查看 NetApp Console 本地部署允许或阻止的入站端口，以及它需要的出站端口和端点，以便在安装或升级之前配置网络访问。</block>
+  <block id="148cac92b18f5ffcc8f17ded28272007" category="section-title">NetApp Console 本地部署所需的出站访问权限</block>
+  <block id="f4a3374d0f5c2b36547dd813cf283227" category="paragraph">打开这些表中的出站端口，并确保 Console 本地部署虚拟机可以访问其中列出的端点。如果您为 Console 本地部署配置了代理服务器，请同时在代理上允许这些端点。</block>
+  <block id="be8226fe0c6443f6cad5815ef0b97b33" category="section-title">时间同步</block>
+  <block id="12007e1d59f4d09c87dbe2c438256244" category="cell">目标</block>
+  <block id="fe6ab194ac71912e1f212ded9b8d8f1b" category="cell">您的 NTP 服务器</block>
+  <block id="202cb962ac59075b964b07152d234b70" category="cell">123</block>
+  <block id="f5ef036b4d8b630721e51fe23489fbc9" category="cell">UDP</block>
+  <block id="f1f6cc43eca5d2c9fb43d6a8920a22b5" category="cell">同步时间</block>
+  <block id="664aa2213aaa670e7335fa46336c19d7" category="section-title">AWS 和 Azure 凭据</block>
+  <block id="79a938b456863cc991f93415339a6837" category="paragraph">允许控制台本地部署虚拟机访问这些端点，以便您可以添加 AWS 或 Azure 凭据。</block>
+  <block id="2a6ba72e93aa7fa676d07973ed2716bb" category="cell">端点</block>
+  <block id="3894fdb679122557ce416c0e2f6be6dc" category="section-title">AutoSupport 端点</block>
+  <block id="9f11b9480e4f6284ce68f88a5223d80c" category="paragraph">[[required-outbound-url-for-autosupport]]允许控制台本地部署虚拟机访问这些端点，以便 AutoSupport 消息能够到达 NetApp 支持部门。</block>
+  <block id="b1eaa9f9f70fc56dc3a261f68a657abd" category="cell"><block ref="77f4cfb5ba8d095881ac19e534f696db" prefix="" category="inline-code"></block></block>
+  <block id="ecf43afcb32673816173d0ddacd44357" category="cell">发送 AutoSupport 消息</block>
+  <block id="e6e046e8a67c6e382c3d55955f986dca" category="cell"><block ref="f0102735f7980e36c06db3319701ce90" prefix="" category="inline-code"></block></block>
+  <block id="5b1d972bc07048496d51f5e5335763e8" category="summary">在 NetApp Console 本地部署中配置 AutoSupport，以将存储系统日志和警报发送至 NetApp 支持部门、更改消息计划，以及允许 AutoSupport 所需的端点（包括代理服务器上的端点）。</block>
+  <block id="43f335e334f4065da56d63cde4673534" category="inline-link-macro">了解 AutoSupport 所需的出站端点</block>
+  <block id="38627c2cd9b353324c14186136fcc4d3" category="list-text">允许 Console 本地部署虚拟机通过 HTTPS （TCP 443） 访问<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block>和<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block>。<block ref="b3251d35fe66460859db90be094f8f95" category="inline-link-macro-rx"></block>。</block>
+  <block id="3f31b121080dcc47e02b284e1fea77ab" category="summary">为 NetApp Console 本地部署配置显式或透明代理服务器，以通过代理路由出站 Internet 流量（包括 AutoSupport）。</block>
+  <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">了解所需的出站访问权限</block>
+  <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">配置您的代理，以允许从 Console 本地部署到其所需端点的流量，例如用于 AutoSupport 的<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block>和<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block>。<block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>。</block>
+  <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">为 NetApp Console 本地部署配置显式或透明代理</block>
 </blocks>

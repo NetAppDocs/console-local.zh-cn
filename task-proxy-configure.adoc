@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: 为 NetApp Console 本地部署配置显式或透明代理服务器，以通过代理路由出站 Internet 流量。 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: 为 NetApp Console 本地部署配置显式或透明代理服务器，以通过代理路由出站 Internet 流量（包括 AutoSupport）。 
 ---
 = 配置 NetApp Console 本地部署以使用代理服务器
 :hardbreaks:
@@ -19,6 +19,10 @@ summary: 为 NetApp Console 本地部署配置显式或透明代理服务器，�
 .必需的访问角色
 超级管理员、组织管理员或控制台操作管理员。link:reference-iam-console-operations-roles.html["了解控制台操作角色"]。
 
+.开始之前
+* 配置您的代理，以允许从 Console 本地部署到其所需端点的流量，例如用于 AutoSupport 的 `https://support.netapp.com`和 `https://mysupport.netapp.com`。link:reference-ports-on-prem.html#required-outbound-access["了解所需的出站访问权限"]。
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ summary: 为 NetApp Console 本地部署配置显式或透明代理服务器，�
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== 为 NetApp Console 本地部署启用显式代理
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== 为 NetApp Console 本地部署配置显式或透明代理
 
 通过您组织的代理路由 Console 本地部署的出站 Internet 流量，以满足需要代理访问的网络策略。
 

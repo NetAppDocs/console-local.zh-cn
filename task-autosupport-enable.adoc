@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-autosupport-enable.html 
-keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
-summary: 配置 AutoSupport 于 NetApp Console 本地部署中，以将存储系统日志和警报发送至 NetApp 支持部门，并更改消息计划。 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment, proxy, endpoints 
+summary: 在 NetApp Console 本地部署中配置 AutoSupport，以将存储系统日志和警报发送至 NetApp 支持部门、更改消息计划，以及允许 AutoSupport 所需的端点（包括代理服务器上的端点）。 
 ---
 = 配置 AutoSupport
 :hardbreaks:
@@ -25,7 +25,7 @@ NOTE: 控制台本地部署会自动启用 AutoSupport。使用此任务可查�
 超级管理员或 Console 操作管理员。link:reference-iam-console-operations-roles.html["了解控制台操作角色"]。
 
 .开始之前
-* 允许控制台本地部署虚拟机通过 HTTPS (TCP 443) 访问 `https://support.netapp.com/put/AsupPut`。link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["了解 AutoSupport 所需的出站 URL"]。
+* 允许 Console 本地部署虚拟机通过 HTTPS （TCP 443） 访问 `https://support.netapp.com`和 `https://mysupport.netapp.com`。link:reference-ports-on-prem.html#required-outbound-endpoints-for-autosupport["了解 AutoSupport 所需的出站端点"]。
 
 
 .步骤

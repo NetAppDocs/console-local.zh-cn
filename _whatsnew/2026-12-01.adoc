@@ -7,7 +7,13 @@
 [[administration-features]]
 === 管理功能
 
-管理功能可帮助您设置、保护和维护 NetApp Console 本地部署，包括访问、网络连接、审核、支持数据、迁移和 VM。在升级之前，请检查入站端口更改，因为被阻止端口上的连接将停止工作。
+管理功能可帮助您设置、保护和维护 NetApp Console 本地部署，包括访问、网络连接、审核、支持数据、迁移和 VM。
+
+
+
+==== 在升级之前将连接移出被阻止的入站端口
+
+版本 5.1.0 阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口的集成和管理流程，例如访问 TCP 端口 9083 上的 Web 界面，在安装或升级后将停止工作，并且升级不会发出警告。在升级之前，请将它们移至允许的端口，例如端口 443 上的 HTTPS。仅保持所需的最小端口打开可显著改善您的安全状况。 https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本地部署的网络端口"^]
 
 
 
@@ -74,12 +80,6 @@
 ==== 启用 AutoSupport 并向 NetApp 技术支持发送日志
 
 AutoSupport 现已可用并默认启用。您可以将其打开或关闭，并选择将日志发送给 NetApp 支持部门的星期几和时间。您还可以按需发送 AutoSupport 消息。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["了解 AutoSupport 配置"^]
-
-
-
-==== 在升级之前将连接移出被阻止的入站端口
-
-版本 5.1.0 会阻止所有进入 NetApp Console 本地部署的入站流量，TCP 端口 22、443 和 6443 除外。使用其他端口的集成（例如用于 Web 界面的 TCP 端口 9083）在安装或升级后将停止工作，因此在升级之前，请将它们移至允许的端口（例如端口 443 上的 HTTPS）。仅保持所需的最小端口打开可显著改善您的安全状况。 https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本地部署的网络端口"^]
 
 
 

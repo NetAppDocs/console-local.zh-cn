@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: reference-ports-on-prem.html 
-keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
-summary: NetApp Console 本地部署允许或阻止的入站端口，以及其用于 NTP、凭据和 AutoSupport 所需的出站端口、域和 URL。 
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, endpoints, outbound domains, allow domains, mysupport.netapp.com, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
+summary: NetApp Console 本地部署允许或阻止的入站端口，以及其用于 NTP、凭据和 AutoSupport 所需的出站端口和端点。 
 ---
 = NetApp Console 本地部署的网络要求
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: NetApp Console 本地部署允许或阻止的入站端口，以及其�
 
 
 [role="lead"]
-查看 NetApp Console 本地部署允许或阻止的入站端口及其所需的出站访问权限，以便在安装或升级之前配置网络访问权限。
+查看 NetApp Console 本地部署允许或阻止的入站端口，以及它需要的出站端口和端点，以便在安装或升级之前配置网络访问。
 
 
 
@@ -66,23 +66,36 @@ summary: NetApp Console 本地部署允许或阻止的入站端口，以及其�
 
 
 
-[[required-outbound-ntp-port-for-netapp-console-local-deployment]]
+[[required-outbound-access-for-netapp-console-local-deployment]]
+[[required-outbound-access]]
+== NetApp Console 本地部署所需的出站访问权限
+
+打开这些表中的出站端口，并确保 Console 本地部署虚拟机可以访问其中列出的端点。如果您为 Console 本地部署配置了代理服务器，请同时在代理上允许这些端点。
+
+
+
+[[time-synchronization]]
 [[required-outbound-ntp-port]]
-== NetApp Console 本地部署所需的出站 NTP 端口
+=== 时间同步
 
-允许 Console 本地部署 VM 通过 UDP 端口 123 访问您的网络时间协议（NTP）服务器以进行时间同步。
+[cols="30,10,15,45"]
+|===
+| 目标 | 端口 | 协议 | 需要 
 
 
+| 您的 NTP 服务器 | 123 | UDP | 同步时间 
+|===
 
-[[required-outbound-domains-for-aws-and-azure-credentials-in-netapp-console-local-deployment]]
+
+[[aws-and-azure-credentials]]
 [[required-outbound-domains-for-cloud-credentials]]
-== NetApp Console 本地部署中 AWS 和 Azure 凭据所需的出站域
+=== AWS 和 Azure 凭据
 
-允许从 Console 本地部署虚拟机进行以下出站连接，以便您可以添加 AWS 或 Azure 凭据。如果您为 Console 本地部署配置了代理服务器，请同时允许代理上的域。这些出站规则独立于 Console 本地部署允许的入站端口。
+允许控制台本地部署虚拟机访问这些端点，以便您可以添加 AWS 或 Azure 凭据。
 
 [cols="30,8,12,20,30"]
 |===
-| 领域 | 端口 | 协议 | 需要 | 用于 
+| 端点 | 端口 | 协议 | 需要 | 用于 
 
 
 | `sts.us-east-1.amazonaws.com` | 443 | TCP (HTTPS) | 添加 AWS 凭据 | 检查访问密钥并读取其 AWS 帐户 ID 
@@ -95,8 +108,19 @@ summary: NetApp Console 本地部署允许或阻止的入站端口，以及其�
 |===
 
 
-[[required-outbound-url-for-autosupport-in-netapp-console-local-deployment]]
-[[required-outbound-url-for-autosupport]]
-== 在 NetApp Console 本地部署中 AutoSupport 所需的出站 URL
+[[autosupport-endpoints]]
+[[required-outbound-endpoints-for-autosupport]]
+=== AutoSupport 端点
 
-允许 Console 本地部署虚拟机通过 HTTPS (TCP 443) 访问 `https://support.netapp.com/put/AsupPut`，以便 AutoSupport 消息能够发送给 NetApp 支持部门。如果您为 Console 本地部署配置了代理服务器，请同时在代理上允许该 URL。
+[[required-outbound-url-for-autosupport]]允许控制台本地部署虚拟机访问这些端点，以便 AutoSupport 消息能够到达 NetApp 支持部门。
+
+[cols="45,10,15,30"]
+|===
+| 端点 | 端口 | 协议 | 需要 
+
+
+| `https://support.netapp.com` | 443 | TCP (HTTPS) | 发送 AutoSupport 消息 
+
+
+| `https://mysupport.netapp.com` | 443 | TCP (HTTPS) | 发送 AutoSupport 消息 
+|===
