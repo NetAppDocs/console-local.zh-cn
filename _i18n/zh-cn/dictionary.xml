@@ -808,11 +808,9 @@
   <block id="06587e130f2573d73d4c83b07927ac0a" category="summary">使用清单监控机群运行状况并调查 NetApp Console 本地部署中的存储资源。</block>
   <block id="e56474be30ef1a35f6e451dfc589e00a" category="doc">在 NetApp Console 本地部署中使用清单监控机群</block>
   <block id="5e1ae8951678fa66ac9ad0234257477f" category="section-title">访问清单</block>
-  <block id="6eefe6ec902f2dd4b60f82062bd3d595" category="paragraph">您可以从 Console 本地部署的几个区域访问*清单*，包括：</block>
   <block id="053344bd7bfa9504698192aed30ee67f" category="list-text">主页</block>
   <block id="8f2dbb67d4204ea53303d86e5e75da25" category="list-text">机群概述页面</block>
   <block id="8587734e760fdaa43d1c5a4b8281b6fe" category="list-text">机群运行状况卡和相关清单视图</block>
-  <block id="6c7e3469a42cee98a00b34a53b670e03" category="paragraph">根据您进入*Inventory*的位置，显示的范围可以是组织级别或机群级别。</block>
   <block id="25257a9223fd29d78403aead226f8849" category="section-title">清单视图</block>
   <block id="0ff92b7c7f54997022764e54ba8045f0" category="paragraph">*Inventory* 提供多个视图，可帮助您分析存储环境的不同方面。</block>
   <block id="5fa8031bf6eb0c775e31c6abbbe4eecd" category="list-text">查看容量利用率并识别占用存储资源的系统、卷和其他存储对象。</block>
@@ -1909,7 +1907,6 @@
   <block id="caf31aad62e1cb6818026d94f0cddefc" category="list-text">输入触发警报期间的时间范围，然后选择 *Analyze* 以查看分析结果。 <block ref="8abfd8e6ef83a7a1339d62c46936fd02" category="inline-link-macro-rx"></block></block>
   <block id="b5476a3332991d6422e9463b2f6caccf" category="section-title">将警报导出为CSV</block>
   <block id="8b31001f30769b4338db3f44bc924eb7" category="paragraph">将 NetApp Console 本地部署中的警报列表导出到 CSV 文件以进行离线分析或报告。导出反映当前范围（组织或机群）、搜索文本和筛选器。</block>
-  <block id="1d95ecbe14ee47d67e205ee33e36a686" category="list-text">选择 *Health &gt; Alerts*，然后选择 *Alerts* 选项卡。</block>
   <block id="d6cc7ecaf99ebedc1619694f02484ed1" category="list-text">设置范围（组织或机群）并应用您希望包含在导出中的任何过滤器或搜索文本。</block>
   <block id="e63999cd2f19bd68b28ba52d45cdb298" category="list-text">选择下载图标，将警报列表导出为 CSV 文件。</block>
   <block id="59dc8bb89584be10cae9ffbd4a839df8" category="summary">使用 Workload Analyzer 调查卷的容量和快照增长情况，以了解物理空间、存储效率和快照保留趋势。</block>
@@ -2000,9 +1997,6 @@
   <block id="5ed73c40c759e235b6776aafe3813777" category="paragraph">设置通知投递通道后，您可以配置通知规则并将其分配给不同的通道。<block ref="7300cc03ff3e804a2fad02a3adcfe081" category="inline-link-macro-rx"></block>。</block>
   <block id="520bcdd4e9c97f976d806d169b2c92c7" category="section-title">配置电子邮件服务器</block>
   <block id="52ac57e0f953eeb5df6e0ab4a90de365" category="paragraph">配置电子邮件服务器时，Console 本地部署会通过它发送通知、警报和用户邀请。Console 本地部署支持 SMTP 电子邮件服务器，该服务器可以是您现有的企业电子邮件服务器或第三方电子邮件服务。</block>
-  <block id="e0b35a2102d6acbde6cc6c48c907a9cc" category="list-text">选择 *Administration &gt; Console*。</block>
-  <block id="62b62e1ea6d89dd39354ef8d48d8eb85" category="list-text">选择*Configuration*以打开系统配置页面。</block>
-  <block id="53b0b3180c8d1b71f5bf25972bf2bd21" category="list-text">在*电子邮件服务器*部分，选择*配置*。</block>
   <block id="5b466741240128b49568655d40d4fa0f" category="list-text">输入电子邮件服务器的连接详细信息：</block>
   <block id="f46d7dd63b2a152a1cc8571ad0dc9aa4" category="list-text">添加发件人姓名和发件人电子邮件地址。</block>
   <block id="161cd7899d5d1b9041ea920ea8b157f8" category="list-text">*SMTP 主机*：SMTP 服务器的主机名或 IP 地址。对于多台服务器，请输入主服务器。</block>
@@ -2019,7 +2013,6 @@
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">配置 Webhook</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">创建 webhook 后，具有 Storage admin 角色的用户可以将其分配给特定的警报规则。例如，他们可以将关键警报发送到电子邮件，同时通过 webhook 将所有警报发送到第三方监控工具。</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">确认 Console 本地部署可以通过网络到达接收应用程序，并收集端点 URL、HTTP 方法以及该应用程序所需的任何身份验证或证书详细信息。</block>
-  <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">在 *Webhook 集成* 部分，选择 *配置*。</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">输入 Webhook 所需的详细信息：</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">Webhook 的描述性名称。</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">接收应用程序提供的端点 URL。</block>
@@ -4887,8 +4880,6 @@
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">了解如何手动发送要与 NetApp 支持人员共享的日志文件</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">您也可以根据需要手动发送 AutoSupport 消息。<block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>。</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">控制台本地部署会自动启用 AutoSupport。使用此任务可查看配置或更改发送消息的时间。</block>
-  <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">选择 *管理 &gt; 控制台* 以查看系统配置页面。</block>
-  <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">在*AutoSupport 消息*图块上选择*编辑*以打开 AutoSupport 配置页面。</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">请查看 AutoSupport 设置。</block>
   <block id="b8ebf6711f4de47683d6355e5000d8d2" category="list-text">要更改设置，请更新启用 AutoSupport 消息的复选框或发送消息的日期和时间。</block>
   <block id="c0b8a1574b3725119a11b1b72beb959a" category="list-text">选择 *Save* 以保存 AutoSupport 配置。</block>
@@ -4974,8 +4965,6 @@
   <block id="016c9e726d8d0f0f2fb824d2f7a070c0" category="paragraph">Webhook 还可以接收审核日志。<block ref="d2e0a3d8152d248f898f879b31e346e5" category="inline-link-macro-rx"></block>。</block>
   <block id="4113de2531ea56cfe9b60b237819e58c" category="admonition">控制台本地部署不会在 Webhook 端点上实施访问控制。任何可以访问端点 URL 的用户或系统都会收到警报或审计数据。确保通过应用程序自己的访问控制，将对接收应用程序的访问权限限制为授权用户。</block>
   <block id="f13546ccf9cd2bcfb88ee0f6efa6c874" category="paragraph">Webhook 凭据（例如身份验证标头和令牌）存储在 Console 本地部署的密钥保管库中。只有具有超级管理员或组织管理员角色的用户才能查看凭据值；其他角色只能查看 Webhook 名称、端点和交付状态。轮换 Webhook 凭据是管理员启动的手动操作——Console 本地部署不会自动轮换凭据。</block>
-  <block id="e9e08b839bc6adaf1efbfcf9835695ce" category="list-text">*描述*：Webhook 的用途，例如通知路由或审核日志路由。</block>
-  <block id="ccef0630b9f66d8df2f559be3f13652a" category="paragraph">每个已配置的 Webhook 都会显示其最后一次成功交付时间、最后一次失败及错误摘要，以及过去 24 小时内的交付成功率，因此您可以在不离开配置页面的情况下确认 Webhook 是否正常工作。</block>
   <block id="148b41bd458b5a309a4fdd578a74a415" category="paragraph">更新 Webhook 的端点、证书、标头或格式，以便接收应用程序继续获取审核日志。</block>
   <block id="ca5c197cd7d8a29e70b62eb6148b06ee" category="list-text">在 Webhook 的行末尾，选择 *……* 菜单，然后选择 *编辑目标*。</block>
   <block id="6483489cea9a5e4874949c5deb05478a" category="list-text">更改端点 URL、证书、标头或格式。</block>
@@ -5243,7 +5232,6 @@
   <block id="bb405ba652d0d1a2ee9da13cad2212af" category="paragraph">您可以在控制台中生成证书签名请求（CSR）或安装现有的 CA 签名证书。</block>
   <block id="c78e638bcf0018fb4621874e247f81e5" category="section-title">生成 CSR 并安装 CA 签名的证书</block>
   <block id="4fbaadd85fbc518c089ec4947c683c68" category="paragraph">当您在控制台中生成证书签名请求（CSR）时，它会将密钥对存储在控制台本地部署中，并在您安装证书时检索私钥。</block>
-  <block id="8a0af1884ceca11591a68df35f8301a0" category="list-text">在*配置*页面上，从*证书*图块中选择*编辑*。</block>
   <block id="7b0d4c807c96efe64fe9e2f153bf157f" category="list-text">在 *配置安全证书* 页面上，输入控制台本地部署主机的主机名或 DNS（其通用名称），然后选择 *生成 CSR*。</block>
   <block id="b3c05dd8a4c3f6c88f019657a79fed51" category="paragraph">控制台显示证书签名请求。</block>
   <block id="b8f30cb8519b769ff7f46573bd898cb2" category="list-text">使用 CSR 向 CA 提交证书请求。</block>
@@ -5259,7 +5247,6 @@
   <block id="9cffd816b9e9fb7ae773568721480953" category="list-text">请按照<block ref="a64b7311c112ce7514ed8cc1d84856e0" category="inline-xref-macro-rx"></block>或<block ref="d937f292002440c9fb46cc5c8a1034ec" category="inline-xref-macro-rx"></block>中的步骤进行操作。</block>
   <block id="49c0f39343668c71b712a091bc336528" category="section-title">查看 CA 签名证书的详细信息</block>
   <block id="c5804492e3f80d61627e61ba1b745ecb" category="paragraph">您可以查看 CA 签名证书的详细信息以验证到期日期和其他相关信息。</block>
-  <block id="d616915579515ba611c74b97bd87a131" category="list-text">在*配置*页面上，从*证书*图块中选择*查看*。</block>
   <block id="4cce1feb59fb7acbc059ad71c9f7d0c3" category="summary">将 NetApp Console 本地部署安装到 VMware vCenter 中，方法是从本地系统或内容库部署 OVA。</block>
   <block id="8134d1223459058f211e5a6511aa4c3d" category="doc">在 VMware vCenter 中从 OVA 安装 NetApp Console 本地部署</block>
   <block id="4ca23535cdb5307fc6f8ddcb4c08ee80" category="paragraph">部署 NetApp Console 本地部署到 VMware vCenter 中，以将存储管理操作保留在组织的基础架构中。</block>
@@ -5477,11 +5464,8 @@
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">透明代理服务器</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">显式代理服务器</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">通过您组织的代理路由 Console 本地部署的出站 Internet 流量，以满足需要代理访问的网络策略。</block>
-  <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">在*系统配置*页面上，从*代理*图块中选择*编辑*。</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">选择代理类型。您可以选择显式或透明。您选择的类型决定了后续的配置步骤。</block>
   <block id="f0440f65a65876fb5efcc18a80268319" category="list-text">如果选择显式代理作为代理类型：</block>
-  <block id="dabc8d2c79f6529ca393b4b3d4f75805" category="list-text">选择*启用代理*。</block>
-  <block id="434e285b9f68e201d6349ad600cd38ad" category="list-text">指定 HTTP 代理服务器和端口。</block>
   <block id="3eb6820c57a71b9639c0b19f4b90b622" category="list-text">上传 PEM 格式的证书文件（如果代理服务器要求）。</block>
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">如果服务器需要基本身份验证，请指定用户名和密码。</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">对于域用户，您必须输入 \ 的 ASCII 码，如下：domain-name%92user-name</block>
@@ -5490,7 +5474,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">上传透明代理服务器的 PEM 格式的证书文件。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">更新用于 Console 本地部署的代理服务器</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">通过更新配置以匹配您的网络，在代理设置更改时维护控制台本地部署 Internet 访问和 AutoSupport 交付。</block>
-  <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">根据需要更新代理类型、服务器地址、端口或身份验证详细信息。</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">选择*保存*以应用更改。</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">通过安装软件、创建组织、配置集成和设置数据服务来设置 NetApp Console 本地部署。</block>
   <block id="442c2b34db4d1c752dc611d257205940" category="doc">NetApp Console 本地部署设置快速入门</block>
@@ -5761,4 +5744,20 @@
   <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">已在 Console 本地部署中的系统加上您要迁移的系统必须低于您的部署大小限制：Small 少于 10 个，Medium 少于 40 个，Large 少于 80 个（预览版）。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">确保 Console 本地部署中已有的系统以及您选择迁移的系统低于部署规模的限制：Small 少于 10 个，Medium 少于 40 个，Large 少于 80 个（预览版）。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">在*查看和验证资源*页面上，查看每个部分并根据需要更新选择。默认情况下，Console 本地部署会选择所有符合条件的资源。如果 Console 本地部署中的系统加上您选择的系统达到了部署大小的限制，则*集群*部分会显示错误并阻止*验证*和*下一步*。清除集群的复选框，直到总数低于限制，然后选择*验证*。</block>
+  <block id="0fc9278ea68e2fab643b9987600caed5" category="paragraph">要打开*库存*，请选择*存储 &gt; 机队 &gt; 库存*。使用*机队*筛选器显示一个机队或所有机队。</block>
+  <block id="48f86d7259ba5f8b09ddc23e76fd28fb" category="paragraph">您还可以从控制台本地部署的其他几个区域打开*清单*，包括：</block>
+  <block id="9a9c6a4512e8e21f6234a522529fda0e" category="list-text">选择 *运行状况 &gt; 警报 &gt; 概述*，然后选择 *警报* 选项卡。</block>
+  <block id="54f88a1e0f77b451b987e349f1f928db" category="list-text">选择 *“管理” &gt; “控制台” &gt; “配置”*。</block>
+  <block id="6c4c19f9c6b5a876d1d22d6006932782" category="list-text">在*系统配置*页面上，选择*AutoSupport* 磁贴上的*编辑*以打开*配置 AutoSupport* 页面。</block>
+  <block id="3a7588aa245a5d3f75f945a4b3aa9ad9" category="list-text">要关闭 AutoSupport 消息，请在 *AutoSupport* 磁贴上选择 *删除*，然后在确认提示中选择 *删除*。这将禁用 AutoSupport 消息并删除每周计划。</block>
+  <block id="775b4930fb50e980f5070c2db001479a" category="list-text">在*系统配置*页面上，选择*电子邮件服务器*磁贴上的*配置*。</block>
+  <block id="52b45668765ea94b1b530fa13c94bfc8" category="list-text">在*系统配置*页面上，选择*电子邮件服务器*磁贴上的*编辑*。</block>
+  <block id="67350c2ec37e255939c92f41e7bcee2d" category="list-text">在*系统配置*页面上，选择 *Webhooks* 磁贴上的*配置*。</block>
+  <block id="42db73a0658b1ec3ef9c072d80224f8f" category="list-text">在*系统配置*页面上，选择*安全证书*磁贴上的*配置*。</block>
+  <block id="f8f6169f2be8040b72abbef27a6b7015" category="list-text">在*系统配置*页面上，选择*安全证书*图块上的*查看证书*。</block>
+  <block id="0e8db7e22ecd7bf3e8753391fd7b20ba" category="list-text">在*系统配置*页面上，选择*代理*磁贴上的*配置*。</block>
+  <block id="24297f3de4a3afefa4835e93a930143b" category="list-text">指定网络代理和端口。</block>
+  <block id="c4eb224b20c8201b8b2872700d6ecb90" category="list-text">选择*配置*。</block>
+  <block id="fd47822c90e3f37a5de782c6f7fa095e" category="list-text">在*系统配置*页面上，选择*代理*图块上的*编辑*。</block>
+  <block id="807c886dc9894a46e3d24c59872523a0" category="list-text">根据需要更新代理类型、网络代理、端口或身份验证详细信息。</block>
 </blocks>

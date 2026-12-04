@@ -29,9 +29,10 @@ NOTE: 控制台本地部署会自动启用 AutoSupport。使用此任务可查�
 
 
 .步骤
-. 选择 *管理 > 控制台* 以查看系统配置页面。
-. 在*AutoSupport 消息*图块上选择*编辑*以打开 AutoSupport 配置页面。
+. 选择 *“管理” > “控制台” > “配置”*。
+. 在*系统配置*页面上，选择*AutoSupport* 磁贴上的*编辑*以打开*配置 AutoSupport* 页面。
 . 请查看 AutoSupport 设置。
 . 要更改设置，请更新启用 AutoSupport 消息的复选框或发送消息的日期和时间。
 . 选择 *Save* 以保存 AutoSupport 配置。
+. 要关闭 AutoSupport 消息，请在 *AutoSupport* 磁贴上选择 *删除*，然后在确认提示中选择 *删除*。这将禁用 AutoSupport 消息并删除每周计划。
 
